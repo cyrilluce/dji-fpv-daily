@@ -12,7 +12,7 @@
 | 版本 | 地面固件或主机环境、平台版本、插件或应用版本、天空端固件或制式 | 其中一项不同就另建记录。筛选先作用于版本，随后对匹配结果分组 |
 | 证据 | 主来源及补充报告、实测阶段、延迟 | 同版同配置补来源，保留反例。版号未知的实飞单列，不能挂在当前包上 |
 
-[构建器](site.py) 中的 `SCHEME`、`VERSION` 定义这些字段。构建器把分组键、发布标记顺序和延迟口径传给页面。[前端](../docs/assets/site.js) 根据当前筛选结果计算方案状态，数据文件只保存各版本的证据。
+[构建器](site.py) 中的 `SCHEME`、`VERSION` 定义这些字段。构建器把分组键、发布标记顺序和延迟口径传给页面。[matrix.js](../docs/assets/matrix.js) 根据当前筛选结果计算方案状态，数据文件只保存各版本的证据。
 
 ## 更新一条组合
 
@@ -57,13 +57,15 @@
 
 ## 网站维护
 
-首页速查、筛选选项和交叉表共用 [site.js](../docs/assets/site.js) 的硬件与天空端顺序。列表按硬件和天空端排列，DJI 原厂天空端与整机统一放在末组。新增型号无需手动排序也会显示。调整顺序时编辑 `hardwareOrder`、`airOrder` 和 `djiAir`，然后重新生成网站。
+首页速查、筛选选项和交叉表共用 [matrix.js](../docs/assets/matrix.js) 的硬件与天空端顺序。列表按硬件和天空端排列，DJI 原厂天空端与整机统一放在末组。新增型号无需手动排序也会显示。调整顺序时编辑 `hardwareOrder`、`airOrder` 和 `djiAir`，然后重新生成网站。
 
 默认打开交叉表。选择列表后分享链接会带上 `view=list`，原有 `view=grid` 链接仍可用。八个下拉框均支持多选，栏内取并集，跨栏取交集。分享链接按表单规则重复参数名，[示例](https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+N3&hardware=DJI+Goggles+3&air=P1+AIO&air=Ascent+Lite%2B&view=grid)可对比两款眼镜和两款天空端。交叉表只按地面硬件分行、天空端分列。同格内按软件、MOD、功能和接收方式分别展示。仅有图传时省略角标。同格有图传和遥控时分别标注，单独分享遥控仍保留“遥控”。同格有多种接收方式时注明各自方式。
 
 功能按钮可切到[图传](https://cyrilluce.github.io/dji-fpv-daily/matrix/?feature=图传)或[遥控](https://cyrilluce.github.io/dji-fpv-daily/matrix/?feature=遥控)。接收方式可多选，例如[网卡接收](https://cyrilluce.github.io/dji-fpv-daily/matrix/?reception=网卡接收)。切到遥控会清空接收方式，选择接收方式会从遥控切回图传。
 
-交叉表有结果时可点「复制矩阵图」。[图片生成脚本](../docs/assets/matrix-image.js) 在浏览器内将完整筛选结果绘制成 PNG，保留主题、图例、核对日和网站地址。剪贴板不可用或权限被拒绝时改为下载。全表较大，群聊分享可先选几款硬件或天空端。
+[site.js](../docs/assets/site.js) 处理筛选、链接和弹窗。每次筛选后，[matrix.js](../docs/assets/matrix.js) 的 `summarize` 统一计算方案数、代表版本、验证状态和异常提示。网页和 [matrix-image.js](../docs/assets/matrix-image.js) 共用同一份交叉表数据，每行对应一种硬件，每格包含零张或多张方案卡片。修改卡片内容只需调整 `matrix.js`，网页和图片各自负责排版。
+
+交叉表有结果时可点「复制矩阵图」。浏览器将完整筛选结果绘制成 PNG，保留主题、图例、核对日和网站地址。剪贴板不可用或权限被拒绝时改为下载。全表较大，群聊分享可先选几款硬件或天空端。
 
 [theme.css](../docs/assets/theme.css) 集中定义配色，随系统主题实时切换。[site.css](../docs/assets/site.css) 使用语义变量，列表、交叉表、图例和详情共用一套状态样式。导出图片沿用页面的实际配色。
 
@@ -83,7 +85,7 @@ python3 -m http.server 8090 --directory docs --bind 127.0.0.1
 
 用浏览器打开本地服务预览。直接双击 HTML 可能无法加载 JSON。Pages 从 main 分支的 docs 目录发布，保留 .nojekyll。网页和 RSS 从已审校的 Markdown 与群聊文字生成，公网只用静态文件。生成的 HTML 不手改。文章保留原始来源链接和当期兼容表，最新组合以 JSON 为准。
 
-修改校验或采集脚本后运行 `python3 -m unittest discover -s tools`。修改筛选或主题后，可在上述本地服务运行时用另一个终端执行 `node tools/check-matrix.cjs`。这项可选检查需要 Node.js、Playwright 和 Chrome。
+修改校验或采集脚本后运行 `python3 -m unittest discover -s tools`。修改矩阵规则后运行 `node --test tools/test-matrix.js`，仅需 Node.js（已用 Node 24 验证）。要检查筛选、主题和图片导出，在上述本地服务运行时用另一个终端执行 `node tools/check-matrix.cjs`，另需 Playwright 和 Chrome。
 
 群聊版首行写日期和北京时间，空行分隔，消息用一句短标题加句号和正文，末行写当期网站的完整 URL。首页展示每条消息的首句，归档可按日期或消息内容检索。每日事件表按「时间、事件、来源」三列记录，同一事件多个来源放在同一行。RSS 提供最近 30 期。
 

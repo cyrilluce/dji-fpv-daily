@@ -134,6 +134,9 @@ def asset(name):
 
 def shell(path, title, active, content, description):
     base = '../' * path.count('/') or './'
+    modules = {'': ('matrix',), 'matrix/': ('matrix', 'matrix-image')}.get(path, ())
+    preloads = ''.join(f'<link rel="modulepreload" id="{name}-module" href="{base}{asset(name + ".js")}">'
+                       for name in modules)
     nav = ''.join(f'<a href="{base+link}" class="{"current" if active==name else ""}">{name}</a>'
                   for link,name in [('', '今日速览'),('matrix/','兼容矩阵'),('archive/','日报归档'),('summary/','阶段总结')])
     return f'''<!doctype html>
@@ -144,7 +147,7 @@ def shell(path, title, active, content, description):
 <link rel="icon" href="{base}assets/mark.svg">
 <link rel="stylesheet" href="{base}{asset('theme.css')}"><link rel="stylesheet" href="{base}{asset('site.css')}">
 <link rel="alternate" type="application/rss+xml" href="{base}feed.xml" title="FPV 日报">
-<script defer src="{base}{asset('site.js')}"></script></head>
+{preloads}<script defer src="{base}{asset('site.js')}"></script></head>
 <body data-base="{base}"><header><div class="wrap bar">
 <a class="brand" href="{base}"><img src="{base}assets/mark.svg" width="40" height="35" alt="">FPV 日报</a>
 <nav>{nav}</nav>
@@ -206,19 +209,17 @@ def matrix_view():
     features=''.join(f'<button data-feature="{name}">{name or "全部"}</button>' for name in ('', *RECEPTIONS))
     filters=''.join(f'<details name="filters" data-field="{k}"><summary>{title}<span>全部</span></summary>'
                     f'<div class="choices" role="group" aria-label="{title}"></div></details>' for k,title in fields.items())
-    legend=''.join(f'<span class="badge" data-status="{s}">{s}</span>' for s in STATUS)
     return f'''<section class="intro"><div class="stamp"><i></i><span id="checked">兼容性记录</span></div>
 <h1>兼容矩阵</h1><p>按方案看概况，点开比较版本、实飞和延迟。切到列表可逐条查看。</p></section>
-<section id="matrix" class="paper" data-scheme="{" ".join(SCHEME)}" data-highlights="{" ".join(HIGHLIGHTS)}" data-timings="{" ".join(TIMINGS)}" data-receptions="{" ".join(RECEPTIONS['图传'])}"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
+<section id="matrix" class="paper" data-statuses="{" ".join(STATUS)}" data-scheme="{" ".join(SCHEME)}" data-highlights="{" ".join(HIGHLIGHTS)}" data-timings="{" ".join(TIMINGS)}" data-receptions="{" ".join(RECEPTIONS['图传'])}"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
 <button type="reset" class="text">重置筛选</button><button type="button" class="btn" id="share">复制筛选链接</button>
 <button type="button" class="btn primary" id="copy-matrix" hidden>复制矩阵图</button></div><div class="fields">{filters}</div></form>
 <div class="switches"><div class="group" role="group" aria-label="功能">{features}</div>
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="grid">交叉表</button><button data-view="list">列表</button></div></div>
-<div class="legend" hidden>{legend}<span>— 暂无记录</span></div>
+<div class="legend" hidden></div>
 <div id="results">载入数据中…</div>
 <div class="guide">图传和遥控分别验证。图传的“实机验证”表示真机已收到画面，尚无该版本的实飞记录。“实飞稳定”需同版本多方反复实飞，且有连续运行和弱信号恢复记录。未评估表示证据不足。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></div></section>
-<dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>
-<script type="module" src="../{asset('matrix-image.js')}"></script>'''
+<dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>'''
 
 
 def report(day):

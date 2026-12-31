@@ -6,6 +6,7 @@ async function checkImage(page) {
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', {value: {async write([item]) {
       const png = await item.getType('image/png');
+      window.copiedPng = png;
       const bitmap = await createImageBitmap(png);
       const ctx = document.createElement('canvas').getContext('2d');
       ctx.drawImage(bitmap, 0, 0);
@@ -29,6 +30,18 @@ async function checkImage(page) {
   const small = await copy();
   assert(small.width < full.width && small.height < full.height);
   assert.notDeepEqual(small.pixel, full.pixel);
+  // A renderer-only change must not alter the exported content.
+  await page.evaluate(() => {
+    window.originalPng = window.copiedPng;
+    document.querySelector('#results').replaceChildren();
+    document.querySelector('#total').textContent = 'Custom counter';
+  });
+  await copy();
+  assert(await page.evaluate(async () => {
+    const a = new Uint8Array(await window.originalPng.arrayBuffer());
+    const b = new Uint8Array(await window.copiedPng.arrayBuffer());
+    return a.length === b.length && a.every((byte, i) => byte === b[i]);
+  }));
   await page.evaluate(() => { navigator.clipboard.write = () => Promise.reject(new Error('denied')); });
   const [file] = await Promise.all([page.waitForEvent('download'), page.click('#copy-matrix')]);
   assert(file.suggestedFilename().endsWith('.png'));
