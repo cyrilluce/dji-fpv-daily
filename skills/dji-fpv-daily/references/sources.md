@@ -23,7 +23,7 @@
 
 - **Goggles 3（G3，zv902）与 Goggles N3（N3，zv300）**　[TinkerGlass 主仓](https://github.com/tinkerglass-org/tinkerglass) · [正式站](https://tinkerglass.org/app/) · [开发站](https://dev.tinkerglass.org/app/) · [插件目录](https://api.tinkerglass.org/repos) · [插件审核](https://github.com/tinkerglass-org/tinkerglass-mods) · [OpenDJI](https://github.com/LAP87/OpenDJI)。核对每个包声明的机型、固件、依赖和实机验证，记录可用的旧版本。
 - **Goggles 2（G2，zv900）与 Integra**　[TinkerGlass G2 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) · [Integra 讨论 #248](https://github.com/tinkerglass-org/tinkerglass/issues/248) · [GxVRX](https://github.com/Twotoz/GxVRX)。分别跟踪原型、测试名额、公开包和完整源码。HaloOS 另见下方每日核对项。
-- **DJI FPV Goggles V1 / V2**　[Tinker V2](https://github.com/neonlightzz/tinkerv2) · [fpv.wtf](https://github.com/fpv-wtf) · [WTFOS](https://github.com/fpv-wtf/wtfos) · [MSP-OSD](https://github.com/fpv-wtf/msp-osd) · [DigiView](https://github.com/fpvout/DigiView-Android)。跟进老天空端、Vista、Link、视频输出与 OSD。V2 和 Goggles 2 分开建表。
+- **DJI FPV Goggles V1 / V2**　[Tinker V2](https://github.com/neonlightzz/tinkerv2) · [fpv.wtf](https://github.com/fpv-wtf) · [WTFOS](https://github.com/fpv-wtf/wtfos) · [MSP-OSD](https://github.com/fpv-wtf/msp-osd) · [DigiView](https://github.com/fpvout/DigiView-Android)。跟进老天空端、Vista、Link、视频输出与 OSD。V2 和 Goggles 2 分开建表。[板砖等小型化改装](https://www.bilibili.com/video/BV1iz4y1J7r1/)按实际 V1 / V2 主板和模拟接收模块核实，与原机内置射频接收分开记录。
 - **原厂基线**　[DJI 下载中心](https://www.dji.com/downloads) · [DJI 机型兼容说明](https://support.dji.com/help/content?customId=01700010143&spaceId=17) · [O4 Air Unit FAQ](https://www.dji.com/o4-air-unit/faq)。按设备查发布说明、官方配对范围和升级影响。早期 Goggles / Racing Edition、新机型有相关项目时纳入。
 
 ### 02　模拟 5.8 GHz

@@ -1318,5 +1318,35 @@
     "note": "P1 Air 切到 720p60 后，1080p HDMI 显示竖条的问题已在这台 Nano 上复测修复。",
     "source": "https://github.com/gehee/fpvOS/pull/77",
     "checked": "2026-12-31"
+  },
+  {
+    "hardware": "DJI FPV Goggles V1",
+    "software": "原厂固件",
+    "firmware": "按机型匹配",
+    "mod": null,
+    "build": null,
+    "air": "DJI FPV Air Unit（初代）",
+    "airFirmware": "原厂固件",
+    "kind": "图传",
+    "release": "原厂配套",
+    "status": "官方支持",
+    "note": "2019 年初代 DJI FPV 飞行眼镜，V1 为便于区分的通称。大疆首发套装包含初代 FPV 天空端。",
+    "source": "https://www.dji.com/media-center/announcements/take-drone-racing-to-the-next-level-with-the-dji-digital-fpv-ecosystem",
+    "checked": "2026-12-31"
+  },
+  {
+    "hardware": "DJI FPV Goggles V2",
+    "software": "原厂固件",
+    "firmware": "按机型匹配",
+    "mod": null,
+    "build": null,
+    "air": "DJI FPV Air Unit（初代）",
+    "airFirmware": "原厂固件",
+    "kind": "图传",
+    "release": "原厂配套",
+    "status": "官方支持",
+    "note": "大疆 DJI FPV 用户手册第 31 页列出初代 DJI FPV 天空端，受当地 5.8 GHz 频段可用性限制。",
+    "source": "https://dl.djicdn.com/downloads/DJI_FPV/20210615/DJI_FPV_User_Manual_CHS.pdf#page=31",
+    "checked": "2026-12-31"
   }
 ]

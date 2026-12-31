@@ -43,6 +43,23 @@ function badge(state) {
 function splitCell(top,sub) {
   return '<div>'+safe(top || '无')+'</div>'+(sub ? '<small>'+safe(sub)+'</small>' : '');
 }
+// 排序只影响展示。暂未排序的新型号放在 DJI 原厂天空端之前。
+const hardwareOrder=[
+  'DJI Goggles 3','DJI Goggles N3','DJI Goggles 2','DJI Goggles Integra',
+  'DJI FPV Goggles V2','DJI FPV Goggles V1','RTL8812BU','Ascent VRX Pro','Ascent VRX',
+  'BETAFPV VR04 HD','P1 HD VRX 标准版','BETAFPV VR04 HD Pro','MT7921AU',
+  'P1 HD VRX Nano','Skyzone SteadyDigital','HGLRC Draco VRX','USB 网卡（未分型）'
+];
+const airOrder=[
+  '5.8G 模拟','HDZero','Walksnail Moonlight','Ascent Lite','Ascent Lite+',
+  'P1 AIO','P1 Air','P1（未分型）','fpvOS（未分型）'
+];
+const djiAir=['O4 Air Unit Pro','O4 Air Unit','O3 Air Unit','DJI FPV Air Unit（初代）','Avata 2','Neo'];
+function ordered(values,first,last=[]) {
+  const present=new Set(values);
+  const extra=[...present].filter(v=>!first.includes(v)&&!last.includes(v));
+  return [...first,...extra,...last].filter(v=>present.has(v));
+}
 function listView(data) {
   let html='<div class="scroll"><table class="list"><thead><tr>'+
     ['地面硬件','软件平台 / 固件','MOD / 版本','天空端 / 固件','验证情况','核对日'].map(s=>'<th>'+s+'</th>').join('')+
@@ -64,8 +81,9 @@ function gridOption(r) {
     '<strong>'+safe(r.status)+'<span>'+safe(r.kind)+'</span></strong>'+
     details.filter(text=>text!=='未注明').map(text=>'<span>'+safe(text)+'</span>').join('')+'</button>';
 }
-function gridView(data) {
-  const cols=unique(data.map(r=>r.air));
+function gridView(data,axes) {
+  const present=new Set(data.map(r=>r.air));
+  const cols=axes.air.filter(air=>present.has(air));
   const groups=new Map();
   for(const r of data) {
     if(!groups.has(r.hardware)) groups.set(r.hardware,[]);
@@ -73,7 +91,9 @@ function gridView(data) {
   }
   let html='<div class="scroll" tabindex="0"><table class="cross"><thead><tr><th scope="col">地面硬件</th>'+
     cols.map(c=>'<th scope="col">'+safe(c)+'</th>').join('')+'</tr></thead><tbody>';
-  for(const [hardware,group] of groups) {
+  for(const hardware of axes.hardware) {
+    const group=groups.get(hardware);
+    if(!group)continue;
     html+='<tr><th scope="row">'+safe(hardware)+'</th>';
     for(const air of cols) {
       const options=group.filter(r=>r.air===air).map(gridOption).join('');
@@ -88,7 +108,11 @@ async function start() {
   if(!response.ok) throw Error('matrix');
   const data=(await response.json()).map((r,id)=>({...r,id,mod:r.mod||'无 MOD'}));
   const form=$('#filters')||$('#quick');
-  const options=name=>unique(data.map(r=>r[name]));
+  const axes={
+    hardware:ordered(data.map(r=>r.hardware),hardwareOrder),
+    air:ordered(data.map(r=>r.air),airOrder,djiAir)
+  };
+  const options=name=>axes[name]||unique(data.map(r=>r[name]));
   if(form.id==='quick') {
     for(const select of all('select',form)) {
       for(const val of options(select.name)) select.add(new Option(val,val));
@@ -97,7 +121,11 @@ async function start() {
     return;
   }
   $('#checked').textContent='最近核对　'+data.map(r=>r.checked).sort().pop();
-  const aliases={'DJI Goggles 3':'G3 zv902','DJI Goggles N3':'N3 zv300','DJI Goggles 2':'G2 zv900','DJI FPV Goggles V2':'V2'};
+  const sorted=[...data].sort((a,b)=>
+    djiAir.includes(a.air)-djiAir.includes(b.air)||
+    axes.hardware.indexOf(a.hardware)-axes.hardware.indexOf(b.hardware)||
+    axes.air.indexOf(a.air)-axes.air.indexOf(b.air));
+  const aliases={'DJI Goggles Integra':'飞行眼镜一体版 G2一体','DJI Goggles 3':'G3 zv902','DJI Goggles N3':'N3 zv300','DJI Goggles 2':'G2 zv900','DJI FPV Goggles V2':'V2'};
   let kind='',view='list';
   const output=$('#results'), dialog=$('#evidence');
   const incoming=new URLSearchParams(location.search);
@@ -148,7 +176,7 @@ async function start() {
       if(values.length)filters.push([name,values]);
     }
     const terms=query.split(/\s+/).filter(Boolean).map(plain);
-    const rows=data.filter(r=>{
+    const rows=sorted.filter(r=>{
       if(kind&&r.kind!==kind)return false;
       if(!filters.every(([name,values])=>values.includes(r[name])))return false;
       if(!terms.length)return true;
@@ -159,7 +187,7 @@ async function start() {
     all('[data-kind]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.kind===kind));
     all('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));
     $('#total').textContent=rows.length+' / '+data.length+' 条';
-    output.innerHTML=rows.length ? (view==='grid'?gridView(rows):listView(rows)) :
+    output.innerHTML=rows.length ? (view==='grid'?gridView(rows,axes):listView(rows)) :
       '<div class="blank"><h3>暂无这个组合的记录</h3><p>尚未收录不代表不兼容。可减少筛选条件，或查看相邻版本。</p><button class="btn primary" id="clear">清除筛选</button></div>';
     if($('#clear'))$('#clear').onclick=()=>form.reset();
   }
