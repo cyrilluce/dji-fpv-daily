@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 
 CN = timezone(timedelta(hours=8))
 SIGNALS = {
-    "稳定性": re.compile(r"实飞|试飞|台架|稳定|黑屏|冻[结屏]|花屏|卡顿|掉帧|丢图|断链|重连|恢复|重锁|过热|回归|"
+    "稳定性": re.compile(r"实飞|试飞|台架|实机验证|真机测试|连续运行|稳定|黑屏|冻[结屏]|花屏|卡顿|掉帧|丢图|断链|重连|恢复|重锁|过热|回归|"
                        r"\b(?:unstable|stable|stability|bench|flights?|flew|flown|freez\w*|froze\w*|"
                        r"stutter\w*|black ?screen|dropouts?|dropped frames?|signal loss|relock\w*|"
                        r"reconnect\w*|overheat\w*|regressions?)\b", re.I),

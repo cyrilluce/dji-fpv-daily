@@ -89,7 +89,7 @@ async function check(browser) {
     const states = records.map(i => data[i].status);
     assert(states.includes(status));
     if (states.includes('实飞记录')) assert.equal(status, '实飞记录');
-    else if (states.includes('台架出图') && !states.includes('官方支持')) assert.equal(status, '台架出图');
+    else if (states.includes('实机验证') && !states.includes('官方支持')) assert.equal(status, '实机验证');
     assert(records.every(i => key(data[i]) === key(r)));
     assert.deepEqual([rows[row], cols[col]], [r.hardware, r.air]);
     const detail = r.stability === '多方试飞' ? '多方实飞' : r.stability;
@@ -154,9 +154,9 @@ async function check(browser) {
   const latest = data.find(r => r.hardware === 'DJI Goggles 3' && r.mod === 'Analog FPV' && r.highlight === '最新发布');
   assert((await cell.innerText()).includes('最新发布 ' + latest.build));
   await page.click('[data-field="status"] summary');
-  await page.check('input[value="台架出图"]');
+  await page.check('input[value="实机验证"]');
   await page.keyboard.press('Escape');
-  assert.equal(await page.locator('.cross button').first().getAttribute('data-status'), '台架出图');
+  assert.equal(await page.locator('.cross button').first().getAttribute('data-status'), '实机验证');
   assert(!(await page.locator('.cross').innerText()).includes('多方实飞'));
   await page.click('[data-field="status"] summary');
   await page.click('[data-field="status"] button');
@@ -171,17 +171,25 @@ async function check(browser) {
   await page.waitForSelector('.list');
   assert.deepEqual(await ids(), data.flatMap((r,i) => times.includes(r.latency?.type) ? [i] : []));
   await page.click('[data-field="stability"] summary');
-  await page.check('input[value="连续台架"]');
+  await page.check('input[value="连续运行"]');
   await page.keyboard.press('Escape');
   await page.reload();
   await page.waitForSelector('.list');
-  const runs = data.flatMap((r,i) => r.stability === '连续台架' && times.includes(r.latency?.type) ? [i] : []);
+  const runs = data.flatMap((r,i) => r.stability === '连续运行' && times.includes(r.latency?.type) ? [i] : []);
   assert(runs.length);
   assert.deepEqual(await ids(), runs);
   await page.locator('.detail').first().click();
   const sample = data[+(await page.locator('.list [data-id]').first().getAttribute('data-id'))];
   assert((await page.locator('#record').textContent()).includes(sample.latency.test));
   await page.keyboard.press('Escape');
+  await page.goto(base + 'matrix/?status=台架出图&stability=仅台架&stability=连续台架');
+  await page.waitForSelector('.cross');
+  const legacy = new URL(page.url()).searchParams;
+  assert.equal(legacy.get('status'), '实机验证');
+  assert.deepEqual(legacy.getAll('stability').sort(), ['暂无实飞','连续运行'].sort());
+  assert.deepEqual(await ids(), data.flatMap((r,i) =>
+    r.status === '实机验证' && (!r.stability || r.stability === '连续运行') ? [i] : []));
+  assert(!(await page.locator('#matrix').innerText()).includes('台架'));
   await page.goto(base + 'matrix/?stability=实飞稳定');
   await page.waitForSelector('#clear, .cross');
   assert.deepEqual(await ids(), data.flatMap((r,i) => r.stability === '实飞稳定' ? [i] : []));
@@ -192,13 +200,13 @@ async function check(browser) {
   assert.deepEqual((await quick('air')).slice(1), cols.slice(1));
 
   // Only the matching fix retires an alert. Keep the old incident searchable.
-  const repair = {...latest, build: '0.7.1', firmware: 'paired', highlight: '修复版', status: '台架出图', stability: '修复待复测'};
+  const repair = {...latest, build: '0.7.1', firmware: 'paired', highlight: '修复版', status: '实机验证', stability: '修复待复测'};
   const incident = {...repair, build: '0.7.0', highlight: undefined, status: '实测异常', stability: undefined,
     source: 'https://example.org/issue', fixSource: repair.source};
   const other = {...incident, build: '0.7.2', firmware: 'other', source: 'https://example.org/other', fixSource: undefined};
   await page.route('**/compatibility.json', route => route.fulfill({json: [incident,repair,other]}));
   await page.goto(base + 'matrix/');
-  assert.equal(await cell.getAttribute('data-status'), '台架出图');
+  assert.equal(await cell.getAttribute('data-status'), '实机验证');
   assert.equal(await cell.locator('[data-status="实测异常"]').innerText(), '0.7.2 · 实测异常');
   await page.fill('input[name="q"]','0.7.0');
   assert.equal(await page.locator('.cross button').first().getAttribute('data-status'), '实测异常');
@@ -211,7 +219,7 @@ async function check(browser) {
   // A new failure must remain visible even when an older build was stable.
   await page.route('**/compatibility.json', route => route.fulfill({json: [
     {...latest, build: 'older', highlight: undefined, status: '实飞记录', stability: '实飞稳定'},
-    {...latest, build: 'newer-rc', highlight: undefined, status: '台架出图', stability: undefined},
+    {...latest, build: 'newer-rc', highlight: undefined, status: '实机验证', stability: undefined},
     {...latest, build: 'newer', status: '实测异常', stability: undefined}
   ]}));
   await page.goto(base + 'matrix/');
@@ -219,7 +227,7 @@ async function check(browser) {
   assert((await cell.innerText()).includes('实飞稳定 · older'));
   assert.equal(await cell.locator('[data-status="实测异常"]').innerText(), '最新发布 newer · 实测异常');
   await page.fill('input[name="q"]', 'newer');
-  assert.equal(await cell.getAttribute('data-status'), '台架出图');
+  assert.equal(await cell.getAttribute('data-status'), '实机验证');
   assert(!(await cell.innerText()).includes('实飞稳定'));
 }
 chromium.launch({ channel: 'chrome' }).then(browser => check(browser).finally(() => browser.close()));

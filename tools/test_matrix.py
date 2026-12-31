@@ -7,8 +7,8 @@ from tools.site import check_matrix
 class MatrixTest(unittest.TestCase):
     row = dict(hardware='G3', software='Platform', mod='Analog', air='5.8G', kind='图传',
                firmware='1', softwareVersion='2', build='3', airFirmware='NTSC',
-               release='发布包', status='台架出图', checked='2026-12-31',
-               note='台架记录', source='https://example.org/bench')
+               release='发布包', status='实机验证', checked='2026-12-31',
+               note='真机测试记录', source='https://example.org/bench')
 
     def test_version_identity(self):
         check_matrix([self.row, dict(self.row, softwareVersion='2.1'), dict(self.row, build='4')])

@@ -4,9 +4,9 @@
 <link rel="canonical" href="https://cyrilluce.github.io/dji-fpv-daily/summary/"><meta property="og:title" content="阶段总结 · FPV 日报">
 <meta property="og:description" content="按用途了解当前能用的设备组合、实测范围和限制。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/summary/">
 <link rel="icon" href="../assets/mark.svg">
-<link rel="stylesheet" href="../assets/theme.css?v=7282a26ae59d"><link rel="stylesheet" href="../assets/site.css?v=43e90e468c3c">
+<link rel="stylesheet" href="../assets/theme.css?v=7282a26ae59d"><link rel="stylesheet" href="../assets/site.css?v=08c08fa0598a">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="FPV 日报">
-<script defer src="../assets/site.js?v=222ffd55a659"></script></head>
+<script defer src="../assets/site.js?v=54839b84665d"></script></head>
 <body data-base="../"><header><div class="wrap bar">
 <a class="brand" href="../"><img src="../assets/mark.svg" width="40" height="35" alt="">FPV 日报</a>
 <nav><a href="../" class="">今日速览</a><a href="../matrix/" class="">兼容矩阵</a><a href="../archive/" class="">日报归档</a><a href="../summary/" class="current">阶段总结</a></nav>
@@ -36,12 +36,12 @@
 </tr>
 <tr>
 <td>用 DJI 眼镜收 fpvOS</td>
-<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md" target="_blank" rel="noopener noreferrer">G3 + P1 AIO</a> 有短飞记录。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md" target="_blank" rel="noopener noreferrer">N3 + P1</a> 有台架画面</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md" target="_blank" rel="noopener noreferrer">G3 + P1 AIO</a> 有短飞记录。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md" target="_blank" rel="noopener noreferrer">N3 + P1</a> 已在真机上收到画面</td>
 <td>N3 实测未注明具体 P1 板型。不能推定原厂机载固件兼容</td>
 </tr>
 <tr>
 <td>用 G3 收 Walksnail</td>
-<td><a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">open-avatar + Moonlight</a> 近距离台架最长 19 分钟</td>
+<td><a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">open-avatar + Moonlight</a> 近距离测试最长 19 分钟</td>
 <td>需要独立实飞与其他天空端复现</td>
 </tr>
 <tr>
@@ -75,7 +75,7 @@
 <tbody>
 <tr>
 <td>G3 / N3 · TinkerGlass 模拟</td>
-<td><a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md" target="_blank" rel="noopener noreferrer">项目将 G3 1600 列为稳定</a>，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93" target="_blank" rel="noopener noreferrer">0.11.0 这轮</a>仅测 NTSC 台架。N3 0900 的 23 分钟实飞不能代表 1500</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md" target="_blank" rel="noopener noreferrer">项目将 G3 1600 列为稳定</a>，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93" target="_blank" rel="noopener noreferrer">0.11.0 这轮</a>仅用 NTSC 相机做了真机测试，未实飞。N3 0900 的 23 分钟实飞不能代表 1500</td>
 <td><a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md" target="_blank" rel="noopener noreferrer">早期 G3 构建</a>用 240 fps 测得约 27 ms，缺新构建同场复测</td>
 </tr>
 <tr>
@@ -90,12 +90,12 @@
 </tr>
 <tr>
 <td>G3 · open-avatar + Moonlight</td>
-<td><a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">项目台架记录</a>最长 19 分钟未断链，未实飞</td>
+<td><a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">项目的真机测试记录</a>最长 19 分钟未断链，未实飞</td>
 <td>另一次 17 分钟测试中，1080p60 机内计时约 32 ms，最慢 77 ms，待外部拍摄核实</td>
 </tr>
 <tr>
 <td>Ascent VRX Pro + Lite+ · fpvOS 2026.10.beta4</td>
-<td><a href="https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md" target="_blank" rel="noopener noreferrer">台架用光电二极管测量</a>，每档约 100 次</td>
+<td><a href="https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md" target="_blank" rel="noopener noreferrer">用光电二极管测量端到端延迟</a>，每档约 100 次</td>
 <td>默认 864p120 端到端中位 29.8 ms。分屏模式的 24.6 ms 只看上半屏，下半屏再晚 8–10 ms</td>
 </tr>
 <tr>
@@ -108,7 +108,7 @@
 <p><strong>网卡稳定性要看手机和 USB 连接。</strong> <a href="https://github.com/Auburn/fpvDROID/issues/225" target="_blank" rel="noopener noreferrer">同一飞手用同一网卡对比</a>，Galaxy S9+ 直连 OTG 在 40 MS/s 下 60 秒内每秒都有丢数，<a href="https://github.com/Auburn/fpvDROID/issues/225#issuecomment-8192688913" target="_blank" rel="noopener noreferrer">换 S23 Ultra</a>则反馈很少丢数。报告只验证 USB 传输，未标明天空端，暂不据此评价某种图传的实飞表现。</p>
 <p><a href="https://www.dji.com/o4-air-unit/specs" target="_blank" rel="noopener noreferrer">DJI O4 规格</a>给出开阔无干扰环境中的最低图传延迟，矩阵单列为「官方标称」。选设备时先看故障和恢复，再对照同一测法下的典型延迟与尖峰。</p>
 <h2 id="g3-用-tinkerglass-飞模拟和-visor-有多近">G3 用 TinkerGlass 飞模拟，和 Visor 有多近？</h2>
-<p><strong>已有多方实飞。</strong> <a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&amp;air=5.8G+模拟" target="_blank" rel="noopener noreferrer">看 G3 模拟方案与版本</a>。此前仅把 0.11.0 这一轮的台架验证放在显眼位置，容易低估整套方案的实飞积累。</p>
+<p><strong>已有多方实飞。</strong> <a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&amp;air=5.8G+模拟" target="_blank" rel="noopener noreferrer">看 G3 模拟方案与版本</a>。此前仅把 0.11.0 这一轮的实机验证放在显眼位置，容易低估整套方案的实飞积累。</p>
 <ul>
 <li><strong>飞手录像</strong>　<a href="https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/" target="_blank" rel="noopener noreferrer">0.3.2 与 Steadyview 3.3 同场</a>、<a href="https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/" target="_blank" rel="noopener noreferrer">夜飞 DVR</a>、<a href="https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/" target="_blank" rel="noopener noreferrer">花式动作</a>和<a href="https://www.reddit.com/r/fpv/comments/1ytpjpl/first_analog_flight/" target="_blank" rel="noopener noreferrer">曝光反馈</a>提供了不同场景的证据。后三帖未能对应到确切发布包。录像不能量出目镜延迟。</li>
 <li><strong>项目实飞</strong>　<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27" target="_blank" rel="noopener noreferrer">四包电联调</a>未见射频重启。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30" target="_blank" rel="noopener noreferrer">另两次试飞</a>的接收进程持续 2 小时 53 分钟，有图像的只有前 32 分钟。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49" target="_blank" rel="noopener noreferrer">弱信号模式对照</a>有三次短飞，G3 在前两次启用新模式，清晰场比例一降一升。</li>
@@ -159,7 +159,7 @@
 <li><strong>真实延迟。</strong> <a href="https://github.com/Auburn/fpvDROID/pull/240" target="_blank" rel="noopener noreferrer">fpvDROID 的分条绘制</a>、眼镜内部计时、<a href="https://www.reddit.com/r/fpv/comments/1ys3k06/dji_goggles_n3_analog_with_openn3display_v063_mod/" target="_blank" rel="noopener noreferrer">高速相机同场对比</a>测量范围不同，不能直接排名。</li>
 </ol>
 <h2 id="阅读说明">阅读说明</h2>
-<p>这里按用途维护当前判断。固件尾号 0900、1500、1600 分别指 01.00.0900、01.00.1500、01.00.1600。跨设备比较时同时核对机型、固件和插件版本。发布包只能证明有对应构建，台架出图也无法保证实飞可靠。</p>
+<p>这里按用途维护当前判断。固件尾号 0900、1500、1600 分别指 01.00.0900、01.00.1500、01.00.1600。跨设备比较时同时核对机型、固件和插件版本。发布包只能证明有对应构建，真机能收到画面也无法保证实飞可靠。</p>
 <p><a href="https://github.com/cyrilluce/dji-fpv-daily/blob/main/skills/dji-fpv-daily/references/sources.md">追踪清单与项目入口</a></p>
 </article></main>
 <footer class="wrap"><span>FPV 日报　/　独立社区资料汇编</span><span><a href="https://github.com/cyrilluce/dji-fpv-daily/blob/main/skills/dji-fpv-daily/references/sources.md">信息源</a>　<a href="../feed.xml">RSS</a>　<a href="https://github.com/cyrilluce/dji-fpv-daily/issues">提交反馈 ↗</a></span></footer>

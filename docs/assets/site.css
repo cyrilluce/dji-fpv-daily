@@ -106,7 +106,7 @@ td small,th small{font-size:12px;margin-top:3px;display:block;font-weight:400}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;line-height:1.7;border-radius:6px;padding:2px 8px;white-space:nowrap}
 .badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 [data-status="官方支持"],[data-status="实飞记录"]{background:var(--confirmed-bg);color:var(--confirmed)}
-[data-status="台架出图"],[data-status="作者验证"]{background:var(--tested-bg);color:var(--tested)}
+[data-status="实机验证"],[data-status="作者验证"]{background:var(--tested-bg);color:var(--tested)}
 [data-status="项目支持"]{background:var(--declared-bg);color:var(--declared)}
 [data-status="待验证"]{background:var(--pending-bg);color:var(--pending)}
 [data-status="实测异常"],[data-status="已移除"]{background:var(--issue-bg);color:var(--issue)}

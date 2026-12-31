@@ -14,6 +14,8 @@ class EvidenceTest(unittest.TestCase):
 
     def test_release_and_units(self):
         self.assertFalse(scan.signals('NTSC at 20 MS/s'))
+        for term in ('实机验证', '真机测试', '连续运行', '台架', 'bench'):
+            self.assertIn('稳定性', scan.signals(term))
         row = dict(isPrerelease=False, tagName='v1', url='release', publishedAt='2026-12-27T16:01Z',
                    description='实飞冻结。Light to screen latency 29 ms.')
         data = dict(releases={'nodes':[row]}, issues={'nodes':[]}, pullRequests={'nodes':[]})

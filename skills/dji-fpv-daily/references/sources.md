@@ -76,7 +76,7 @@
 ### 08　性能、可靠性与项目状态
 
 - **每日核查实测文档**　[Analog FPV](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/main/README.md) · [OpenN3Display](https://github.com/nitinbngowda/OpenN3Display/blob/main/docs/ANALOG_LCD_TIMING.md) · [OpenOFDM N3](https://github.com/OpenOFDM/openofdm/blob/main/docs/N3.md) · [open-avatar](https://github.com/Rockthecasbahh/open-avatar/blob/main/README.md) · [fpvDROID](https://github.com/Auburn/fpvDROID/blob/main/README.md)。本节的 GitHub 主分支 Markdown 链接供脚本查变动，核对新增段落的实际测试日期和设备。
-- **故障与复测**　对照 [N3 飞行冻结反馈](https://github.com/nitinbngowda/OpenN3Display/issues/81) 和 [0.7.1 修复说明](https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1)，追实际飞行负载下的复现。区分台架强制中断后的恢复时间、弱信号重锁和正常画面延迟。
+- **故障与复测**　对照 [N3 飞行冻结反馈](https://github.com/nitinbngowda/OpenN3Display/issues/81) 和 [0.7.1 修复说明](https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1)，追实际飞行负载下的复现。区分真机测试中强制中断后的恢复时间、弱信号重锁和正常画面延迟。
 - **G3 模拟实飞与延迟**　[Reddit 实飞对照](https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/) · [TinyWhoop 夜飞](https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/) · [插件 #30](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30) · [弱信号 #49](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49)。在 Reddit 和 X 搜索 TinkerGlass、Visor、Analog FPV 搭配具体版本、flight、packs、DVR、first pixel 和 glass-to-glass。原作者、转载、同一段视频去重。核对连续接收时长中有画面的部分，链路局部改善不能直接换算成全链路数值。
 - **外部对照**　[高速相机测法](https://oscarliang.com/fpv-system-latency/) · [DJI O4 规格](https://www.dji.com/o4-air-unit/specs)。搜索机型与版本加「连续实飞、卡死、花屏、掉帧、重锁、端到端、延迟抖动」或 flight test、freeze、dropout、relock、glass-to-glass、P95。重点找普通飞手复测和反例。
 - 同一台天空端同场对照，区分镜头到屏幕、软件处理耗时和录像回放。记录测试方法、样本数、典型值和最差表现。参考 [fpvOS 延迟测量](https://github.com/gehee/fpvOS/blob/main/docs/LATENCY.md)、[N3 与 VR04 同步拍摄](https://www.reddit.com/r/fpv/comments/1ys3k06/dji_goggles_n3_analog_with_openn3display_v063_mod/)。
@@ -89,7 +89,7 @@
 | [N3 固件适配](https://github.com/tinkerglass-org/tinkerglass/pull/358) · [模拟 0.10.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.10.0) · [0.11.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0) | 两个模拟版本分别对应 N3 原厂 01.00.0900 和 01.00.1500。核对其他插件有没有同步适配。 |
 | [fpvOS 眼镜端发布页](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases) · [过热保护 #19](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/19) · [切换异常 #22](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/22) | 上游 v0.1.0 只发了 G3 包。N3 的保护代码已合入，仍缺真机触发证据。跟进 N3 包、模式切换与明确天空端的实飞。对照[旧移植版 Ascent Lite+ 试飞异常](https://github.com/apoorv1in/tinkerglass-mod-fpvos/pull/2#issuecomment-8183820832)，核查后续版本是否复现。 |
 | [fpvDROID #220](https://github.com/Auburn/fpvDROID/pull/220) | 作者报告手机接网卡与 fpvOS 天空端配对出图，改动尚未合并。未写明实测板型，不能据此给 P1 AIO 或 Ascent AIO 标为通过。 |
-| [OpenOFDM v0.2.4](https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4) · [open-avatar 实测](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md) | 前者发布 N3 实验包并提到弱信号恢复。后者报告 G3 与两台 Moonlight 天空端台架接收。分别追独立实飞与其他机型。 |
+| [OpenOFDM v0.2.4](https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4) · [open-avatar 实测](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md) | 前者发布 N3 实验包并提到弱信号恢复。后者报告 G3 在近距离测试中收到了两台 Moonlight 天空端的画面。分别追独立实飞与其他机型。 |
 | [Goggles 2 移植](https://github.com/tinkerglass-org/tinkerglass/pull/382) · [Integra 讨论](https://github.com/tinkerglass-org/tinkerglass/issues/248) | G2 提案尚未实现有效同步，等待真实出图。Integra 按独立机型核查。 |
 
 ## 四、信息源与发现方式
@@ -108,5 +108,5 @@
 | 手机 + 网卡，芯片待核 | 网卡接收 | fpvOS，板型未注明 | PR 未合并 | 作者报告配对出图 | [#220](https://github.com/Auburn/fpvDROID/pull/220)，未证实特定 AIO |
 
 - **发布状态**　提案、开发分支、已合并、可下载测试包、正式发布、撤回或停更。
-- **实测阶段**　离线解码、无线出图、连续台架、短飞、多次实飞。另标作者自测或独立复现、失败条件、证据日期。
+- **实测阶段**　离线解码、实机验证、连续运行、短飞、多次实飞。另标作者自测或独立复现、失败条件、证据日期。
 - **建议频率**　每日查关键项目和故障，每周扩展新仓与跨平台实测。无实质变化不重复推送。来源不可访问时标为未核对。

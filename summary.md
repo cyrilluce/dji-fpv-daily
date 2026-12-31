@@ -8,8 +8,8 @@
 |---|---|---|
 | 用 N3 飞模拟或练模拟器 | [0900 与 1500 都有模拟包](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0)。[PC Display](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/17) 和 [Screencast](https://github.com/tinkerglass-org/tinkerglass-mod-screencast/pull/13) 对应 1500 | 新版弱信号表现和同场延迟对照 |
 | 用 DJI 眼镜收 HDZero | [OpenOFDM 0.2.4](https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4) 有 G3 1600 和 N3 0900 实验包 | 未见 N3 1500 对应包。丢图重锁和长时间使用仍需复测 |
-| 用 DJI 眼镜收 fpvOS | [G3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md) 有短飞记录。[N3 + P1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md) 有台架画面 | N3 实测未注明具体 P1 板型。不能推定原厂机载固件兼容 |
-| 用 G3 收 Walksnail | [open-avatar + Moonlight](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md) 近距离台架最长 19 分钟 | 需要独立实飞与其他天空端复现 |
+| 用 DJI 眼镜收 fpvOS | [G3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md) 有短飞记录。[N3 + P1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md) 已在真机上收到画面 | N3 实测未注明具体 P1 板型。不能推定原厂机载固件兼容 |
+| 用 G3 收 Walksnail | [open-avatar + Moonlight](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md) 近距离测试最长 19 分钟 | 需要独立实飞与其他天空端复现 |
 | 用网卡替代专用接收器 | [RTL8812BU + fpvDROID](https://github.com/Auburn/fpvDROID) 有模拟与 HDZero 发布版 | [网卡直收 fpvOS](https://github.com/Auburn/fpvDROID/pull/220) 仍处提案阶段，未证实具体 AIO |
 | 复用老眼镜 | [FPV Goggles V2](https://github.com/neonlightzz/tinkerv2) 单机已收模拟。另一款眼镜 Goggles 2 有 [HaloOS 实飞记录](https://halo.racecopter.io/analog.html) | Goggles 2 的 [TinkerGlass 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) 尚未出图 |
 | 第三方遥控器控制 DJI | [RC Bridge 0.3.3](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md) 作者报告 G3 配 Avata 2、O4 标准版和 Pro | N3 适配、失联保护、原厂遥控恢复和独立复现仍需跟进 |
@@ -22,11 +22,11 @@
 
 | 组合 | 稳定性证据 | 延迟怎么看 |
 |---|---|---|
-| G3 / N3 · TinkerGlass 模拟 | [项目将 G3 1600 列为稳定](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md)，[0.11.0 这轮](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93)仅测 NTSC 台架。N3 0900 的 23 分钟实飞不能代表 1500 | [早期 G3 构建](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md)用 240 fps 测得约 27 ms，缺新构建同场复测 |
+| G3 / N3 · TinkerGlass 模拟 | [项目将 G3 1600 列为稳定](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md)，[0.11.0 这轮](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93)仅用 NTSC 相机做了真机测试，未实飞。N3 0900 的 23 分钟实飞不能代表 1500 | [早期 G3 构建](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md)用 240 fps 测得约 27 ms，缺新构建同场复测 |
 | N3 · OpenN3Display | [0.7.0 有飞行中冻结反馈](https://github.com/nitinbngowda/OpenN3Display/issues/81)。[0.7.1](https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1)通过真机压力测试，仍缺自然飞行负载复测 | [4849ca3 测试构建](https://github.com/nitinbngowda/OpenN3Display/blob/v0.7.0/docs/ANALOG_LCD_TIMING.md#glass-to-glass)测 42 次闪光，端到端平均 29.6 ms，最慢 44.1 ms。0.7.1 人为中断后约 2 秒恢复，两个指标分开看 |
 | G3 · Visor 模拟 | [早期测试版有独立试飞](https://oscarliang.com/dji-goggles-3-visor-analog-review/)，开 Visor 录像会影响实时画面 | [光源到屏幕](https://oscarliang.com/fpv-system-latency/)平均约 20 ms。弱信号下有波动体感，未给最差值 |
-| G3 · open-avatar + Moonlight | [项目台架记录](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md)最长 19 分钟未断链，未实飞 | 另一次 17 分钟测试中，1080p60 机内计时约 32 ms，最慢 77 ms，待外部拍摄核实 |
-| Ascent VRX Pro + Lite+ · fpvOS 2026.10.beta4 | [台架用光电二极管测量](https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md)，每档约 100 次 | 默认 864p120 端到端中位 29.8 ms。分屏模式的 24.6 ms 只看上半屏，下半屏再晚 8–10 ms |
+| G3 · open-avatar + Moonlight | [项目的真机测试记录](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md)最长 19 分钟未断链，未实飞 | 另一次 17 分钟测试中，1080p60 机内计时约 32 ms，最慢 77 ms，待外部拍摄核实 |
+| Ascent VRX Pro + Lite+ · fpvOS 2026.10.beta4 | [用光电二极管测量端到端延迟](https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md)，每档约 100 次 | 默认 864p120 端到端中位 29.8 ms。分屏模式的 24.6 ms 只看上半屏，下半屏再晚 8–10 ms |
 | 网卡 + fpvDROID · Pixel 9a | [#240](https://github.com/Auburn/fpvDROID/pull/240) 短测没有断图，提案尚未合入。另有[部分手机 USB 冻结提醒](https://github.com/Auburn/fpvDROID/blob/v1.4.0/README.md) | 8 行分条从采样到绘制中位 2.2 ms、最差 14.6 ms。缺镜头到手机屏幕的同配置复测 |
 
 **网卡稳定性要看手机和 USB 连接。** [同一飞手用同一网卡对比](https://github.com/Auburn/fpvDROID/issues/225)，Galaxy S9+ 直连 OTG 在 40 MS/s 下 60 秒内每秒都有丢数，[换 S23 Ultra](https://github.com/Auburn/fpvDROID/issues/225#issuecomment-8192688913)则反馈很少丢数。报告只验证 USB 传输，未标明天空端，暂不据此评价某种图传的实飞表现。
@@ -35,7 +35,7 @@
 
 ## G3 用 TinkerGlass 飞模拟，和 Visor 有多近？
 
-**已有多方实飞。** [看 G3 模拟方案与版本](https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&air=5.8G+模拟)。此前仅把 0.11.0 这一轮的台架验证放在显眼位置，容易低估整套方案的实飞积累。
+**已有多方实飞。** [看 G3 模拟方案与版本](https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&air=5.8G+模拟)。此前仅把 0.11.0 这一轮的实机验证放在显眼位置，容易低估整套方案的实飞积累。
 
 - **飞手录像**　[0.3.2 与 Steadyview 3.3 同场](https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/)、[夜飞 DVR](https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/)、[花式动作](https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/)和[曝光反馈](https://www.reddit.com/r/fpv/comments/1ytpjpl/first_analog_flight/)提供了不同场景的证据。后三帖未能对应到确切发布包。录像不能量出目镜延迟。
 - **项目实飞**　[四包电联调](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27)未见射频重启。[另两次试飞](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30)的接收进程持续 2 小时 53 分钟，有图像的只有前 32 分钟。[弱信号模式对照](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49)有三次短飞，G3 在前两次启用新模式，清晰场比例一降一升。
@@ -69,6 +69,6 @@
 
 ## 阅读说明
 
-这里按用途维护当前判断。固件尾号 0900、1500、1600 分别指 01.00.0900、01.00.1500、01.00.1600。跨设备比较时同时核对机型、固件和插件版本。发布包只能证明有对应构建，台架出图也无法保证实飞可靠。
+这里按用途维护当前判断。固件尾号 0900、1500、1600 分别指 01.00.0900、01.00.1500、01.00.1600。跨设备比较时同时核对机型、固件和插件版本。发布包只能证明有对应构建，真机能收到画面也无法保证实飞可靠。
 
 [追踪清单与项目入口](skills/dji-fpv-daily/references/sources.md)

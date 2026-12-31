@@ -1,6 +1,6 @@
 # DJI 眼镜与开放 FPV 日报
 
-关注 DJI 眼镜、模拟与数字图传、网卡接收、开放硬件和遥控联动。每期区分软件发布、台架测试与实飞记录。
+关注 DJI 眼镜、模拟与数字图传、网卡接收、开放硬件和遥控联动。每期区分软件发布、实机验证与实飞记录。
 
 **[打开日报网站](https://cyrilluce.github.io/dji-fpv-daily/)　·　[在线兼容矩阵](https://cyrilluce.github.io/dji-fpv-daily/matrix/)　·　[订阅 RSS](https://cyrilluce.github.io/dji-fpv-daily/feed.xml)**
 
@@ -14,7 +14,7 @@
 
 ① N3 新增电脑投屏。1500 固件可在电脑和眼镜之间双向传画，模拟用 0.11.0。0900 用模拟 0.10.0，OpenOFDM 的 N3 版 HDZero 插件仍只匹配 0900。
 
-② G3 直收 Walksnail Moonlight。作者台架连续跑了 19 分钟没断链，尚未实飞。open-avatar 和 fpvOS 已能共装，需要切换使用。
+② G3 直收 Walksnail Moonlight。作者近距离测试了 19 分钟，期间没断链，尚未实飞。open-avatar 和 fpvOS 已能共装，需要切换使用。
 
 ③ P1 AIO 配 G3 已有短飞记录。N3 实验版能收 P1，但没确认具体板型，上游还没发 N3 包。
 

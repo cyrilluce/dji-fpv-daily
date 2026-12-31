@@ -4,7 +4,7 @@
 
 [群聊速览](brief.txt) · [今日事件与原始出处](sources.md) · [历期日报](../README.md) · [阶段总结](../../summary.md)
 
-> **先看版本，再看实测。** 表里的版本号表示有对应发布包。台架出图、短飞和长航时分开记录。文中保留此前的实测，供对照今天的变化。
+> **先看版本，再看实测。** 表里的版本号表示有对应发布包。实机验证、短飞和长航时实飞分开记录。文中保留此前的实测，供对照今天的变化。
 
 ## 01　眼镜与插件
 
@@ -25,7 +25,7 @@
 | [open-avatar](https://github.com/Rockthecasbahh/open-avatar/releases/tag/v0.9.1) · Walksnail | 未列 | 未列 | 0.9.1 |
 | [RC Bridge](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/releases/tag/v0.3.3) · 遥控桥接 | 未列 | 未列 | 0.3.3 |
 
-**模拟飞手**　[0.10.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.10.0) 改进弱信号恢复，修复部分 PAL 相机锁定慢和 N3 录像慢放。[0.11.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0) 调整了 1500 的屏幕刷新时序。开发者用 NTSC 相机在台架上测了出图、录像和切回 O4，[这轮没测 PAL 或实飞](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93)。
+**模拟飞手**　[0.10.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.10.0) 改进弱信号恢复，修复部分 PAL 相机锁定慢和 N3 录像慢放。[0.11.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0) 调整了 1500 的屏幕刷新时序。开发者用 NTSC 相机在真机上测试了画面接收、录像和切回 O4，[这轮没测 PAL 或实飞](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93)。
 
 **模拟器与观赛**　开发者在 N3 上用 [PC Display](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/17) 接收电脑测试视频，另用 [Screencast](https://github.com/tinkerglass-org/tinkerglass-mod-screencast/pull/13) 向电脑输出 1080p60。今天发布的 Whoop Gates 1.0.0 则把模拟和数字镜头的校准分开保存，旧校准需要重做。
 
@@ -42,7 +42,7 @@
 
 ## 02　数字图传与地面站
 
-### G3 直收 Walksnail，台架连续跑了 19 分钟
+### G3 直收 Walksnail，近距离测试 19 分钟未断链
 
 今天 [open-avatar 连发三个版本](https://github.com/Rockthecasbahh/open-avatar/compare/v0.8.1...v0.9.1)。05:11 发布的 0.8.8 改进断链重连，08:06 的 0.9.0 加入眼镜与天空端录像、无线芯片温度监测，09:28 的 0.9.1 允许和 fpvOS 共装。**两种插件共用一套射频，同一时间只能运行一种。**
 
@@ -51,7 +51,7 @@
 | 1080p60 · 17 分钟 | 47 Mbps，全帧显示 | 眼镜内部计时约 32 ms，最慢单帧 77 ms |
 | 1080p · 干扰环境 19 分钟 | 46 Mbps，换频 8 次 | 期间未断链，天空端温度达到 78 °C |
 
-两场数据均来自[作者台架记录](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md)。相距数米，尚无外部相机复测或实飞记录。其他 Walksnail 天空端和 N3 仍待验证。
+两次测试的数据均来自[作者的真机测试记录](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md)。相距数米，尚无外部相机复测或实飞记录。其他 Walksnail 天空端和 N3 仍待验证。
 
 ### P1 与 Ascent 到哪一步了？
 

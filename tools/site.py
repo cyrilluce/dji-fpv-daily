@@ -15,14 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
 URL = 'https://cyrilluce.github.io/dji-fpv-daily/'
 GH = 'https://github.com/cyrilluce/dji-fpv-daily'
-STATUS = ('官方支持','实飞记录','台架出图','作者验证','项目支持','待验证','实测异常','已移除')
+STATUS = ('官方支持','实飞记录','实机验证','作者验证','项目支持','待验证','实测异常','已移除')
 
 
 # The scheme and version keys are independent of display labels and release dates.
 SCHEME = ('hardware', 'software', 'mod', 'air', 'kind')
 VERSION = ('firmware', 'softwareVersion', 'build', 'airFirmware')
 HIGHLIGHTS = ('最新发布','插件稳定版','修复版','同场对照')
-STAGES = {'台架出图': ('连续台架','修复待复测'),
+STAGES = {'实机验证': ('连续运行','修复待复测'),
           '实飞记录': ('短飞验证','独立试飞','多方试飞','实飞稳定')}
 TIMINGS = ('端到端','首像素','相对差值','机内计时','局部耗时','官方标称')
 
@@ -66,7 +66,7 @@ def check_matrix(data):
         if 'fixSource' in r:
             fixes = [v for v in data if v.get('source') == r['fixSource'] and all(v.get(k) == r[k] for k in SCHEME)]
             if (r['status'] != '实测异常' or len(fixes) != 1
-                    or fixes[0].get('status') not in ('台架出图','实飞记录','作者验证')):
+                    or fixes[0].get('status') not in ('实机验证','实飞记录','作者验证')):
                 raise ValueError(f'Expected one tested fixSource in the same scheme: {r}')
         if 'highlight' in r:
             slot = (scheme, r['highlight'])
@@ -212,7 +212,7 @@ def matrix_view():
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="grid">交叉表</button><button data-view="list">列表</button></div></div>
 <div class="legend" hidden>{legend}<span>— 暂无记录</span></div>
 <div id="results">载入数据中…</div>
-<div class="guide">“实飞稳定”需同版本多方反复实飞，且有连续运行和弱信号恢复记录。未评估表示证据不足。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></div></section>
+<div class="guide">“实机验证”表示真机已收到画面，尚无该版本的实飞记录。“实飞稳定”需同版本多方反复实飞，且有连续运行和弱信号恢复记录。未评估表示证据不足。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></div></section>
 <dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>
 <script type="module" src="../{asset('matrix-image.js')}"></script>'''
 

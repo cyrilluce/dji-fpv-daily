@@ -24,8 +24,8 @@
     "airFirmware": "NTSC",
     "kind": "图传",
     "release": "发布包",
-    "status": "台架出图",
-    "note": "1500 适配分支在 NTSC 台架上验证出图、搜台、录像和切回 O4。这次未测 PAL 或实飞。",
+    "status": "实机验证",
+    "note": "1500 适配分支用 NTSC 相机在真机上验证了画面接收、搜台、录像和切回 O4。这次未测 PAL 或实飞。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93",
     "checked": "2026-12-31",
     "highlight": "最新发布"
@@ -40,8 +40,8 @@
     "airFirmware": "NTSC",
     "kind": "图传",
     "release": "发布包 · 项目标为稳定",
-    "status": "台架出图",
-    "note": "项目将 G3 1600 标为稳定。0.11.0 的发布说明明确 G3 没有新增变化。此次 NTSC 台架回归验证出图、搜索、录像和切回 O4，未测这版的端到端延迟。其他版本的实飞另列。",
+    "status": "实机验证",
+    "note": "项目将 G3 1600 标为稳定。0.11.0 的发布说明明确 G3 没有新增变化。这次用 NTSC 相机在真机上复测了画面接收、搜台、录像和切回 O4，未测这版的端到端延迟。其他版本的实飞另列。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93",
     "checked": "2026-12-31",
     "highlight": "最新发布",
@@ -126,7 +126,7 @@
     "kind": "图传",
     "release": "历史版本",
     "status": "实飞记录",
-    "note": "作者报告台架和几次短飞，只测了一种天空端，未验证距离和长航时。",
+    "note": "作者报告了真机测试和几次短飞的结果，只测了一种天空端，未验证距离和长航时。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md",
     "checked": "2026-12-31",
     "stability": "短飞验证"
@@ -156,8 +156,8 @@
     "airFirmware": "fpvOS",
     "kind": "图传",
     "release": "实验分支",
-    "status": "台架出图",
-    "note": "一副 N3 配对后实时出图。未注明 P1 具体板型，过热停发缺少实机验证。",
+    "status": "实机验证",
+    "note": "一副 N3 配对后实时出图。未注明 P1 具体板型，尚未实测过热时能否停止发射。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md",
     "checked": "2026-12-31"
   },
@@ -186,15 +186,15 @@
     "airFirmware": "Walksnail Avatar",
     "kind": "图传",
     "release": "实验包",
-    "status": "台架出图",
-    "note": "一副 G3、两台 Moonlight，数米台架，未实飞。另一次 1080p、46 Mbps 干扰测试持续 19 分钟，自动换频 8 次，未断链。另测关闭自动换频时，强干扰下出现卡顿。可与 fpvOS 共装，不能同时启用。",
+    "status": "实机验证",
+    "note": "一副 G3 和两台 Moonlight 相距数米测试，未实飞。另一次 1080p、46 Mbps 干扰测试持续 19 分钟，自动换频 8 次，未断链。另测关闭自动换频时，强干扰下出现卡顿。可与 fpvOS 共装，不能同时启用。",
     "source": "https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md",
     "checked": "2026-12-31",
-    "stability": "连续台架",
+    "stability": "连续运行",
     "latency": {
       "type": "机内计时",
       "result": "约 32 ms",
-      "test": "0.9.1 文档中的台架记录，测试构建未单列。眼镜内部从相机采集计到面板显示，未经外部相机复核。1080p60、47 Mbps，17 分钟共 60,261 帧，常见 30–34 ms，最慢一帧 77 ms。720p100 另测 100 秒，约 34 ms。"
+      "test": "0.9.1 文档中的真机测试记录，测试构建未单列。眼镜内部从相机采集计到面板显示，未经外部相机复核。1080p60、47 Mbps，17 分钟共 60,261 帧，常见 30–34 ms，最慢一帧 77 ms。720p100 另测 100 秒，约 34 ms。"
     }
   },
   {
@@ -237,8 +237,8 @@
     "airFirmware": "未注明",
     "kind": "图传",
     "release": "实验包",
-    "status": "台架出图",
-    "note": "发布说明仅确认新版无线镜像与面板时钟做过台架验证，未进行本版实飞。",
+    "status": "实机验证",
+    "note": "发布说明仅确认新版无线镜像与面板时钟做过真机测试，未进行本版实飞。",
     "source": "https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4",
     "checked": "2026-12-31"
   },
@@ -252,7 +252,7 @@
     "airFirmware": "NTSC / PAL",
     "kind": "图传",
     "release": "实验分支",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "单机实测，PAL 约 20–23 fps，NTSC 约 26–28 fps。仅测过 0607 原配无线固件。",
     "source": "https://github.com/neonlightzz/tinkerv2/blob/ce412f2165f22112d221c5f83512b9082b19fc9b/README.md",
     "checked": "2026-12-31"
@@ -283,7 +283,7 @@
     "kind": "图传",
     "release": "访问码测试版",
     "status": "实飞记录",
-    "note": "Native Analog 使用眼镜内置射频。HaloOS 团队记录了 R5、R8、F2 的 NTSC 台架与实飞。未注明实飞构建号，结果不外推到 PAL 或 Integra。",
+    "note": "Native Analog 使用眼镜内置射频。HaloOS 团队记录了 R5、R8、F2 频道下的 NTSC 真机测试和实飞结果。未注明实飞构建号，结果不外推到 PAL 或 Integra。",
     "source": "https://halo.racecopter.io/analog.html",
     "checked": "2026-12-31",
     "latency": {
@@ -302,7 +302,7 @@
     "airFirmware": "NTSC / PAL",
     "kind": "图传",
     "release": "Integra 测试版",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "HaloOS 团队在 Integra 真机上用 Native Analog 接收两种制式并验证扫频。指南仍标为测试版，未确认该机型的实飞记录。",
     "source": "https://halo.racecopter.io/analog.html",
     "checked": "2026-12-31"
@@ -413,8 +413,8 @@
     "airFirmware": "未注明",
     "kind": "图传",
     "release": "历史版本",
-    "status": "台架出图",
-    "note": "独立飞手做同信号台架对照。缺这一配置的连续实飞和弱信号恢复记录。",
+    "status": "实机验证",
+    "note": "独立飞手用同一视频信号对比了两副眼镜的画面。缺这一配置的连续实飞和弱信号恢复记录。",
     "source": "https://www.reddit.com/r/fpv/comments/1ys3k06/dji_goggles_n3_analog_with_openn3display_v063_mod/",
     "checked": "2026-12-31",
     "latency": {
@@ -841,7 +841,7 @@
     "airFirmware": "NTSC",
     "kind": "网卡",
     "release": "历史版本",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "EDUP AX3000 在旧分支出图。PR 已关闭未合并，主项目支持另查。",
     "source": "https://github.com/Auburn/fpvDROID/pull/204",
     "checked": "2026-12-31"
@@ -856,7 +856,7 @@
     "airFirmware": "fpvOS",
     "kind": "网卡",
     "release": "实验分支",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "作者报告真机配对和出图，未确认网卡或天空端具体型号，尚无 40 MHz 和录像。",
     "source": "https://github.com/Auburn/fpvDROID/pull/220",
     "checked": "2026-12-31"
@@ -916,7 +916,7 @@
     "airFirmware": "未注明",
     "kind": "网卡",
     "release": "实验分支",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "项目报告 Freestyle 搭配 Micro V3 在 R5 收到 720p60 实时画面。其他模式仅模拟测试。",
     "source": "https://github.com/m8n6/SkyTune-FPV",
     "checked": "2026-12-31"
@@ -1441,7 +1441,7 @@
     "airFirmware": "fpvOS",
     "kind": "图传",
     "release": "实验包",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "移植作者在 B07 上验证 HDMI、按键、配对和实时画面。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1456,14 +1456,14 @@
     "airFirmware": "fpvOS 2026.10.beta4",
     "kind": "图传",
     "release": "历史版本",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "项目仅测了这一套 120 Hz HDMI 头显与 Ascent Lite+。不同传感器、刷新率或新版固件需重测。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md",
     "checked": "2026-12-31",
     "latency": {
       "type": "端到端",
       "result": "中位 29.8 ms",
-      "test": "项目台架用 LED 到屏幕光电二极管测量。864p120、12 Mbps、120 Hz、默认 FULL FRAME + OFF，每档约 75 秒、100 次，P10–P90 为 26.0–34.5 ms，未列最大值。SPLIT + FREE 上半屏中位 24.6 ms，下半屏再晚 8–10 ms，可能撕裂。"
+      "test": "项目用光电二极管测量从 LED 亮起到屏幕显示的时间。864p120、12 Mbps、120 Hz、默认 FULL FRAME + OFF，每档约 75 秒、100 次，P10–P90 为 26.0–34.5 ms，未列最大值。SPLIT + FREE 上半屏中位 24.6 ms，下半屏再晚 8–10 ms，可能撕裂。"
     }
   },
   {
@@ -1476,7 +1476,7 @@
     "airFirmware": "fpvOS",
     "kind": "图传",
     "release": "代码合入",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "P1 Air 切到 720p60 后，1080p HDMI 显示竖条的问题已在这台 Nano 上复测修复。",
     "source": "https://github.com/gehee/fpvOS/pull/77",
     "checked": "2026-12-31"
@@ -1521,7 +1521,7 @@
     "airFirmware": "未注明",
     "kind": "图传",
     "release": "修复版",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "项目在真机压力测试中连续触发 3 次限流，未冻结。人为中断后约 2 秒恢复画面。发布说明仍缺 5 分钟以上运行、PAL 和自然实飞负载复测。恢复时间与画面延迟分别看。",
     "source": "https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1",
     "checked": "2026-12-31",
@@ -1554,7 +1554,7 @@
     "airFirmware": "未注明",
     "kind": "图传",
     "release": "0.7.0 前测试构建",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "0.7.0 发布说明引用这次测量。实际拍摄用的是较早构建，未与 0.6.3 同场对照，结果不沿用到 0.7.1。",
     "source": "https://github.com/nitinbngowda/OpenN3Display/blob/v0.7.0/docs/ANALOG_LCD_TIMING.md#glass-to-glass",
     "checked": "2026-12-31",
@@ -1574,7 +1574,7 @@
     "airFirmware": "NTSC",
     "kind": "网卡",
     "release": "未合并提案",
-    "status": "台架出图",
+    "status": "实机验证",
     "note": "项目在 Pixel 9a 上比较不同分条尺寸。测试期间未见丢块、断图或热降频，短测不能代替连续实飞。没有给出网卡具体型号。",
     "source": "https://github.com/Auburn/fpvDROID/pull/240",
     "checked": "2026-12-31",
@@ -1653,7 +1653,7 @@
     "airFirmware": "NTSC",
     "release": "历史实测",
     "status": "实飞记录",
-    "note": "项目用 8ddaf5aa 在 G3 上飞两次，接收进程持续 2 小时 53 分钟，其中只有前 32 分钟有图像。未见射频重启或丢样，恢复画面时有一段行显示延后。延迟来自另一次台架测量。",
+    "note": "项目用 8ddaf5aa 在 G3 上飞两次，接收进程持续 2 小时 53 分钟，其中只有前 32 分钟有图像。未见射频重启或丢样，恢复画面时有一段行显示延后。延迟数据来自另一次非飞行测试。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30",
     "latency": {
       "type": "局部耗时",

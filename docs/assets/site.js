@@ -5,6 +5,9 @@ const safe = value => String(value ?? '').replace(/[&<>"']/g, c => (
   {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const unique = list => [...new Set(list)];
 const plain = value => String(value).toLowerCase().replace(/[-.\s]/gu,'');
+// Shared links can outlive the labels shown in the filters.
+const oldLabels=new Map([['台架出图','实机验证'],['仅台架','暂无实飞'],['连续台架','连续运行'],['台架','实机验证']]);
+const currentLabel=value=>oldLabels.get(value)||value;
 let timer;
 function notice(message) {
   const box = $('#notice');
@@ -93,7 +96,7 @@ function gridOption(r) {
     : [platform(r),version('MOD '+r.mod,modBuild(r)),firmware(r)];
   if(r.airFirmware!=='未注明') details.push('天空端 '+r.airFirmware);
   if(r.stability==='未评估' || (r.mod!=='无 MOD' && !r.build)) details.push(r.release);
-  if(r.status==='实飞记录' || (r.status==='台架出图' && r.stability!=='仅台架')) details.push(r.stability);
+  if(r.status==='实飞记录' || (r.status==='实机验证' && r.stability!=='暂无实飞')) details.push(r.stability);
   if(r.latency) details.push(timingText(r));
   return '<button data-id="'+r.id+'" data-status="'+safe(r.status)+'" title="'+safe(r.note)+'">'+
     '<strong>'+safe(r.status)+'<span>'+safe(r.kind)+'</span></strong>'+
@@ -115,7 +118,7 @@ function schemes(rows,fields,highlights) {
 // Release order selects the build to show. Evidence order selects the card's color.
 const flightStages=['实飞稳定','多方试飞','独立试飞','单方试飞','短飞验证'];
 const issues=['实测异常','已移除'];
-const evidenceOrder=[...flightStages,'实飞记录','官方支持','连续台架','台架出图','作者验证','项目支持',...issues,'待验证'];
+const evidenceOrder=[...flightStages,'实飞记录','官方支持','连续运行','实机验证','作者验证','项目支持',...issues,'待验证'];
 function bestEvidence(group) {
   for(const level of evidenceOrder) {
     const record=group.find(v=>v.stability===level||v.status===level);
@@ -136,7 +139,7 @@ function groupCard(group) {
   const r=summary[0];
   const best=bestEvidence(summary);
   const grade=best.stability==='多方试飞' ? '多方实飞'
-    : ['实飞稳定','短飞验证','连续台架'].includes(best.stability) ? best.stability : best.status;
+    : ['实飞稳定','短飞验证','连续运行'].includes(best.stability) ? best.stability : best.status;
   const lines=[];
   function line(text,status) {
     if(!text)return;
@@ -217,7 +220,7 @@ function recordView(group) {
 async function start() {
   const response=await fetch(document.body.dataset.base+'compatibility.json',{cache:'no-cache'});
   if(!response.ok) throw Error('matrix');
-  const stages={'实飞记录':'单方试飞','台架出图':'仅台架','实测异常':'已知异常','已移除':'不适用'};
+  const stages={'实飞记录':'单方试飞','实机验证':'暂无实飞','实测异常':'已知异常','已移除':'不适用'};
   const data=(await response.json()).map((r,id)=>({...r,id,mod:r.mod||'无 MOD',
     stability:r.stability||stages[r.status]||'未评估',timing:r.latency?.type||'未收录'}));
   const form=$('#filters')||$('#quick');
@@ -225,7 +228,7 @@ async function start() {
   const axes={
     hardware:ordered(data.map(r=>r.hardware),hardwareOrder),
     air:ordered(data.map(r=>r.air),airOrder,djiAir),
-    stability:ordered(['实飞稳定',...data.map(r=>r.stability)],[...flightStages,'连续台架','仅台架','修复待复测','已知异常']),
+    stability:ordered(['实飞稳定',...data.map(r=>r.stability)],[...flightStages,'连续运行','暂无实飞','修复待复测','已知异常']),
     timing:ordered(data.map(r=>r.timing),config?.timings.split(' ')||[])
   };
   const options=name=>axes[name]||unique(data.map(r=>r[name]));
@@ -250,7 +253,7 @@ async function start() {
   const fields=all('[data-field]',form);
   for(const field of fields) {
     const name=field.dataset.field;
-    const selected=incoming.getAll(name);
+    const selected=incoming.getAll(name).map(currentLabel);
     const choices=$('.choices',field);
     choices.innerHTML=options(name).map(value=>
       '<label><input type="checkbox" name="'+name+'" value="'+safe(value)+'">'+safe(value)+'</label>'
@@ -292,7 +295,7 @@ async function start() {
       label.title=values.join('、');
       if(values.length)filters.push([name,values]);
     }
-    const terms=query.split(/\s+/).filter(Boolean).map(plain);
+    const terms=query.split(/\s+/).filter(Boolean).map(term=>plain(currentLabel(term)));
     const rows=sorted.filter(r=>{
       if(kind&&r.kind!==kind)return false;
       if(!filters.every(([name,values])=>values.includes(r[name])))return false;
