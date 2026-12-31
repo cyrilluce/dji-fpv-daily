@@ -49,13 +49,13 @@ def check_reports(r):
 def check_matrix(data):
     keys = set(SCHEME + VERSION) | {'release','status','note','source','checked'}
     keys.remove('softwareVersion')
-    optional = {'stability','latency','softwareVersion','reports','highlight'}
+    optional = {'stability','latency','softwareVersion','reports','highlight','fixSource'}
     marked = set()
     seen = set()
     for r in data:
         if set(r) - optional != keys:
             raise ValueError(f'Invalid fields: {r}')
-        for k in keys | (r.keys() & {'softwareVersion','highlight'}):
+        for k in keys | (r.keys() & {'softwareVersion','highlight','fixSource'}):
             if k in ['mod', 'build'] and r[k] is None:
                 continue
             if not isinstance(r[k],str) or not r[k].strip():
@@ -63,6 +63,11 @@ def check_matrix(data):
         check_source(r['source'])
         check_reports(r)
         scheme = tuple(r[k] for k in SCHEME)
+        if 'fixSource' in r:
+            fixes = [v for v in data if v.get('source') == r['fixSource'] and all(v.get(k) == r[k] for k in SCHEME)]
+            if (r['status'] != '实测异常' or len(fixes) != 1
+                    or fixes[0].get('status') not in ('台架出图','实飞记录','作者验证')):
+                raise ValueError(f'Expected one tested fixSource in the same scheme: {r}')
         if 'highlight' in r:
             slot = (scheme, r['highlight'])
             if r['highlight'] not in HIGHLIGHTS or slot in marked:

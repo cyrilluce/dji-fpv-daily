@@ -21,6 +21,16 @@ class MatrixTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'highlight'):
             check_matrix([latest, dict(latest, build='4')])
 
+    def test_fix_must_be_tested_in_same_scheme(self):
+        failure = dict(self.row, build='2', status='实测异常', source='https://example.org/issue',
+                       fixSource=self.row['source'])
+        check_matrix([failure, self.row])
+        with self.assertRaisesRegex(ValueError, 'fixSource'):
+            check_matrix([failure, self.row, dict(self.row, build='4')])
+        for change in (dict(hardware='N3'), dict(status='项目支持'), dict(source='https://example.org/other')):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'fixSource'):
+                check_matrix([failure, dict(self.row, **change)])
+
     def test_claims_require_evidence(self):
         for change in [dict(stability='实飞稳定'), dict(status='实飞记录', stability='实飞稳定'),
                        dict(highlight='同场对照'), dict(reports=[dict(title='重复', source=self.row['source'])]),

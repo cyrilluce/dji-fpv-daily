@@ -130,9 +130,11 @@ function variantName(r) {
   return [r.highlight||r.release,r.build].filter(Boolean).join(' ');
 }
 function groupCard(group) {
-  const r=group[0];
-  if(group.length===1)return gridOption(r);
-  const best=bestEvidence(group);
+  if(group.length===1)return gridOption(group[0]);
+  // Only retire an alert while its documented fix is in the filtered group.
+  const summary=group.filter(v=>!v.fixSource || !group.some(fix=>fix.source===v.fixSource));
+  const r=summary[0];
+  const best=bestEvidence(summary);
   const grade=best.stability==='多方试飞' ? '多方实飞'
     : ['实飞稳定','短飞验证','连续台架'].includes(best.stability) ? best.stability : best.status;
   const lines=[];
@@ -147,8 +149,13 @@ function groupCard(group) {
   }
   line(variantName(r)+' · '+(best===r?grade:r.status),r.status);
   line(firmware(r));
+  if(r.stability==='修复待复测')line(r.stability);
   for(const issue of issues) {
-    if(issue!==r.status && issue!==best.status && group.some(v=>v.status===issue))line('有版本'+issue,issue);
+    if(issue===r.status || issue===best.status)continue;
+    const affected=summary.filter(v=>v.status===issue);
+    if(!affected.length)continue;
+    const label=affected.length===1 && affected[0].build ? affected[0].build : affected.length+' 条记录';
+    line(label+' · '+issue,issue);
   }
   const measured=group.find(v=>v.highlight==='同场对照'&&v.latency);
   if(measured)line(measured.build+' · '+timingText(measured));
@@ -192,7 +199,8 @@ function recordDetails(r) {
   return '<div class="stamp">'+safe(r.kind)+'　 /　'+safe(r.checked)+' 核对</div>'+badge(r.status)+'　'+safe(r.release)+
     '<dl>'+pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+safe(v)+'</dd>').join('')+
     '</dl><p>'+safe(r.note)+'</p>'+(r.latency?'<p><b>延迟测试</b>　'+safe(r.latency.test)+'</p>':'')+
-    '<div class="actions">'+evidence(r.source,'原始证据')+(r.reports||[]).map(x=>evidence(x.source,x.title)).join('')+
+    '<div class="actions">'+evidence(r.source,'原始证据')+(r.fixSource?evidence(r.fixSource,'后续修复说明'):'')+
+    (r.reports||[]).map(x=>evidence(x.source,x.title)).join('')+
     (r.latency?.source?evidence(r.latency.source,'延迟来源'):'')+'</div>';
 }
 function recordView(group) {

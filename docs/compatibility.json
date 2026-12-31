@@ -1541,6 +1541,7 @@
     "status": "实测异常",
     "note": "12 月 28 日，一名飞手使用 20 MHz、四天线，报告飞行中画面冻结，菜单仍可响应。此为单例，无法据此估计故障率。后续修复单列。",
     "source": "https://github.com/nitinbngowda/OpenN3Display/issues/81",
+    "fixSource": "https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1",
     "checked": "2026-12-31"
   },
   {

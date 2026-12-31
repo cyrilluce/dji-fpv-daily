@@ -74,7 +74,7 @@ async function check(browser) {
         if (value) assert(text.includes(value),value);
       }
       const urls = await detail.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href')));
-      for(const url of [r.source,...(r.reports||[]).map(x=>x.source)]) assert(urls.includes(url));
+      for(const url of [r.source,r.fixSource,...(r.reports||[]).map(x=>x.source)].filter(Boolean)) assert(urls.includes(url));
     }
     await page.keyboard.press('Escape');
   }
@@ -151,6 +151,23 @@ async function check(browser) {
   const quick = name => page.locator('#quick select[name="'+name+'"] option').allTextContents();
   assert.deepEqual((await quick('hardware')).slice(1), rows);
   assert.deepEqual((await quick('air')).slice(1), cols.slice(1));
+
+  // Only the matching fix retires an alert. Keep the old incident searchable.
+  const repair = {...latest, build: '0.7.1', firmware: 'paired', highlight: '修复版', status: '台架出图', stability: '修复待复测'};
+  const incident = {...repair, build: '0.7.0', highlight: undefined, status: '实测异常', stability: undefined,
+    source: 'https://example.org/issue', fixSource: repair.source};
+  const other = {...incident, build: '0.7.2', firmware: 'other', source: 'https://example.org/other', fixSource: undefined};
+  await page.route('**/compatibility.json', route => route.fulfill({json: [incident,repair,other]}));
+  await page.goto(base + 'matrix/');
+  assert.equal(await cell.getAttribute('data-status'), '台架出图');
+  assert.equal(await cell.locator('[data-status="实测异常"]').innerText(), '0.7.2 · 实测异常');
+  await page.fill('input[name="q"]','0.7.0');
+  assert.equal(await page.locator('.cross button').first().getAttribute('data-status'), '实测异常');
+  await page.fill('input[name="q"]','paired');
+  assert(!(await cell.innerText()).includes('实测异常'));
+  assert((await cell.innerText()).includes('修复待复测'));
+  assert.match(await cell.getAttribute('title'), /0\.7\.0.*实测异常/);
+  await page.unroute('**/compatibility.json');
 
   // A new failure must remain visible even when an older build was stable.
   await page.route('**/compatibility.json', route => route.fulfill({json: [
