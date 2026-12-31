@@ -25,7 +25,7 @@ async function check(browser) {
   await page.reload();
   await page.waitForSelector('.cross');
   assert.deepEqual(await ids(), expected);
-  const colors = () => page.locator('.cross [data-status]').evaluateAll(cells => cells.map(c => getComputedStyle(c).backgroundColor));
+  const colors = () => page.locator('.cross button[data-status]').evaluateAll(cells => cells.map(c => getComputedStyle(c).backgroundColor));
   const light = await colors();
   assert.equal(light.length, expected.length);
   await page.emulateMedia({ colorScheme: 'dark' });
@@ -49,10 +49,15 @@ async function check(browser) {
   assert.equal(options.length, new Set(data.map(key)).size);
   for (const [records, row, col, text, status] of options) {
     const r = data[records[0]];
-    assert.equal(status, r.status);
+    const states = records.map(i => data[i].status);
+    assert(states.includes(status));
+    if (states.includes('实飞记录')) assert.equal(status, '实飞记录');
+    else if (states.includes('台架出图') && !states.includes('官方支持')) assert.equal(status, '台架出图');
     assert(records.every(i => key(data[i]) === key(r)));
     assert.deepEqual([rows[row], cols[col]], [r.hardware, r.air]);
-    for (const value of [r.status,r.software,r.firmware,r.mod,r.build]) {
+    const detail = r.stability === '多方试飞' ? '多方实飞' : r.stability;
+    assert(text.includes(r.status) || (detail && text.includes(detail)));
+    for (const value of [r.software,r.firmware,r.mod,r.build]) {
       if (value && value !== '未注明') assert(text.includes(value), value + ' missing in ' + text);
     }
   }
@@ -89,6 +94,7 @@ async function check(browser) {
   assert(visor >= 0 && release >= 0);
   const cell = page.locator('.cross button[data-ids]').first();
   const stockText = await cell.innerText();
+  assert.equal(await cell.getAttribute('data-status'), '实飞记录');
   assert(stockText.includes('DJI 固件 ' + data[release].firmware));
   assert(!stockText.includes('Visor Core ' + data[release].firmware));
   await cell.click();
@@ -104,7 +110,17 @@ async function check(browser) {
   await page.goto(base + 'matrix/?hardware=DJI+Goggles+3&software=TinkerGlass&mod=Analog+FPV');
   await page.waitForSelector('.cross');
   assert.equal(await page.locator('.cross button').count(), 1);
+  assert.equal(await cell.getAttribute('data-status'), '实飞记录');
   assert((await cell.innerText()).includes('多方实飞'));
+  const latest = data.find(r => r.hardware === 'DJI Goggles 3' && r.mod === 'Analog FPV' && r.highlight === '最新发布');
+  assert((await cell.innerText()).includes('最新发布 ' + latest.build));
+  await page.click('[data-field="status"] summary');
+  await page.check('input[value="台架出图"]');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.cross button').first().getAttribute('data-status'), '台架出图');
+  assert(!(await page.locator('.cross').innerText()).includes('多方实飞'));
+  await page.click('[data-field="status"] summary');
+  await page.click('[data-field="status"] button');
   await page.click('[data-field="timing"] summary');
   await page.check('input[value="端到端"]');
   await page.keyboard.press('Escape');
@@ -135,5 +151,19 @@ async function check(browser) {
   const quick = name => page.locator('#quick select[name="'+name+'"] option').allTextContents();
   assert.deepEqual((await quick('hardware')).slice(1), rows);
   assert.deepEqual((await quick('air')).slice(1), cols.slice(1));
+
+  // A new failure must remain visible even when an older build was stable.
+  await page.route('**/compatibility.json', route => route.fulfill({json: [
+    {...latest, build: 'older', highlight: undefined, status: '实飞记录', stability: '实飞稳定'},
+    {...latest, build: 'newer-rc', highlight: undefined, status: '台架出图', stability: undefined},
+    {...latest, build: 'newer', status: '实测异常', stability: undefined}
+  ]}));
+  await page.goto(base + 'matrix/');
+  assert.equal(await cell.getAttribute('data-status'), '实飞记录');
+  assert((await cell.innerText()).includes('实飞稳定 · older'));
+  assert.equal(await cell.locator('[data-status="实测异常"]').innerText(), '最新发布 newer · 实测异常');
+  await page.fill('input[name="q"]', 'newer');
+  assert.equal(await cell.getAttribute('data-status'), '台架出图');
+  assert(!(await cell.innerText()).includes('实飞稳定'));
 }
 chromium.launch({ channel: 'chrome' }).then(browser => check(browser).finally(() => browser.close()));

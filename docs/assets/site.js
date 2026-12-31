@@ -37,8 +37,8 @@ if ($('#search')) {
   };
 }
 
-function badge(state) {
-  return '<span class="badge" data-status="'+safe(state)+'">'+safe(state)+'</span>';
+function badge(state,label=state) {
+  return '<span class="badge" data-status="'+safe(state)+'">'+safe(label)+'</span>';
 }
 function splitCell(top,sub) {
   return '<div>'+safe(top || '无')+'</div>'+(sub ? '<small>'+safe(sub)+'</small>' : '');
@@ -108,10 +108,20 @@ function schemes(rows,fields,highlights) {
     groups.get(key).push(r);
   }
   function rank(r) {
-    if(r.stability==='实飞稳定')return -1;
     return r.highlight ? highlights.indexOf(r.highlight) : highlights.length;
   }
   return Array.from(groups.values(),group=>group.sort((a,b)=>rank(a)-rank(b)));
+}
+// Release order selects the build to show. Evidence order selects the card's color.
+const flightStages=['实飞稳定','多方试飞','独立试飞','单方试飞','短飞验证'];
+const issues=['实测异常','已移除'];
+const evidenceOrder=[...flightStages,'实飞记录','官方支持','连续台架','台架出图','作者验证','项目支持',...issues,'待验证'];
+function bestEvidence(group) {
+  for(const level of evidenceOrder) {
+    const record=group.find(v=>v.stability===level||v.status===level);
+    if(record)return record;
+  }
+  return group[0];
 }
 function schemeName(r) {
   return r.software+(r.mod==='无 MOD' ? '' : ' · '+r.mod);
@@ -122,17 +132,31 @@ function variantName(r) {
 function groupCard(group) {
   const r=group[0];
   if(group.length===1)return gridOption(r);
-  const lines=[variantName(r)+' · '+(r.stability==='实飞稳定'?r.stability:r.status),firmware(r)];
-  const flights=group.filter(v=>v.status==='实飞记录');
-  if(flights.length)lines.push(flights.some(v=>v.stability==='多方试飞')?'多方实飞（含历史）':'有实飞记录（含历史）');
-  if(r.status!=='实测异常' && group.some(v=>v.status==='实测异常'))lines.push('含异常记录');
+  const best=bestEvidence(group);
+  const grade=best.stability==='多方试飞' ? '多方实飞'
+    : ['实飞稳定','短飞验证','连续台架'].includes(best.stability) ? best.stability : best.status;
+  const lines=[];
+  function line(text,status) {
+    if(!text)return;
+    const warn=issues.includes(status) && status!==best.status;
+    lines.push(warn ? badge(status,text) : '<span>'+safe(text)+'</span>');
+  }
+  if(best!==r) {
+    const version=best.build || (best.softwareVersion && platform(best)) || firmware(best);
+    line(grade+' · '+(version||'版号未注明'));
+  }
+  line(variantName(r)+' · '+(best===r?grade:r.status),r.status);
+  line(firmware(r));
+  for(const issue of issues) {
+    if(issue!==r.status && issue!==best.status && group.some(v=>v.status===issue))line('有版本'+issue,issue);
+  }
   const measured=group.find(v=>v.highlight==='同场对照'&&v.latency);
-  if(measured)lines.push(measured.build+' · '+timingText(measured));
-  else if(r.latency)lines.push(timingText(r));
+  if(measured)line(measured.build+' · '+timingText(measured));
+  else if(r.latency)line(timingText(r));
   const title=group.map(v=>[variantName(v),firmware(v),v.status,v.latency&&timingText(v)].filter(Boolean).join(' · ')).join('\n');
-  return '<button data-ids="'+group.map(v=>v.id).join(',')+'" data-status="'+safe(r.status)+'" title="'+safe(title)+'" aria-haspopup="dialog">'+
+  return '<button data-ids="'+group.map(v=>v.id).join(',')+'" data-status="'+safe(best.status)+'" title="'+safe(title)+'" aria-haspopup="dialog">'+
     '<strong>'+safe(schemeName(r))+'<span>'+group.length+' 条 ›</span></strong>'+
-    lines.filter(Boolean).map(line=>'<span>'+safe(line)+'</span>').join('')+'</button>';
+    lines.join('')+'</button>';
 }
 function gridView(groups,axes) {
   const cells=new Map();
@@ -156,7 +180,7 @@ function gridView(groups,axes) {
     }
     html+='</tr>';
   }
-  return '<p class="hint">颜色对应代表版本的验证情况。悬停预览，点击查看全部匹配记录。</p>'+html+'</tbody></table></div>';
+  return '<p class="hint">底色表示筛选范围内的最佳验证结果，可能来自旧版。点击查看各版本证据。</p>'+html+'</tbody></table></div>';
 }
 function evidence(url,label) {
   return '<a class="btn" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+' ↗</a>';
@@ -193,7 +217,7 @@ async function start() {
   const axes={
     hardware:ordered(data.map(r=>r.hardware),hardwareOrder),
     air:ordered(data.map(r=>r.air),airOrder,djiAir),
-    stability:ordered(['实飞稳定',...data.map(r=>r.stability)],['实飞稳定','多方试飞','独立试飞','单方试飞','短飞验证','连续台架','仅台架','修复待复测','已知异常']),
+    stability:ordered(['实飞稳定',...data.map(r=>r.stability)],[...flightStages,'连续台架','仅台架','修复待复测','已知异常']),
     timing:ordered(data.map(r=>r.timing),config?.timings.split(' ')||[])
   };
   const options=name=>axes[name]||unique(data.map(r=>r[name]));
