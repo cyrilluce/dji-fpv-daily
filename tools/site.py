@@ -76,7 +76,8 @@ def shell(path, title, active, content, description):
 <title>{e(title)} · FPV 日报</title><meta name="description" content="{e(description)}">
 <link rel="canonical" href="{URL+path}"><meta property="og:title" content="{e(title)} · FPV 日报">
 <meta property="og:description" content="{e(description)}"><meta property="og:url" content="{URL+path}">
-<link rel="icon" href="{base}assets/mark.svg"><link rel="stylesheet" href="{base}assets/site.css">
+<link rel="icon" href="{base}assets/mark.svg">
+<link rel="stylesheet" href="{base}assets/theme.css"><link rel="stylesheet" href="{base}assets/site.css">
 <link rel="alternate" type="application/rss+xml" href="{base}feed.xml" title="FPV 日报">
 <script defer src="{base}assets/site.js"></script></head>
 <body data-base="{base}"><header><div class="wrap bar">
@@ -103,7 +104,7 @@ def read(day):
 
 
 def copy_button():
-    return '<button class="btn white" data-copy="brief-text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>复制群聊速览</button>'
+    return '<button class="btn" data-copy="brief-text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>复制群聊速览</button>'
 
 
 def front(day, count):
@@ -123,27 +124,30 @@ def front(day, count):
     recent=''.join(f'<a href="{href}#sources"><time>{e(t)}</time>{e(msg)}</a>' for t,msg in sorted(events,reverse=True)[:5])
     return f'''<section class="hero"><div class="stamp"><i></i>第 {count:03d} 期　 /　{day.replace('-','.')}　 {clock} 北京时间</div>
 <h1>DJI 眼镜与开放 FPV</h1><p>追踪图传、接收硬件与开源社区的每日进展</p>
-<div class="actions"><a class="btn dark" href="{href}">阅读完整日报 <span>→</span></a>{copy_button()}</div>
+<div class="actions"><a class="btn primary" href="{href}">阅读完整日报 <span>→</span></a>{copy_button()}</div>
 <textarea hidden id="brief-text">{e(brief)}</textarea></section>
 <div class="columns"><section class="paper newsbox"><div class="head"><h2>今日看点</h2><a href="{href}#sources">事件与来源 ↗</a></div>{items}</section>
 <aside><section class="paper quick"><h2>兼容速查</h2><p>查找眼镜、接收器与天空端的组合</p>
 <form action="matrix/" id="quick"><label>地面硬件<select name="hardware"><option value="">全部硬件</option></select></label>
 <label>天空端<select name="air"><option value="">全部天空端</option></select></label>
-<button class="btn orange">查看兼容矩阵 <span>→</span></button></form>
+<button class="btn accent">查看兼容矩阵 <span>→</span></button></form>
 <small id="stats"></small></section>
 <section class="paper updates"><div class="head"><h2>最近动态</h2><a href="{href}#sources">全部 →</a></div>{recent}</section></aside></div>'''
 
 
 def matrix_view():
     fields={'hardware':'硬件平台','software':'软件平台','mod':'MOD','air':'天空端','status':'验证情况'}
-    filters=''.join(f'<label>{title}<select name="{k}"><option value="">全部</option></select></label>' for k,title in fields.items())
+    filters=''.join(f'<details name="filters" data-field="{k}"><summary>{title}<span>全部</span></summary>'
+                    f'<div class="choices" role="group" aria-label="{title}"></div></details>' for k,title in fields.items())
+    legend=''.join(f'<span class="badge" data-status="{s}">{s}</span>' for s in STATUS)
     return f'''<section class="intro"><div class="stamp"><i></i><span id="checked">兼容性记录</span></div>
-<h1>兼容矩阵</h1><p>按接收设备、软件平台、MOD 和天空端查找组合。点击记录查看测试条件与原始证据。</p></section>
+<h1>兼容矩阵</h1><p>各栏均可多选。栏内匹配任一选项即可，跨栏需同时满足。点击记录查看证据。</p></section>
 <section id="matrix" class="paper"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
-<button type="reset" class="text">重置筛选</button><button type="button" class="btn white" id="share">复制筛选链接</button></div><div class="fields">{filters}</div></form>
+<button type="reset" class="text">重置筛选</button><button type="button" class="btn" id="share">复制筛选链接</button></div><div class="fields">{filters}</div></form>
 <div class="switches"><div class="group" aria-label="接收路径"><button data-kind="">全部</button><button data-kind="图传">图传</button><button data-kind="网卡">网卡</button><button data-kind="遥控">遥控</button></div>
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="list">列表</button><button data-view="grid">交叉表</button></div></div>
-<div id="results" aria-live="polite">载入数据中…</div>
+<div class="legend" hidden>{legend}<span>— 暂无记录</span></div>
+<div id="results">载入数据中…</div>
 <div class="guide">“项目支持”来自项目声明，“官方支持”来自原厂资料。台架与实飞记录仅适用于注明的版本。“—”表示没有收录证据，无法据此判定不兼容。<a href="../compatibility.json">查看数据 ↗</a></div></section>
 <dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>'''
 
@@ -155,7 +159,7 @@ def report(day):
     blurb=''.join(f'<li id="item-{i}">{e(line)}</li>' for i,line in enumerate(notes,1))
     log='\n'.join(src.read_text().splitlines()[1:])
     return f'''<article class="paper long"><div class="stamp"><a href="../../archive/">← 日报归档</a>　 /　{day}</div>
-<h1>DJI 眼镜与开放 FPV 日报</h1><div class="actions">{copy_button()}<a class="btn dark" href="../../matrix/">查兼容矩阵 →</a><a href="#sources">查看来源 ↓</a></div>
+<h1>DJI 眼镜与开放 FPV 日报</h1><div class="actions">{copy_button()}<a class="btn primary" href="../../matrix/">查兼容矩阵 →</a><a href="#sources">查看来源 ↓</a></div>
 <textarea hidden id="brief-text">{e(brief)}</textarea>
 <h2 id="brief">本期速览</h2><ol>{blurb}</ol>
 {markdown(detail,text,'../../')}

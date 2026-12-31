@@ -1,0 +1,36 @@
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+async function check(browser) {
+  const page = await browser.newPage({ colorScheme: 'light' });
+  const base = process.argv[2] || 'http://127.0.0.1:8090/';
+  const data = await (await page.request.get(base + 'compatibility.json')).json();
+  const hardware = ['DJI Goggles N3', 'DJI Goggles 3'];
+  const air = ['P1 AIO', 'Ascent Lite+'];
+  const expected = data.flatMap((r,i) => hardware.includes(r.hardware) && air.includes(r.air) ? [i] : []);
+  assert(expected.length > 0);
+  await page.goto(base + 'matrix/?hardware=DJI+Goggles+N3');
+  await page.waitForSelector('.list');
+  assert.equal(await page.locator('input:checked').count(), 1);
+  for (const [name, values] of Object.entries({ hardware, air })) {
+    await page.click('[data-field="' + name + '"] summary');
+    for (const value of values) await page.check('input[value="' + value + '"]');
+    await page.keyboard.press('Escape');
+    assert.deepEqual(new URL(page.url()).searchParams.getAll(name).sort(), [...values].sort());
+  }
+  const ids = () => page.locator('[data-id]').evaluateAll(nodes => nodes.map(n => +n.dataset.id).sort((a,b) => a-b));
+  assert.deepEqual(await ids(), expected);
+  await page.click('[data-view="grid"]');
+  await page.reload();
+  await page.waitForSelector('.cross');
+  assert.deepEqual(await ids(), expected);
+  const colors = () => page.locator('.cross [data-status]').evaluateAll(cells => cells.map(c => getComputedStyle(c).backgroundColor));
+  const light = await colors();
+  assert.equal(light.length, expected.length);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  assert.notDeepEqual(await colors(), light);
+  await page.click('[type="reset"]');
+  await page.waitForFunction(() => !location.search.includes('hardware='));
+  assert.equal((await ids()).length, data.length);
+}
+chromium.launch({ channel: 'chrome' }).then(browser => check(browser).finally(() => browser.close()));

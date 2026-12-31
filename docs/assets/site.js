@@ -37,10 +37,8 @@ if ($('#search')) {
   };
 }
 
-const colors = {'官方支持':'green','实飞记录':'green','台架出图':'blue','作者验证':'blue',
-  '项目支持':'grey','待验证':'amber','实测异常':'red','已移除':'red'};
 function badge(state) {
-  return '<span class="badge '+colors[state]+'">'+safe(state)+'</span>';
+  return '<span class="badge" data-status="'+safe(state)+'">'+safe(state)+'</span>';
 }
 function splitCell(top,sub) {
   return '<div>'+safe(top || '无')+'</div>'+(sub ? '<small>'+safe(sub)+'</small>' : '');
@@ -72,29 +70,34 @@ function gridView(data) {
     html+='<tr><th scope="row">'+splitCell(first.hardware,sw)+'</th>';
     for(const air of cols) {
       const rows=group.filter(r=>r.air===air);
-      html+='<td>'+(rows.map(r=>'<button data-id="'+r.id+'" title="'+safe(r.note)+'">'+badge(r.status)+
-        (rows.length>1 ? '<small>'+safe(r.airFirmware)+'</small>':'')+'</button>').join('') || '—')+'</td>';
+      if(!rows.length) {
+        html+='<td>—</td>';
+        continue;
+      }
+      const multiple=rows.length>1;
+      html+=multiple ? '<td>' : '<td data-status="'+safe(rows[0].status)+'">';
+      for(const r of rows) {
+        const status=safe(r.status);
+        html+='<button data-id="'+r.id+'" title="'+safe(r.note)+'"'+(multiple?' data-status="'+status+'"':'')+'>'+
+          status+(multiple?'<small>'+safe(r.airFirmware)+'</small>':'')+'</button>';
+      }
+      html+='</td>';
     }
     html+='</tr>';
   }
-  return '<p class="hint">左右滑动查看天空端。点状态查看证据。横杠表示暂无对应记录。</p>'+html+'</tbody></table></div>';
+  return '<p class="hint">左右滑动查看天空端，点击色块查看证据。</p>'+html+'</tbody></table></div>';
 }
 async function start() {
   const response=await fetch(document.body.dataset.base+'compatibility.json');
   if(!response.ok) throw Error('matrix');
   const data=(await response.json()).map((r,id)=>({...r,id,mod:r.mod||'无 MOD'}));
   const form=$('#filters')||$('#quick');
-  for(const select of all('select',form)) {
-    const values=unique(data.map(r=>r[select.name]));
-    for(const val of values) select.add(new Option(val,val));
-  }
+  const options=name=>unique(data.map(r=>r[name]));
   if(form.id==='quick') {
-    $('#stats').textContent=unique(data.map(r=>r.hardware)).length+' 类硬件　·　'+data.length+' 条组合记录';
-    form.onsubmit=event=>{
-      event.preventDefault();
-      const params=new URLSearchParams([...new FormData(form)].filter(([,v])=>v));
-      location.href='matrix/'+(params.size?'?'+params:'');
-    };
+    for(const select of all('select',form)) {
+      for(const val of options(select.name)) select.add(new Option(val,val));
+    }
+    $('#stats').textContent=options('hardware').length+' 类硬件　·　'+data.length+' 条组合记录';
     return;
   }
   $('#checked').textContent='最近核对　'+data.map(r=>r.checked).sort().pop();
@@ -102,25 +105,66 @@ async function start() {
   let kind='',view='list';
   const output=$('#results'), dialog=$('#evidence');
   const incoming=new URLSearchParams(location.search);
-  for(const el of all('select,input',form)) {
-    if(incoming.has(el.name)) el.value=incoming.get(el.name);
-    if(el.selectedIndex===-1) el.selectedIndex=0;
+  form.elements.q.value=incoming.get('q')||'';
+  const fields=all('[data-field]',form);
+  for(const field of fields) {
+    const name=field.dataset.field;
+    const selected=incoming.getAll(name);
+    const choices=$('.choices',field);
+    choices.innerHTML=options(name).map(value=>
+      '<label><input type="checkbox" name="'+name+'" value="'+safe(value)+'">'+safe(value)+'</label>'
+    ).join('')+'<button type="button">清空本项</button>';
+    const inputs=all('input',choices);
+    for(const input of inputs) input.checked=selected.includes(input.value);
+    $('button',choices).onclick=()=>{
+      for(const input of inputs) input.checked=false;
+      field.open=false;
+      $('summary',field).focus();
+      draw();
+    };
   }
+  document.addEventListener('click',event=>{
+    for(const field of fields) if(!field.contains(event.target)) field.open=false;
+  });
+  form.onkeydown=event=>{
+    const field=event.target.closest('details[open]');
+    if(event.key==='Escape'&&field) {
+      field.open=false;
+      $('summary',field).focus();
+    }
+  };
   if(all('[data-kind]').some(el=>el.dataset.kind===incoming.get('kind'))) kind=incoming.get('kind');
   if(incoming.get('view')==='grid') view='grid';
   function draw() {
-    const entries=[...new FormData(form)].filter(([,val])=>val.trim());
-    const params=new URLSearchParams(entries);
+    const params=new URLSearchParams(new FormData(form));
+    const query=form.elements.q.value.trim();
+    if(!query)params.delete('q');
     if(kind)params.set('kind',kind);
     if(view==='grid')params.set('view',view);
     history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
-    const rows=data.filter(r=>(!kind||r.kind===kind)&&entries.every(([name,val])=>
-      name==='q' ? val.trim().split(/\s+/).every(part=>plain([r.hardware,aliases[r.hardware]||'',r.software,r.firmware,r.mod,r.build,r.air,r.airFirmware,r.note,r.status,r.kind,r.release].join(' ')).includes(plain(part))) : r[name]===val));
+    const filters=[];
+    for(const field of fields) {
+      const name=field.dataset.field;
+      const values=params.getAll(name);
+      const label=$('summary span',field);
+      label.textContent=values.length>1 ? '已选 '+values.length+' 项' : values[0]||'全部';
+      label.title=values.join('、');
+      if(values.length)filters.push([name,values]);
+    }
+    const terms=query.split(/\s+/).filter(Boolean).map(plain);
+    const rows=data.filter(r=>{
+      if(kind&&r.kind!==kind)return false;
+      if(!filters.every(([name,values])=>values.includes(r[name])))return false;
+      if(!terms.length)return true;
+      const text=plain([r.hardware,aliases[r.hardware]||'',r.software,r.firmware,r.mod,r.build,r.air,r.airFirmware,r.note,r.status,r.kind,r.release].join(' '));
+      return terms.every(term=>text.includes(term));
+    });
+    $('.legend').hidden=view!=='grid'||!rows.length;
     all('[data-kind]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.kind===kind));
     all('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));
     $('#total').textContent=rows.length+' / '+data.length+' 条';
     output.innerHTML=rows.length ? (view==='grid'?gridView(rows):listView(rows)) :
-      '<div class="blank"><h3>暂无这个组合的记录</h3><p>尚未收录不代表不兼容。可减少筛选条件，或查看相邻版本。</p><button class="btn dark" id="clear">清除筛选</button></div>';
+      '<div class="blank"><h3>暂无这个组合的记录</h3><p>尚未收录不代表不兼容。可减少筛选条件，或查看相邻版本。</p><button class="btn primary" id="clear">清除筛选</button></div>';
     if($('#clear'))$('#clear').onclick=()=>form.reset();
   }
   all('[data-kind]').forEach(el=>el.onclick=()=>{kind=el.dataset.kind;draw()});
@@ -136,7 +180,7 @@ async function start() {
     $('#record').innerHTML='<div class="stamp">'+safe(r.kind)+'　 /　'+safe(r.checked)+' 核对</div>'+
       '<h2>'+safe(r.hardware)+' × '+safe(r.air)+'</h2>'+badge(r.status)+'　'+safe(r.release)+
       '<dl>'+[['软件平台',r.software+' · '+r.firmware],['MOD / 版本',[r.mod,r.build].filter(Boolean).join(' · ')],['天空端固件',r.airFirmware]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+safe(v)+'</dd>').join('')+
-      '</dl><p>'+safe(r.note)+'</p><a class="btn dark" href="'+safe(r.source)+'" target="_blank" rel="noopener noreferrer">查看原始证据 ↗</a>';
+      '</dl><p>'+safe(r.note)+'</p><a class="btn primary" href="'+safe(r.source)+'" target="_blank" rel="noopener noreferrer">查看原始证据 ↗</a>';
     dialog.showModal();
   };
   dialog.onclick=ev=>{if(ev.target===dialog)dialog.close()};
