@@ -60,6 +60,17 @@ function ordered(values,first,last=[]) {
   const extra=[...present].filter(v=>!first.includes(v)&&!last.includes(v));
   return [...first,...extra,...last].filter(v=>present.has(v));
 }
+function platform(r) {
+  const name=r.software==='Visor' ? 'Visor Core' : r.software;
+  return [name,r.softwareVersion].filter(Boolean).join(' ');
+}
+function firmware(r) {
+  if(r.firmware==='未注明') return '';
+  return (r.hardware.startsWith('DJI ') && r.software!=='原厂固件' ? 'DJI 固件 ' : '')+r.firmware;
+}
+function modBuild(r) {
+  return r.build || (r.mod!=='无 MOD' ? '版本未知' : '');
+}
 function timingText(r) {
   return r.latency ? r.timing+' · '+r.latency.result : '延迟未收录';
 }
@@ -69,7 +80,7 @@ function listView(data) {
     '<th></th></tr></thead><tbody>';
   for(const r of data) {
     html+='<tr data-id="'+r.id+'"><td><button class="detail">'+safe(r.hardware)+'</button><small>'+safe(r.kind)+'</small></td>'+
-      '<td>'+splitCell(r.software,r.firmware)+'</td><td>'+splitCell(r.mod,r.build)+'</td><td>'+splitCell(r.air,r.airFirmware)+'</td>'+
+      '<td>'+splitCell(platform(r),firmware(r))+'</td><td>'+splitCell(r.mod,modBuild(r))+'</td><td>'+splitCell(r.air,r.airFirmware)+'</td>'+
       '<td>'+badge(r.status)+'<small>'+safe(r.release)+'</small></td>'+
       '<td>'+splitCell(r.stability,timingText(r))+'</td><td>'+safe(r.checked)+'</td><td>›</td></tr>';
   }
@@ -78,14 +89,15 @@ function listView(data) {
 function gridOption(r) {
   const version=(name,value)=>value&&value!=='未注明' ? name+' '+value : name;
   const details=r.mod==='无 MOD'
-    ? [version(r.software,r.build),r.firmware]
-    : [version(r.software,r.firmware),version('MOD '+r.mod,r.build)];
+    ? [version(platform(r),r.build),firmware(r)]
+    : [platform(r),version('MOD '+r.mod,modBuild(r)),firmware(r)];
   if(r.airFirmware!=='未注明') details.push('天空端 '+r.airFirmware);
-  if(r.stability!=='未评估' && r.stability!=='不适用') details.push(r.stability);
+  if(r.stability==='未评估' || (r.mod!=='无 MOD' && !r.build)) details.push(r.release);
+  if(r.status==='实飞记录' || (r.status==='台架出图' && r.stability!=='仅台架')) details.push(r.stability);
   if(r.latency) details.push(timingText(r));
   return '<button data-id="'+r.id+'" data-status="'+safe(r.status)+'" title="'+safe(r.note)+'">'+
     '<strong>'+safe(r.status)+'<span>'+safe(r.kind)+'</span></strong>'+
-    details.filter(text=>text!=='未注明').map(text=>'<span>'+safe(text)+'</span>').join('')+'</button>';
+    details.filter(Boolean).map(text=>'<span>'+safe(text)+'</span>').join('')+'</button>';
 }
 function gridView(data,axes) {
   const present=new Set(data.map(r=>r.air));
@@ -120,7 +132,7 @@ async function start() {
     hardware:ordered(data.map(r=>r.hardware),hardwareOrder),
     air:ordered(data.map(r=>r.air),airOrder,djiAir),
     stability:ordered(['实飞稳定',...data.map(r=>r.stability)],['实飞稳定','多方试飞','独立试飞','单方试飞','短飞验证','连续台架','仅台架','修复待复测','已知异常']),
-    timing:ordered(data.map(r=>r.timing),['端到端','相对差值','机内计时','局部耗时','官方标称'])
+    timing:ordered(data.map(r=>r.timing),['端到端','首像素','相对差值','机内计时','局部耗时','官方标称'])
   };
   const options=name=>axes[name]||unique(data.map(r=>r[name]));
   if(form.id==='quick') {
@@ -136,7 +148,7 @@ async function start() {
     axes.hardware.indexOf(a.hardware)-axes.hardware.indexOf(b.hardware)||
     axes.air.indexOf(a.air)-axes.air.indexOf(b.air));
   const aliases={'DJI Goggles Integra':'飞行眼镜一体版 G2一体','DJI Goggles 3':'G3 zv902','DJI Goggles N3':'N3 zv300','DJI Goggles 2':'G2 zv900','DJI FPV Goggles V2':'V2'};
-  let kind='',view='list';
+  let kind='',view='grid';
   const output=$('#results'), dialog=$('#evidence');
   const incoming=new URLSearchParams(location.search);
   form.elements.q.value=incoming.get('q')||'';
@@ -168,13 +180,13 @@ async function start() {
     }
   };
   if(all('[data-kind]').some(el=>el.dataset.kind===incoming.get('kind'))) kind=incoming.get('kind');
-  if(incoming.get('view')==='grid') view='grid';
+  if(incoming.get('view')==='list') view='list';
   function draw() {
     const params=new URLSearchParams(new FormData(form));
     const query=form.elements.q.value.trim();
     if(!query)params.delete('q');
     if(kind)params.set('kind',kind);
-    if(view==='grid')params.set('view',view);
+    if(view==='list')params.set('view',view);
     history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
     const filters=[];
     for(const field of fields) {
@@ -190,7 +202,7 @@ async function start() {
       if(kind&&r.kind!==kind)return false;
       if(!filters.every(([name,values])=>values.includes(r[name])))return false;
       if(!terms.length)return true;
-      const text=plain([r.hardware,aliases[r.hardware]||'',r.software,r.firmware,r.mod,r.build,r.air,r.airFirmware,r.note,r.status,r.kind,r.release,
+      const text=plain([r.hardware,aliases[r.hardware]||'',platform(r),r.firmware,r.mod,r.build,r.air,r.airFirmware,r.note,r.status,r.kind,r.release,
         r.stability,timingText(r),r.latency?.test].join(' '));
       return terms.every(term=>text.includes(term));
     });
@@ -218,10 +230,12 @@ async function start() {
     const evidence=(url,label)=>'<a class="btn" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
     $('#record').innerHTML='<div class="stamp">'+safe(r.kind)+'　 /　'+safe(r.checked)+' 核对</div>'+
       '<h2>'+safe(r.hardware)+' × '+safe(r.air)+'</h2>'+badge(r.status)+'　'+safe(r.release)+
-      '<dl>'+[['软件平台',r.software+' · '+r.firmware],['MOD / 版本',[r.mod,r.build].filter(Boolean).join(' · ')],['天空端固件',r.airFirmware],
+      '<dl>'+[['软件平台',platform(r)],['固件 / 环境',firmware(r)||'未注明'],
+        ['MOD / 版本',[r.mod,modBuild(r)].filter(Boolean).join(' · ')],['天空端固件',r.airFirmware],
         ['实飞稳定性',r.stability],['延迟',timingText(r)]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+safe(v)+'</dd>').join('')+
       '</dl><p>'+safe(r.note)+'</p>'+(r.latency?'<p><b>延迟测试</b>　'+safe(r.latency.test)+'</p>':'')+
-      '<div class="actions">'+evidence(r.source,'原始证据')+(r.latency?.source?evidence(r.latency.source,'延迟来源'):'')+'</div>';
+      '<div class="actions">'+evidence(r.source,'原始证据')+(r.versionSource?evidence(r.versionSource,'固件依据'):'')+
+      (r.latency?.source?evidence(r.latency.source,'延迟来源'):'')+'</div>';
     dialog.showModal();
   };
   dialog.onclick=ev=>{if(ev.target===dialog)dialog.close()};

@@ -35,7 +35,7 @@
 #### 每日核对的独立平台与商业方案
 
 - **Halo / HaloOS**　[平台与发布说明](https://halo.racecopter.io/) · [当前版本](https://halo.racecopter.io/installer.html) · [内置模拟](https://halo.racecopter.io/analog.html) · [HDMI 输入](https://halo.racecopter.io/hdmi-in.html) · [Neo](https://halo.racecopter.io/dji-neo.html)。分别查 G2 和 Integra 的开放范围、原厂固件和测试版本。区分内置接收与外接采集卡，测试记录需注明制式。
-- **Visor**　[官方支持清单](https://visor.technology/#wiki/getting-started/installing-visor) · [插件市场](https://visor.technology/#market) · [Analog VRX 实飞](https://oscarliang.com/dji-goggles-3-visor-analog-review/) · [跨机型对照](https://oscarliang.com/dji-goggles-mods/)。逐项查 G3 与 N3 的机型和固件、Core 与插件版本、授权及 DVR 表现。付费插件、同名社区项目和开发预告分开记录。
+- **Visor**　[官方支持清单](https://visor.technology/#wiki/getting-started/installing-visor) · [插件市场](https://visor.technology/#market) · [Core 和插件更新指南](https://visor.technology/#wiki/using-visor/updates) · [IntoFPV 版本讨论](https://intofpv.com/t-dji-goggles-3-on-analog) · [G3 同场实测](https://www.fpvknowitall.com/visor-vs-tinkerglass-dji-goggles-3/) · [Analog VRX 实飞](https://oscarliang.com/dji-goggles-3-visor-analog-review/) · [跨机型对照](https://oscarliang.com/dji-goggles-mods/)。逐项查 G3 与 N3 的机型和固件、Core 与插件版本、授权及 DVR 表现。付费插件、同名社区项目和开发预告分开记录。
 
 ### 03　数字图传与跨品牌兼容
 

@@ -1,6 +1,6 @@
 # DJI 眼镜与开放 FPV 进展总结
 
-更新至 2026-12-31 16:07（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2026-12-31/README.md)
+更新至 2026-12-31 16:19（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2026-12-31/README.md)
 
 ## 按用途选择接收方案
 
@@ -45,6 +45,12 @@
 | Goggles N3 · Visor | [12 月 29 日对照表列为开发中](https://oscarliang.com/dji-goggles-mods/) | 官网未列该机型，未核到公开包或实飞记录 |
 
 **其他接收路径**　HaloOS 的 [Neo 实时画面](https://halo.racecopter.io/dji-neo.html)依赖 G2 的蓝牙和 Wi-Fi，Integra 不具备这条路径。[Walksnail 与 HDZero 的演示](https://halo.racecopter.io/hdmi-in.html)使用外部 HDMI 视频源和采集卡，不能据此判定眼镜可直接接收这两种无线图传。
+
+### Visor 三个版本号怎么读？
+
+[Visor 支持清单](https://visor.technology/#wiki/getting-started/installing-visor)里的 **01.00.1600** 是 G3 的 DJI 原厂固件。[Visor Core 和插件各自更新](https://visor.technology/#wiki/using-visor/updates)。12 月 28 日，[IntoFPV 转述 Analog VRX 0.3.130 转为稳定版](https://intofpv.com/t-dji-goggles-3-on-analog?pid=248320#pid248320)。此前[预览版说明](https://intofpv.com/t-dji-goggles-3-on-analog?pid=248227#pid248227)要求 Core 0.3.266 或以上。未从公开官网核到当前稳定版 Core 号，不能把预览版最低要求当作已安装版本。
+
+[Joshua Bardwell 的同场试飞](https://www.fpvknowitall.com/visor-vs-tinkerglass-dji-goggles-3/)用的是 Visor Core **0.3.259** 和 Analog VRX **0.3.127**，首像素平均 11.69 ms。另一副 G3 运行 TinkerGlass 0.5.0 dev 和 Analog FPV 0.6.0，同一测法为 12.67 ms。遮挡下两者都有画面破碎。该测法和 Oscar Liang 的端到端测试分开看，不能把结果沿用到 0.3.130。
 
 ## 哪些结果值得优先复测
 
