@@ -1,6 +1,6 @@
 # DJI 眼镜与开放 FPV 进展总结
 
-更新至 2026-12-31 15:45（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2026-12-31/README.md)
+更新至 2026-12-31 16:07（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2026-12-31/README.md)
 
 ## 按用途选择接收方案
 
@@ -13,6 +13,25 @@
 | 用网卡替代专用接收器 | [RTL8812BU + fpvDROID](https://github.com/Auburn/fpvDROID) 有模拟与 HDZero 发布版 | [网卡直收 fpvOS](https://github.com/Auburn/fpvDROID/pull/220) 仍处提案阶段，未证实具体 AIO |
 | 复用老眼镜 | [FPV Goggles V2](https://github.com/neonlightzz/tinkerv2) 单机已收模拟。另一款眼镜 Goggles 2 有 [HaloOS 实飞记录](https://halo.racecopter.io/analog.html) | Goggles 2 的 [TinkerGlass 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) 尚未出图 |
 | 第三方遥控器控制 DJI | [RC Bridge 0.3.3](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md) 作者报告 G3 配 Avata 2、O4 标准版和 Pro | N3 适配、失联保护、原厂遥控恢复和独立复现仍需跟进 |
+
+## 哪些方案飞过，延迟测到了哪一步？
+
+[看实飞记录](https://cyrilluce.github.io/dji-fpv-daily/matrix/?status=实飞记录) · [看已知异常和修复](https://cyrilluce.github.io/dji-fpv-daily/matrix/?stability=已知异常&stability=修复待复测) · [只看端到端延迟](https://cyrilluce.github.io/dji-fpv-daily/matrix/?timing=端到端)
+
+本轮补查的社区方案里，还没有哪一组同时具备同版本多方反复实飞、连续运行和弱信号恢复的完整记录。**“实飞稳定”暂留空**。下面是此前的测试基线，按实际测试版本解读。
+
+| 组合 | 稳定性证据 | 延迟怎么看 |
+|---|---|---|
+| G3 / N3 · TinkerGlass 模拟 | [项目将 G3 1600 列为稳定](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md)，[0.11.0 这轮](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93)仅测 NTSC 台架。N3 0900 的 23 分钟实飞不能代表 1500 | [早期 G3 构建](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md)用 240 fps 测得约 27 ms，缺新构建同场复测 |
+| N3 · OpenN3Display | [0.7.0 有飞行中冻结反馈](https://github.com/nitinbngowda/OpenN3Display/issues/81)。[0.7.1](https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1)通过真机压力测试，仍缺自然飞行负载复测 | [4849ca3 测试构建](https://github.com/nitinbngowda/OpenN3Display/blob/v0.7.0/docs/ANALOG_LCD_TIMING.md#glass-to-glass)测 42 次闪光，端到端平均 29.6 ms，最慢 44.1 ms。0.7.1 人为中断后约 2 秒恢复，两个指标分开看 |
+| G3 · Visor 模拟 | [早期测试版有独立试飞](https://oscarliang.com/dji-goggles-3-visor-analog-review/)，开 Visor 录像会影响实时画面 | [光源到屏幕](https://oscarliang.com/fpv-system-latency/)平均约 20 ms。弱信号下有波动体感，未给最差值 |
+| G3 · open-avatar + Moonlight | [项目台架记录](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md)最长 19 分钟未断链，未实飞 | 另一次 17 分钟测试中，1080p60 机内计时约 32 ms，最慢 77 ms，待外部拍摄核实 |
+| Ascent VRX Pro + Lite+ · fpvOS 2026.10.beta4 | [台架用光电二极管测量](https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md)，每档约 100 次 | 默认 864p120 端到端中位 29.8 ms。分屏模式的 24.6 ms 只看上半屏，下半屏再晚 8–10 ms |
+| 网卡 + fpvDROID · Pixel 9a | [#240](https://github.com/Auburn/fpvDROID/pull/240) 短测没有断图，提案尚未合入。另有[部分手机 USB 冻结提醒](https://github.com/Auburn/fpvDROID/blob/v1.4.0/README.md) | 8 行分条从采样到绘制中位 2.2 ms、最差 14.6 ms。缺镜头到手机屏幕的同配置复测 |
+
+**网卡稳定性要看手机和 USB 连接。** [同一飞手用同一网卡对比](https://github.com/Auburn/fpvDROID/issues/225)，Galaxy S9+ 直连 OTG 在 40 MS/s 下 60 秒内每秒都有丢数，[换 S23 Ultra](https://github.com/Auburn/fpvDROID/issues/225#issuecomment-8192688913)则反馈很少丢数。报告只验证 USB 传输，未标明天空端，暂不据此评价某种图传的实飞表现。
+
+[DJI O4 规格](https://www.dji.com/o4-air-unit/specs)给出开阔无干扰环境中的最低图传延迟，矩阵单列为「官方标称」。选设备时先看故障和恢复，再对照同一测法下的典型延迟与尖峰。
 
 ## HaloOS 和 Visor 能用在哪些眼镜上？
 

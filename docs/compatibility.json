@@ -40,7 +40,7 @@
     "kind": "图传",
     "release": "发布包",
     "status": "台架出图",
-    "note": "1500 适配分支在 NTSC 台架上验证出图、搜台、录像和切回 O4。这次未测 PAL 或实飞。",
+    "note": "此次在 G3 1600 上用 NTSC 做回归测试，出图、搜台、录像、切回 O4 均通过。没有本次构建的实飞或端到端测量。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93",
     "checked": "2026-12-31"
   },
@@ -55,9 +55,10 @@
     "kind": "图传",
     "release": "历史版本",
     "status": "实飞记录",
-    "note": "项目早期测试，10 MHz 下有一次连续 23 分钟的 NTSC 实飞。",
+    "note": "12 月 19 日，一副 N3 以 10 MHz 连续接收 23 分钟，20 MHz 另飞数分钟，未见射频重启或采样丢失。项目次日转述其他飞手也试飞过，缺同构建独立日志。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "stability": "多方试飞"
   },
   {
     "hardware": "DJI Goggles 3",
@@ -70,9 +71,14 @@
     "kind": "图传",
     "release": "历史版本",
     "status": "实飞记录",
-    "note": "早期四天线接收实飞约 9 分钟，未把结果外推到新版。",
+    "note": "早期四天线 20 MHz 实飞约 9 分钟，没有射频重启，10 秒内采样丢失最多 0.04%。与延迟测试分开记录，未核到两次测试的构建号。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "端到端",
+      "result": "约 27 ms",
+      "test": "项目在 12 月 18 日前用 240 fps 高速相机拍摄 NTSC 镜头到目镜的延迟。同相机比 Skyzone 04X Pro 约多 6 ms。未给样本数、最差值或精确构建号。"
+    }
   },
   {
     "hardware": "DJI Goggles 3",
@@ -87,7 +93,8 @@
     "status": "实飞记录",
     "note": "作者报告台架和几次短飞，只测了一种天空端，未验证距离和长航时。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "stability": "短飞验证"
   },
   {
     "hardware": "DJI Goggles N3",
@@ -145,9 +152,15 @@
     "kind": "图传",
     "release": "实验包",
     "status": "台架出图",
-    "note": "项目记录最长 19 分钟，数米距离。机内计时，未实飞。可与 fpvOS 共装，同一时间只能启用一个。",
+    "note": "一副 G3、两台 Moonlight，数米台架，未实飞。另一次 1080p、46 Mbps 干扰测试持续 19 分钟，自动换频 8 次，未断链。另测关闭自动换频时，强干扰下出现卡顿。可与 fpvOS 共装，不能同时启用。",
     "source": "https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "stability": "连续台架",
+    "latency": {
+      "type": "机内计时",
+      "result": "约 32 ms",
+      "test": "0.9.1 文档中的台架记录，测试构建未单列。眼镜内部从相机采集计到面板显示，未经外部相机复核。1080p60、47 Mbps，17 分钟共 60,261 帧，常见 30–34 ms，最慢一帧 77 ms。720p100 另测 100 秒，约 34 ms。"
+    }
   },
   {
     "hardware": "DJI Goggles N3",
@@ -237,7 +250,12 @@
     "status": "实飞记录",
     "note": "Native Analog 使用眼镜内置射频。HaloOS 团队记录了 R5、R8、F2 的 NTSC 台架与实飞。未注明实飞构建号，结果不外推到 PAL 或 Integra。",
     "source": "https://halo.racecopter.io/analog.html",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "局部耗时",
+      "result": "行交接中位约 0.9 ms",
+      "test": "HaloOS 的 G2 与离线测试汇总，在 60 fps 下只计算图像行交给显示端的时间。未单列测试构建、制式、样本数或最差值，不能视作整条链路延迟或套用到 Integra。"
+    }
   },
   {
     "hardware": "DJI Goggles Integra",
@@ -280,9 +298,15 @@
     "kind": "图传",
     "release": "付费插件 · 早期测试版",
     "status": "实飞记录",
-    "note": "Oscar Liang 用 Visor Analog VRX 在 G3 上实飞。测试时 DVR 有卡顿，飞行中目镜画面正常。01.00.1600 来自 Visor 支持清单，评测未注明插件构建号。",
+    "note": "Oscar Liang 试飞早期测试版。使用 DJI 录像时回放卡顿，目镜正常。开 Visor 录像时实时画面也有掉帧。01.00.1600 来自支持清单，评测未注明插件构建号或连续飞行时长。",
     "source": "https://oscarliang.com/dji-goggles-3-visor-analog-review/",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "stability": "独立试飞",
+    "latency": {
+      "type": "端到端",
+      "result": "平均约 20 ms",
+      "test": "独立评测用高速相机同拍光源与目镜，未列样本数及最差值。评测者在弱信号下感到延迟波动，未量化尖峰。仅适用于此次测试版。"
+    }
   },
   {
     "hardware": "DJI Goggles N3",
@@ -310,9 +334,14 @@
     "kind": "图传",
     "release": "历史版本",
     "status": "台架出图",
-    "note": "独立飞手同场比较，混合解码、双天线。50% 阈值下比 VR04 多 32.3 ± 6.1 ms。",
+    "note": "独立飞手做同信号台架对照。缺这一配置的连续实飞和弱信号恢复记录。",
     "source": "https://www.reddit.com/r/fpv/comments/1ys3k06/dji_goggles_n3_analog_with_openn3display_v063_mod/",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "相对差值",
+      "result": "比 VR04 多 32.3 ms",
+      "test": "两副眼镜接收同一模拟信号，240 fps 同拍，309 对亮暗变化。Hybrid 解码、双天线、关闭滤镜。50% 阈值下均值差 +32.3 ms，标准差 6.1 ms，最差值未列。仅反映相对 VR04 的接收与显示差异。"
+    }
   },
   {
     "hardware": "DJI Goggles N3",
@@ -327,7 +356,13 @@
     "status": "官方支持",
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "官方标称",
+      "result": "低至 24 ms",
+      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。竞速模式，1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "source": "https://www.dji.com/o4-air-unit/specs"
+    }
   },
   {
     "hardware": "DJI Goggles N3",
@@ -342,7 +377,13 @@
     "status": "官方支持",
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "官方标称",
+      "result": "低至 19 ms",
+      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。竞速模式，1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "source": "https://www.dji.com/o4-air-unit/specs"
+    }
   },
   {
     "hardware": "DJI Goggles 3",
@@ -357,7 +398,13 @@
     "status": "官方支持",
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "官方标称",
+      "result": "低至 20 ms",
+      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。竞速模式，1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "source": "https://www.dji.com/o4-air-unit/specs"
+    }
   },
   {
     "hardware": "DJI Goggles 3",
@@ -372,7 +419,13 @@
     "status": "官方支持",
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "官方标称",
+      "result": "低至 15 ms",
+      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。竞速模式，1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "source": "https://www.dji.com/o4-air-unit/specs"
+    }
   },
   {
     "hardware": "DJI Goggles 2",
@@ -387,7 +440,13 @@
     "status": "官方支持",
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "官方标称",
+      "result": "低于 35 ms",
+      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "source": "https://www.dji.com/o4-air-unit/specs"
+    }
   },
   {
     "hardware": "DJI Goggles 2",
@@ -402,7 +461,13 @@
     "status": "官方支持",
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "官方标称",
+      "result": "低于 30 ms",
+      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "source": "https://www.dji.com/o4-air-unit/specs"
+    }
   },
   {
     "hardware": "DJI Goggles Integra",
@@ -417,7 +482,13 @@
     "status": "官方支持",
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "官方标称",
+      "result": "低于 35 ms",
+      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "source": "https://www.dji.com/o4-air-unit/specs"
+    }
   },
   {
     "hardware": "DJI Goggles Integra",
@@ -432,7 +503,13 @@
     "status": "官方支持",
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "官方标称",
+      "result": "低于 30 ms",
+      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "source": "https://www.dji.com/o4-air-unit/specs"
+    }
   },
   {
     "hardware": "DJI Goggles 3",
@@ -595,8 +672,8 @@
     "kind": "网卡",
     "release": "发布包",
     "status": "项目支持",
-    "note": "USB 网卡接收。核对芯片后缀、USB 3 和主机支持，桌面端为早期版本。",
-    "source": "https://github.com/Auburn/fpvDROID",
+    "note": "项目提醒部分手机可能反复出现 USB 冻结，应用可尝试恢复。逐机核对网卡、USB 与主机，桌面端为早期版本。手机延迟示例未注明具体图传制式，暂不归入此组合。",
+    "source": "https://github.com/Auburn/fpvDROID/blob/v1.4.0/README.md",
     "checked": "2026-12-31"
   },
   {
@@ -640,8 +717,8 @@
     "kind": "网卡",
     "release": "发布包",
     "status": "项目支持",
-    "note": "USB 网卡接收。核对芯片后缀、USB 3 和主机支持，桌面端为早期版本。",
-    "source": "https://github.com/Auburn/fpvDROID",
+    "note": "项目提醒部分手机可能反复出现 USB 冻结，应用可尝试恢复。逐机核对网卡、USB 与主机，桌面端为早期版本。手机延迟示例未注明具体图传制式，暂不归入此组合。",
+    "source": "https://github.com/Auburn/fpvDROID/blob/v1.4.0/README.md",
     "checked": "2026-12-31"
   },
   {
@@ -1300,9 +1377,14 @@
     "kind": "图传",
     "release": "历史版本",
     "status": "台架出图",
-    "note": "项目用 LED 和光电二极管测量端到端延迟，仅适用于该组合。",
+    "note": "项目仅测了这一套 120 Hz HDMI 头显与 Ascent Lite+。不同传感器、刷新率或新版固件需重测。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "端到端",
+      "result": "中位 29.8 ms",
+      "test": "项目台架用 LED 到屏幕光电二极管测量。864p120、12 Mbps、120 Hz、默认 FULL FRAME + OFF，每档约 75 秒、100 次，P10–P90 为 26.0–34.5 ms，未列最大值。SPLIT + FREE 上半屏中位 24.6 ms，下半屏再晚 8–10 ms，可能撕裂。"
+    }
   },
   {
     "hardware": "P1 HD VRX Nano",
@@ -1348,5 +1430,76 @@
     "note": "大疆 DJI FPV 用户手册第 31 页列出初代 DJI FPV 天空端，受当地 5.8 GHz 频段可用性限制。",
     "source": "https://dl.djicdn.com/downloads/DJI_FPV/20210615/DJI_FPV_User_Manual_CHS.pdf#page=31",
     "checked": "2026-12-31"
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "OpenN3Display",
+    "firmware": "01.00.0900",
+    "mod": null,
+    "build": "0.7.1",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "kind": "图传",
+    "release": "修复版",
+    "status": "台架出图",
+    "note": "项目在真机压力测试中连续触发 3 次限流，未冻结。人为中断后约 2 秒恢复画面。发布说明仍缺 5 分钟以上运行、PAL 和自然实飞负载复测。恢复时间与画面延迟分别看。",
+    "source": "https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1",
+    "checked": "2026-12-31",
+    "stability": "修复待复测"
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "OpenN3Display",
+    "firmware": "01.00.0900",
+    "mod": null,
+    "build": "0.7.0",
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "kind": "图传",
+    "release": "历史版本",
+    "status": "实测异常",
+    "note": "12 月 28 日，一名飞手使用 20 MHz、四天线，报告飞行中画面冻结，菜单仍可响应。此为单例，无法据此估计故障率。后续修复单列。",
+    "source": "https://github.com/nitinbngowda/OpenN3Display/issues/81",
+    "checked": "2026-12-31"
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "OpenN3Display",
+    "firmware": "01.00.0900",
+    "mod": null,
+    "build": "4849ca3",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "kind": "图传",
+    "release": "0.7.0 前测试构建",
+    "status": "台架出图",
+    "note": "0.7.0 发布说明引用这次测量。实际拍摄用的是较早构建，未与 0.6.3 同场对照，结果不沿用到 0.7.1。",
+    "source": "https://github.com/nitinbngowda/OpenN3Display/blob/v0.7.0/docs/ANALOG_LCD_TIMING.md#glass-to-glass",
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "端到端",
+      "result": "平均 29.6 ms",
+      "test": "12 月 27 日，项目用 120 fps 高速相机从光源亮起测到 N3 屏幕显示。一副眼镜、一台模拟相机，42 次闪光，单次 12.7–44.1 ms。无日志确认天线模式和带宽。"
+    }
+  },
+  {
+    "hardware": "USB 网卡（未分型）",
+    "software": "fpvDROID",
+    "firmware": "Pixel 9a · Android 17",
+    "mod": null,
+    "build": "PR #240",
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "kind": "网卡",
+    "release": "未合并提案",
+    "status": "台架出图",
+    "note": "项目在 Pixel 9a 上比较不同分条尺寸。测试期间未见丢块、断图或热降频，短测不能代替连续实飞。没有给出网卡具体型号。",
+    "source": "https://github.com/Auburn/fpvDROID/pull/240",
+    "checked": "2026-12-31",
+    "latency": {
+      "type": "局部耗时",
+      "result": "中位 2.2 ms",
+      "test": "从网卡采到该条首行到写入手机前缓冲，不含镜头采集与屏幕发光。20 MS/s、120 Hz、关闭垂直同步。每档两轮各测 15 秒。8 行时 P95 为 3.8 ms、P99 为 4.9 ms，最差 14.6 ms。默认 32 行中位 4.2 ms。"
+    }
   }
 ]

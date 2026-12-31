@@ -18,22 +18,41 @@ GH = 'https://github.com/cyrilluce/dji-fpv-daily'
 STATUS = ('官方支持','实飞记录','台架出图','作者验证','项目支持','待验证','实测异常','已移除')
 
 
+def check_source(url):
+    u = urlparse(url)
+    if u.scheme != 'https' or not u.hostname or u.username is not None:
+        raise ValueError(f'Invalid evidence URL: {url}')
+
+
 def matrix():
     data = json.loads((OUT/'compatibility.json').read_text())
     keys = 'hardware software firmware mod build air airFirmware kind release status note source checked'.split()
     seen = set()
     for r in data:
-        if set(r) != set(keys):
+        if set(r) - {'stability','latency'} != set(keys):
             raise ValueError(f'Invalid fields: {r}')
         for k in keys:
             if k in ['mod', 'build'] and r[k] is None:
                 continue
             if not isinstance(r[k],str) or not r[k].strip():
                 raise ValueError(f'Invalid {k} in {r}')
-        u = urlparse(r['source'])
+        check_source(r['source'])
+        if 'stability' in r:
+            stages = {'台架出图': ('连续台架','修复待复测'),
+                      '实飞记录': ('短飞验证','独立试飞','多方试飞','实飞稳定')}
+            if r['stability'] not in stages.get(r['status'], ()):
+                raise ValueError(f'Conflicting stability evidence: {r}')
+        if 'latency' in r:
+            m = r['latency']
+            if (not isinstance(m, dict) or set(m) - {'source'} != {'type','result','test'}
+                    or not all(isinstance(v, str) and v.strip() for v in m.values())
+                    or m['type'] not in ('端到端','相对差值','机内计时','局部耗时','官方标称')
+                    or 'ms' not in m['result']):
+                raise ValueError(f'Invalid latency evidence: {r}')
+            if 'source' in m:
+                check_source(m['source'])
         identity = tuple(r[k] for k in keys[:8])
-        if (identity in seen or r['status'] not in STATUS or u.scheme!='https'
-                or not u.hostname or u.username or r['kind'] not in ('图传','遥控','网卡')):
+        if identity in seen or r['status'] not in STATUS or r['kind'] not in ('图传','遥控','网卡'):
             raise ValueError(f'Check compatibility combination {identity}')
         date.fromisoformat(r['checked'])
         seen.add(identity)
@@ -143,19 +162,20 @@ def front(day, count):
 
 
 def matrix_view():
-    fields={'hardware':'硬件平台','software':'软件平台','mod':'MOD','air':'天空端','status':'验证情况'}
+    fields={'hardware':'硬件平台','software':'软件平台','mod':'MOD','air':'天空端','status':'验证情况',
+            'stability':'实飞稳定性','timing':'延迟口径'}
     filters=''.join(f'<details name="filters" data-field="{k}"><summary>{title}<span>全部</span></summary>'
                     f'<div class="choices" role="group" aria-label="{title}"></div></details>' for k,title in fields.items())
     legend=''.join(f'<span class="badge" data-status="{s}">{s}</span>' for s in STATUS)
     return f'''<section class="intro"><div class="stamp"><i></i><span id="checked">兼容性记录</span></div>
-<h1>兼容矩阵</h1><p>各栏均可多选。栏内匹配任一选项即可，跨栏需同时满足。点击记录查看证据。</p></section>
+<h1>兼容矩阵</h1><p>先看实飞稳定性，再选延迟口径。各栏可多选，点击记录查看测试条件和来源。</p></section>
 <section id="matrix" class="paper"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
 <button type="reset" class="text">重置筛选</button><button type="button" class="btn" id="share">复制筛选链接</button></div><div class="fields">{filters}</div></form>
 <div class="switches"><div class="group" aria-label="接收路径"><button data-kind="">全部</button><button data-kind="图传">图传</button><button data-kind="网卡">网卡</button><button data-kind="遥控">遥控</button></div>
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="list">列表</button><button data-view="grid">交叉表</button></div></div>
 <div class="legend" hidden>{legend}<span>— 暂无记录</span></div>
 <div id="results">载入数据中…</div>
-<div class="guide">“项目支持”来自项目声明，“官方支持”来自原厂资料。台架与实飞记录仅适用于注明的版本。“—”表示没有收录证据，无法据此判定不兼容。<a href="../compatibility.json">查看数据 ↗</a></div></section>
+<div class="guide">“实飞稳定”需同版本多方反复实飞，且有连续运行和弱信号恢复记录。未评估表示证据不足。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></div></section>
 <dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>'''
 
 
@@ -183,7 +203,7 @@ def build(check):
     def page(path,title,active,content,desc):
         files[path+'index.html']=shell(path,title,active,content,desc)
     page('', 'DJI 眼镜与开放 FPV', '今日速览',front(day,len(days)),read(day)[3][0])
-    page('matrix/','兼容矩阵','兼容矩阵',matrix_view(),'眼镜与接收器 × 软件平台 × MOD × 天空端，按机型查版本、实测与原始证据。')
+    page('matrix/','兼容矩阵','兼容矩阵',matrix_view(),'眼镜与接收器 × 软件平台 × MOD × 天空端，按机型查版本、实飞稳定性、延迟与原始证据。')
     summary=ROOT/'summary.md'
     page('summary/','阶段总结','阶段总结','<article class="paper long">'+markdown(summary,summary.read_text(),'../')+'</article>','按用途了解当前能用的设备组合、实测范围和限制。')
     archive='<section class="intro"><h1>日报归档</h1><p>按日期回看速览、详报和当期原始记录。</p></section><section class="paper archive"><input id="search" type="search" placeholder="搜索日期、标题或速览" aria-label="搜索归档">'

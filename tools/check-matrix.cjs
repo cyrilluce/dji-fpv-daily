@@ -46,7 +46,8 @@ async function check(browser) {
   for (const [id, row, col, text] of options) {
     const r = data[id];
     assert.deepEqual([rows[row], cols[col]], [r.hardware, r.air]);
-    for (const value of [r.kind, r.status, r.software, r.firmware, r.mod, r.build, r.airFirmware]) {
+    for (const value of [r.kind, r.status, r.software, r.firmware, r.mod, r.build, r.airFirmware,
+                         r.stability, r.latency?.type, r.latency?.result]) {
       if (value && value !== '未注明') assert(text.includes(value), value + ' missing in ' + text);
     }
   }
@@ -56,6 +57,25 @@ async function check(browser) {
   assert.deepEqual(listed, [...listed].sort((a,b) => isStock(a)-isStock(b) ||
     rows.indexOf(data[a].hardware)-rows.indexOf(data[b].hardware) ||
     cols.indexOf(data[a].air)-cols.indexOf(data[b].air)));
+  const times = ['端到端','机内计时'];
+  await page.goto(base + 'matrix/?timing=端到端&timing=机内计时');
+  await page.waitForSelector('.list');
+  assert.deepEqual(await ids(), data.flatMap((r,i) => times.includes(r.latency?.type) ? [i] : []));
+  await page.click('[data-field="stability"] summary');
+  await page.check('input[value="连续台架"]');
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await page.waitForSelector('.list');
+  const runs = data.flatMap((r,i) => r.stability === '连续台架' && times.includes(r.latency?.type) ? [i] : []);
+  assert(runs.length);
+  assert.deepEqual(await ids(), runs);
+  await page.locator('.detail').first().click();
+  const sample = data[+(await page.locator('.list [data-id]').first().getAttribute('data-id'))];
+  assert((await page.locator('#record').textContent()).includes(sample.latency.test));
+  await page.keyboard.press('Escape');
+  await page.goto(base + 'matrix/?stability=实飞稳定');
+  await page.waitForSelector('#clear, .list');
+  assert.deepEqual(await ids(), data.flatMap((r,i) => r.stability === '实飞稳定' ? [i] : []));
   await page.goto(base);
   await page.waitForSelector('#stats:not(:empty)');
   const quick = name => page.locator('#quick select[name="'+name+'"] option').allTextContents();
