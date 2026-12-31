@@ -1,0 +1,13 @@
+【DJI 眼镜与开放 FPV 速览】2026.12.31｜截至北京时间 14:35
+
+① N3 新增电脑投屏。1500 固件可在电脑和眼镜之间双向传画，模拟用 0.11.0。0900 用模拟 0.10.0，OpenOFDM 的 N3 版 HDZero 插件仍只匹配 0900。
+
+② G3 直收 Walksnail Moonlight。作者台架连续跑了 19 分钟没断链，尚未实飞。open-avatar 和 fpvOS 已能共装，需要切换使用。
+
+③ P1 AIO 配 G3 已有短飞记录。N3 实验版能收 P1，但没确认具体板型，上游还没发 N3 包。
+
+④ FPV Goggles V2 已用内置射频收到模拟画面。名字相近的 Goggles 2 也有 TinkerGlass 移植提案，这次还没出图。
+
+⑤ fpvDROID 网卡收模拟，Pixel 9a 的分条绘制测试省了 2 毫秒。只测了采样到绘制这段，改动还没合并。
+
+详报与兼容表 https://github.com/cyrilluce/dji-fpv-daily/tree/main/daily/2026-12-31

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DJI 眼镜与开放 FPV 日报"
+  short_description: "追踪眼镜、网卡及图传社区进展，整理群聊速览与技术详报"
+  default_prompt: "用 $dji-fpv-daily 复核公开项目进展，生成今天的群聊速览和 Markdown 详报。"
