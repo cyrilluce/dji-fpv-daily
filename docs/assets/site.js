@@ -301,7 +301,7 @@ async function start() {
         r.stability,timingText(r),r.latency?.test,r.highlight,...(r.reports||[]).map(x=>x.title)].join(' '));
       return terms.every(term=>text.includes(term));
     });
-    $('.legend').hidden=view!=='grid'||!rows.length;
+    $('#copy-matrix').hidden=$('.legend').hidden=view!=='grid'||!rows.length;
     all('[data-kind]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.kind===kind));
     all('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));
     const groups=schemes(rows,fieldsInScheme,highlights);

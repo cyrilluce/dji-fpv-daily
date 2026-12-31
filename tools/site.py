@@ -206,13 +206,15 @@ def matrix_view():
     return f'''<section class="intro"><div class="stamp"><i></i><span id="checked">兼容性记录</span></div>
 <h1>兼容矩阵</h1><p>按方案看概况，点开比较版本、实飞和延迟。切到列表可逐条查看。</p></section>
 <section id="matrix" class="paper" data-scheme="{" ".join(SCHEME)}" data-highlights="{" ".join(HIGHLIGHTS)}" data-timings="{" ".join(TIMINGS)}"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
-<button type="reset" class="text">重置筛选</button><button type="button" class="btn" id="share">复制筛选链接</button></div><div class="fields">{filters}</div></form>
+<button type="reset" class="text">重置筛选</button><button type="button" class="btn" id="share">复制筛选链接</button>
+<button type="button" class="btn primary" id="copy-matrix" hidden>复制矩阵图</button></div><div class="fields">{filters}</div></form>
 <div class="switches"><div class="group" aria-label="接收路径"><button data-kind="">全部</button><button data-kind="图传">图传</button><button data-kind="网卡">网卡</button><button data-kind="遥控">遥控</button></div>
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="grid">交叉表</button><button data-view="list">列表</button></div></div>
 <div class="legend" hidden>{legend}<span>— 暂无记录</span></div>
 <div id="results">载入数据中…</div>
 <div class="guide">“实飞稳定”需同版本多方反复实飞，且有连续运行和弱信号恢复记录。未评估表示证据不足。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></div></section>
-<dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>'''
+<dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>
+<script type="module" src="../{asset('matrix-image.js')}"></script>'''
 
 
 def report(day):

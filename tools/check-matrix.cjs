@@ -1,6 +1,43 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
+async function checkImage(page) {
+  // Capture the actual ClipboardItem without changing the tester's clipboard.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {value: {async write([item]) {
+      const png = await item.getType('image/png');
+      const bitmap = await createImageBitmap(png);
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.drawImage(bitmap, 0, 0);
+      window.capture = {type:png.type, width:bitmap.width, height:bitmap.height,
+        pixel:[...ctx.getImageData(0,0,1,1).data]};
+      bitmap.close();
+    }}});
+  });
+  const copy = async () => {
+    await page.evaluate(() => { window.capture = null; });
+    await page.click('#copy-matrix');
+    await page.waitForFunction(() => window.capture && !document.querySelector('#copy-matrix').disabled);
+    return page.evaluate(() => window.capture);
+  };
+  await page.locator('#results .scroll').evaluate(el => el.scrollTo(el.scrollWidth, el.scrollHeight));
+  const full = await copy();
+  assert.equal(full.type, 'image/png');
+  assert(full.width > page.viewportSize().width && full.height > page.viewportSize().height);
+  await page.emulateMedia({colorScheme:'light'});
+  await page.fill('input[name="q"]','OpenN3Display');
+  const small = await copy();
+  assert(small.width < full.width && small.height < full.height);
+  assert.notDeepEqual(small.pixel, full.pixel);
+  await page.evaluate(() => { navigator.clipboard.write = () => Promise.reject(new Error('denied')); });
+  const [file] = await Promise.all([page.waitForEvent('download'), page.click('#copy-matrix')]);
+  assert(file.suggestedFilename().endsWith('.png'));
+  assert.equal(await file.failure(), null);
+  await page.fill('input[name="q"]','no-such-device-for-export');
+  assert(await page.locator('#copy-matrix').isHidden());
+  await page.fill('input[name="q"]','');
+}
+
 async function check(browser) {
   const page = await browser.newPage({ colorScheme: 'light' });
   const base = process.argv[2] || 'http://127.0.0.1:8090/';
@@ -78,7 +115,9 @@ async function check(browser) {
     }
     await page.keyboard.press('Escape');
   }
+  await checkImage(page);
   await page.click('[data-view="list"]');
+  assert(await page.locator('#copy-matrix').isHidden());
   assert.equal(new URL(page.url()).searchParams.get('view'), 'list');
   await page.reload();
   await page.waitForSelector('.list');
