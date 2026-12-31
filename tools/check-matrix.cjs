@@ -31,6 +31,19 @@ async function check(browser) {
   assert.notDeepEqual(await colors(), light);
   await page.click('[type="reset"]');
   await page.waitForFunction(() => !location.search.includes('hardware='));
-  assert.equal((await ids()).length, data.length);
+  assert.deepEqual(await ids(), data.map((_,i) => i));
+  const rows = await page.locator('.cross tbody th').allTextContents();
+  const cols = await page.locator('.cross thead th').allTextContents();
+  assert.deepEqual(rows, [...new Set(data.map(r => r.hardware))]);
+  assert.deepEqual(cols.slice(1), [...new Set(data.map(r => r.air))]);
+  const options = await page.locator('.cross button').evaluateAll(buttons => buttons.map(b =>
+    [+b.dataset.id, b.closest('tr').sectionRowIndex, b.closest('td').cellIndex, b.innerText]));
+  for (const [id, row, col, text] of options) {
+    const r = data[id];
+    assert.deepEqual([rows[row], cols[col]], [r.hardware, r.air]);
+    for (const value of [r.kind, r.status, r.software, r.firmware, r.mod, r.build, r.airFirmware]) {
+      if (value && value !== '未注明') assert(text.includes(value), value + ' missing in ' + text);
+    }
+  }
 }
 chromium.launch({ channel: 'chrome' }).then(browser => check(browser).finally(() => browser.close()));

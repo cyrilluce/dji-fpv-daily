@@ -19,9 +19,11 @@
 
 ## 网站维护
 
-五栏均支持多选，栏内取并集，跨栏取交集。分享链接按表单规则重复参数名，[示例](https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+N3&hardware=DJI+Goggles+3&air=P1+AIO&air=Ascent+Lite%2B&view=grid)可对比两款眼镜和两款天空端。交叉表按验证状态着色，同格有多条记录时分开显示固件与状态。
+五栏均支持多选，栏内取并集，跨栏取交集。分享链接按表单规则重复参数名，[示例](https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+N3&hardware=DJI+Goggles+3&air=P1+AIO&air=Ascent+Lite%2B&view=grid)可对比两款眼镜和两款天空端。交叉表只按地面硬件分行、天空端分列。同格内每条记录独立显示接收路径、软件、MOD 和已知版本，按验证状态着色。点击任一色块即可查看该条证据。
 
 [theme.css](../docs/assets/theme.css) 集中定义配色，随系统主题实时切换。[site.css](../docs/assets/site.css) 使用语义变量，列表、交叉表、图例和详情共用一套状态样式。页面与脚本只传递状态名称。
+
+修改 CSS 或 JS 后运行 `python3 tools/site.py`，将生成的 HTML 一并提交。构建时按文件内容为每份样式表和脚本生成独立的 `?v=` 版本号。首页和矩阵页加载时会向服务器核对兼容数据是否更新。
 
 ## 编报与发布
 

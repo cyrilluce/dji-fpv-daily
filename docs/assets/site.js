@@ -54,41 +54,37 @@ function listView(data) {
   }
   return html+'</tbody></table></div>';
 }
+function gridOption(r) {
+  const version=(name,value)=>value&&value!=='未注明' ? name+' '+value : name;
+  const details=r.mod==='无 MOD'
+    ? [version(r.software,r.build),r.firmware]
+    : [version(r.software,r.firmware),version('MOD '+r.mod,r.build)];
+  if(r.airFirmware!=='未注明') details.push('天空端 '+r.airFirmware);
+  return '<button data-id="'+r.id+'" data-status="'+safe(r.status)+'" title="'+safe(r.note)+'">'+
+    '<strong>'+safe(r.status)+'<span>'+safe(r.kind)+'</span></strong>'+
+    details.filter(text=>text!=='未注明').map(text=>'<span>'+safe(text)+'</span>').join('')+'</button>';
+}
 function gridView(data) {
   const cols=unique(data.map(r=>r.air));
   const groups=new Map();
   for(const r of data) {
-    const key=JSON.stringify([r.hardware,r.software,r.firmware,r.mod,r.build,r.kind]);
-    if (!groups.has(key)) groups.set(key,[]);
-    groups.get(key).push(r);
+    if(!groups.has(r.hardware)) groups.set(r.hardware,[]);
+    groups.get(r.hardware).push(r);
   }
-  let html='<div class="scroll" tabindex="0"><table class="cross"><thead><tr><th>地面硬件 · 软件 · MOD</th>'+
-    cols.map(c=>'<th>'+safe(c)+'</th>').join('')+'</tr></thead><tbody>';
-  for(const group of groups.values()) {
-    const first=group[0];
-    const sw=[first.software,first.firmware,first.mod,first.build].filter(Boolean).join(' · ');
-    html+='<tr><th scope="row">'+splitCell(first.hardware,sw)+'</th>';
+  let html='<div class="scroll" tabindex="0"><table class="cross"><thead><tr><th scope="col">地面硬件</th>'+
+    cols.map(c=>'<th scope="col">'+safe(c)+'</th>').join('')+'</tr></thead><tbody>';
+  for(const [hardware,group] of groups) {
+    html+='<tr><th scope="row">'+safe(hardware)+'</th>';
     for(const air of cols) {
-      const rows=group.filter(r=>r.air===air);
-      if(!rows.length) {
-        html+='<td>—</td>';
-        continue;
-      }
-      const multiple=rows.length>1;
-      html+=multiple ? '<td>' : '<td data-status="'+safe(rows[0].status)+'">';
-      for(const r of rows) {
-        const status=safe(r.status);
-        html+='<button data-id="'+r.id+'" title="'+safe(r.note)+'"'+(multiple?' data-status="'+status+'"':'')+'>'+
-          status+(multiple?'<small>'+safe(r.airFirmware)+'</small>':'')+'</button>';
-      }
-      html+='</td>';
+      const options=group.filter(r=>r.air===air).map(gridOption).join('');
+      html+=options ? '<td><div>'+options+'</div></td>' : '<td>—</td>';
     }
     html+='</tr>';
   }
-  return '<p class="hint">左右滑动查看天空端，点击色块查看证据。</p>'+html+'</tbody></table></div>';
+  return '<p class="hint">每行一种地面硬件，左右滑动对比天空端。每个色块代表一种方案，点击查看证据。</p>'+html+'</tbody></table></div>';
 }
 async function start() {
-  const response=await fetch(document.body.dataset.base+'compatibility.json');
+  const response=await fetch(document.body.dataset.base+'compatibility.json',{cache:'no-cache'});
   if(!response.ok) throw Error('matrix');
   const data=(await response.json()).map((r,id)=>({...r,id,mod:r.mod||'无 MOD'}));
   const form=$('#filters')||$('#quick');

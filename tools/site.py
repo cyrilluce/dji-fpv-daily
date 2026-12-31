@@ -1,6 +1,7 @@
 """Build GitHub Pages under docs/ from the reviewed public reports."""
 from datetime import date, datetime, timezone, timedelta
 from email.utils import format_datetime
+from hashlib import sha256
 from html import escape as e, unescape
 from pathlib import Path
 from urllib.parse import urlparse
@@ -67,6 +68,12 @@ def markdown(source, text, base):
     return re.sub(r'<table[^>]*>', '<div class="scroll"><table>',body).replace('</table>', '</table></div>')
 
 
+def asset(name):
+    path = 'assets/' + name
+    version = sha256((OUT/path).read_bytes()).hexdigest()[:12]
+    return f'{path}?v={version}'
+
+
 def shell(path, title, active, content, description):
     base = '../' * path.count('/') or './'
     nav = ''.join(f'<a href="{base+link}" class="{"current" if active==name else ""}">{name}</a>'
@@ -77,9 +84,9 @@ def shell(path, title, active, content, description):
 <link rel="canonical" href="{URL+path}"><meta property="og:title" content="{e(title)} · FPV 日报">
 <meta property="og:description" content="{e(description)}"><meta property="og:url" content="{URL+path}">
 <link rel="icon" href="{base}assets/mark.svg">
-<link rel="stylesheet" href="{base}assets/theme.css"><link rel="stylesheet" href="{base}assets/site.css">
+<link rel="stylesheet" href="{base}{asset('theme.css')}"><link rel="stylesheet" href="{base}{asset('site.css')}">
 <link rel="alternate" type="application/rss+xml" href="{base}feed.xml" title="FPV 日报">
-<script defer src="{base}assets/site.js"></script></head>
+<script defer src="{base}{asset('site.js')}"></script></head>
 <body data-base="{base}"><header><div class="wrap bar">
 <a class="brand" href="{base}"><img src="{base}assets/mark.svg" width="40" height="35" alt="">FPV 日报</a>
 <nav>{nav}</nav>
