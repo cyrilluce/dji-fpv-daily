@@ -77,19 +77,26 @@ function modBuild(r) {
 function timingText(r) {
   return r.latency ? r.timing+' · '+r.latency.result : '延迟未收录';
 }
+function featureLabel(r,{showFeature=true,showReception=true}={}) {
+  return [showFeature && r.feature,showReception && r.reception].filter(Boolean).join(' · ');
+}
 function listView(data) {
   let html='<div class="scroll"><table class="list"><thead><tr>'+
     ['地面硬件','软件平台 / 固件','MOD / 版本','天空端 / 固件','验证情况','稳定性 / 延迟','核对日'].map(s=>'<th>'+s+'</th>').join('')+
     '<th></th></tr></thead><tbody>';
   for(const r of data) {
-    html+='<tr data-id="'+r.id+'"><td><button class="detail">'+safe(r.hardware)+'</button><small>'+safe(r.kind)+'</small></td>'+
+    html+='<tr data-id="'+r.id+'"><td><button class="detail">'+safe(r.hardware)+'</button><small>'+safe(featureLabel(r))+'</small></td>'+
       '<td>'+splitCell(platform(r),firmware(r))+'</td><td>'+splitCell(r.mod,modBuild(r))+'</td><td>'+splitCell(r.air,r.airFirmware)+'</td>'+
       '<td>'+badge(r.status)+'<small>'+safe(r.release)+'</small></td>'+
       '<td>'+splitCell(r.stability,timingText(r))+'</td><td>'+safe(r.checked)+'</td><td>›</td></tr>';
   }
   return html+'</tbody></table></div>';
 }
-function gridOption(r) {
+function cardHeading(name,...tags) {
+  const label=tags.filter(Boolean).join(' · ');
+  return '<strong>'+safe(name)+(label?'<span>'+safe(label)+'</span>':'')+'</strong>';
+}
+function gridOption(r,tag) {
   const version=(name,value)=>value&&value!=='未注明' ? name+' '+value : name;
   const details=r.mod==='无 MOD'
     ? [version(platform(r),r.build),firmware(r)]
@@ -99,7 +106,7 @@ function gridOption(r) {
   if(r.status==='实飞记录' || (r.status==='实机验证' && r.stability!=='暂无实飞')) details.push(r.stability);
   if(r.latency) details.push(timingText(r));
   return '<button data-id="'+r.id+'" data-status="'+safe(r.status)+'" title="'+safe(r.note)+'">'+
-    '<strong>'+safe(r.status)+'<span>'+safe(r.kind)+'</span></strong>'+
+    cardHeading(r.status,tag)+
     details.filter(Boolean).map(text=>'<span>'+safe(text)+'</span>').join('')+'</button>';
 }
 // Filter exact records first. Never copy a measurement between builds.
@@ -132,8 +139,8 @@ function schemeName(r) {
 function variantName(r) {
   return [r.highlight||r.release,r.build].filter(Boolean).join(' ');
 }
-function groupCard(group) {
-  if(group.length===1)return gridOption(group[0]);
+function groupCard(group,tag) {
+  if(group.length===1)return gridOption(group[0],tag);
   // Only retire an alert while its documented fix is in the filtered group.
   const summary=group.filter(v=>!v.fixSource || !group.some(fix=>fix.source===v.fixSource));
   const r=summary[0];
@@ -165,8 +172,18 @@ function groupCard(group) {
   else if(r.latency)line(timingText(r));
   const title=group.map(v=>[variantName(v),firmware(v),v.status,v.latency&&timingText(v)].filter(Boolean).join(' · ')).join('\n');
   return '<button data-ids="'+group.map(v=>v.id).join(',')+'" data-status="'+safe(best.status)+'" title="'+safe(title)+'" aria-haspopup="dialog">'+
-    '<strong>'+safe(schemeName(r))+'<span>'+group.length+' 条 ›</span></strong>'+
+    cardHeading(schemeName(r),tag,group.length+' 条 ›')+
     lines.join('')+'</button>';
+}
+function gridCell(groups) {
+  if(!groups)return '<td>—</td>';
+  const mixed=unique(groups.map(([r])=>r.feature)).length>1;
+  const showReception=unique(groups.map(([r])=>r.reception).filter(Boolean)).length>1;
+  const cards=groups.map(group=>{
+    const r=group[0];
+    return groupCard(group,featureLabel(r,{showFeature:mixed || r.feature==='遥控',showReception}));
+  });
+  return '<td><div>'+cards.join('')+'</div></td>';
 }
 function gridView(groups,axes) {
   const cells=new Map();
@@ -176,7 +193,8 @@ function gridView(groups,axes) {
     present.add(air);
     if(!cells.has(hardware)) cells.set(hardware,new Map());
     const row=cells.get(hardware);
-    row.set(air,(row.get(air)||'')+groupCard(group));
+    if(!row.has(air))row.set(air,[]);
+    row.get(air).push(group);
   }
   const cols=axes.air.filter(air=>present.has(air));
   let html='<div class="scroll" tabindex="0"><table class="cross"><thead><tr><th scope="col">地面硬件</th>'+
@@ -185,9 +203,7 @@ function gridView(groups,axes) {
     const row=cells.get(hardware);
     if(!row)continue;
     html+='<tr><th scope="row">'+safe(hardware)+'</th>';
-    for(const air of cols) {
-      html+=row.has(air)?'<td><div>'+row.get(air)+'</div></td>':'<td>—</td>';
-    }
+    for(const air of cols)html+=gridCell(row.get(air));
     html+='</tr>';
   }
   return '<p class="hint">底色表示筛选范围内的最佳验证结果，可能来自旧版。点击查看各版本证据。</p>'+html+'</tbody></table></div>';
@@ -199,7 +215,7 @@ function recordDetails(r) {
   const pairs=[['软件平台',platform(r)],['固件 / 环境',firmware(r)||'未注明'],
     ['MOD / 版本',[r.mod,modBuild(r)].filter(Boolean).join(' · ')],['天空端固件',r.airFirmware],
     ['实飞稳定性',r.stability],['延迟',timingText(r)]];
-  return '<div class="stamp">'+safe(r.kind)+'　 /　'+safe(r.checked)+' 核对</div>'+badge(r.status)+'　'+safe(r.release)+
+  return '<div class="stamp">'+safe(featureLabel(r))+'　 /　'+safe(r.checked)+' 核对</div>'+badge(r.status)+'　'+safe(r.release)+
     '<dl>'+pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+safe(v)+'</dd>').join('')+
     '</dl><p>'+safe(r.note)+'</p>'+(r.latency?'<p><b>延迟测试</b>　'+safe(r.latency.test)+'</p>':'')+
     '<div class="actions">'+evidence(r.source,'原始证据')+(r.fixSource?evidence(r.fixSource,'后续修复说明'):'')+
@@ -210,12 +226,26 @@ function recordView(group) {
   const r=group[0];
   const title='<h2>'+safe(r.hardware)+' × '+safe(r.air)+'</h2>';
   if(group.length===1)return title+recordDetails(r);
-  return title+'<h3>'+safe(schemeName(r))+'</h3>'+group.map(v=>{
+  return title+'<h3>'+safe(schemeName(r))+'</h3><small>'+safe(featureLabel(r))+'</small>'+group.map(v=>{
     const info=[v.softwareVersion&&platform(v),firmware(v),v.airFirmware!=='未注明'&&v.airFirmware,
       v.latency&&timingText(v)].filter(Boolean);
     return '<details class="variant" data-version="'+v.id+'"><summary>'+badge(v.status)+' '+safe(variantName(v))+
       (info.length?'<small>'+safe(info.join(' · '))+'</small>':'')+'</summary>'+recordDetails(v)+'</details>';
   }).join('');
+}
+function matrixParams(search) {
+  const params=new URLSearchParams(search);
+  // Older links treated video via a Wi-Fi adapter as a separate kind.
+  if(!params.has('feature') && !params.has('reception')) {
+    const kind=params.get('kind');
+    if(kind==='遥控')params.set('feature','遥控');
+    if(kind==='网卡')params.set('reception','网卡接收');
+    if(kind==='图传') {
+      params.append('reception','眼镜直收');
+      params.append('reception','独立接收器');
+    }
+  }
+  return params;
 }
 async function start() {
   const response=await fetch(document.body.dataset.base+'compatibility.json',{cache:'no-cache'});
@@ -228,6 +258,7 @@ async function start() {
   const axes={
     hardware:ordered(data.map(r=>r.hardware),hardwareOrder),
     air:ordered(data.map(r=>r.air),airOrder,djiAir),
+    reception:ordered(data.map(r=>r.reception).filter(Boolean),config?.receptions.split(' ')||[]),
     stability:ordered(['实飞稳定',...data.map(r=>r.stability)],[...flightStages,'连续运行','暂无实飞','修复待复测','已知异常']),
     timing:ordered(data.map(r=>r.timing),config?.timings.split(' ')||[])
   };
@@ -240,15 +271,19 @@ async function start() {
     return;
   }
   $('#checked').textContent='最近核对　'+data.map(r=>r.checked).sort().pop();
+  const features=all('[data-feature]');
+  const featureOrder=features.map(el=>el.dataset.feature);
   const sorted=[...data].sort((a,b)=>
     djiAir.includes(a.air)-djiAir.includes(b.air)||
     axes.hardware.indexOf(a.hardware)-axes.hardware.indexOf(b.hardware)||
-    axes.air.indexOf(a.air)-axes.air.indexOf(b.air));
+    axes.air.indexOf(a.air)-axes.air.indexOf(b.air)||
+    featureOrder.indexOf(a.feature)-featureOrder.indexOf(b.feature));
   const aliases={'DJI Goggles Integra':'飞行眼镜一体版 G2一体','DJI Goggles 3':'G3 zv902','DJI Goggles N3':'N3 zv300','DJI Goggles 2':'G2 zv900','DJI FPV Goggles V2':'V2'};
   const fieldsInScheme=config.scheme.split(' '), highlights=config.highlights.split(' ');
-  let kind='',view='grid';
   const output=$('#results'), dialog=$('#evidence');
-  const incoming=new URLSearchParams(location.search);
+  const incoming=matrixParams(location.search);
+  let feature=featureOrder.includes(incoming.get('feature'))?incoming.get('feature'):'';
+  let view=incoming.get('view')==='list'?'list':'grid';
   form.elements.q.value=incoming.get('q')||'';
   const fields=all('[data-field]',form);
   for(const field of fields) {
@@ -277,13 +312,14 @@ async function start() {
       $('summary',field).focus();
     }
   };
-  if(all('[data-kind]').some(el=>el.dataset.kind===incoming.get('kind'))) kind=incoming.get('kind');
-  if(incoming.get('view')==='list') view='list';
   function draw() {
+    if(feature==='遥控') {
+      for(const input of all('input[name="reception"]:checked',form))input.checked=false;
+    }
     const params=new URLSearchParams(new FormData(form));
     const query=form.elements.q.value.trim();
     if(!query)params.delete('q');
-    if(kind)params.set('kind',kind);
+    if(feature)params.set('feature',feature);
     if(view==='list')params.set('view',view);
     history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
     const filters=[];
@@ -291,21 +327,22 @@ async function start() {
       const name=field.dataset.field;
       const values=params.getAll(name);
       const label=$('summary span',field);
-      label.textContent=values.length>1 ? '已选 '+values.length+' 项' : values[0]||'全部';
-      label.title=values.join('、');
+      const controlOnly=name==='reception' && feature==='遥控';
+      label.textContent=controlOnly?'不适用':values.length>1?'已选 '+values.length+' 项':values[0]||'全部';
+      label.title=controlOnly?'选择接收方式会切换到图传':values.join('、');
       if(values.length)filters.push([name,values]);
     }
     const terms=query.split(/\s+/).filter(Boolean).map(term=>plain(currentLabel(term)));
     const rows=sorted.filter(r=>{
-      if(kind&&r.kind!==kind)return false;
+      if(feature&&r.feature!==feature)return false;
       if(!filters.every(([name,values])=>values.includes(r[name])))return false;
       if(!terms.length)return true;
-      const text=plain([r.hardware,aliases[r.hardware]||'',platform(r),r.firmware,r.mod,r.build,r.air,r.airFirmware,r.note,r.status,r.kind,r.release,
+      const text=plain([r.hardware,aliases[r.hardware]||'',platform(r),r.firmware,r.mod,r.build,r.air,r.airFirmware,r.note,r.status,r.feature,r.reception,r.release,
         r.stability,timingText(r),r.latency?.test,r.highlight,...(r.reports||[]).map(x=>x.title)].join(' '));
       return terms.every(term=>text.includes(term));
     });
     $('#copy-matrix').hidden=$('.legend').hidden=view!=='grid'||!rows.length;
-    all('[data-kind]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.kind===kind));
+    features.forEach(el=>el.setAttribute('aria-pressed',el.dataset.feature===feature));
     all('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));
     const groups=schemes(rows,fieldsInScheme,highlights);
     $('#total').textContent=groups.length+' 个方案 · '+rows.length+' / '+data.length+' 条';
@@ -316,11 +353,14 @@ async function start() {
       '<div class="blank"><h3>暂无这个组合的记录</h3><p>'+empty+'</p><button class="btn primary" id="clear">清除筛选</button></div>';
     if($('#clear'))$('#clear').onclick=()=>form.reset();
   }
-  all('[data-kind]').forEach(el=>el.onclick=()=>{kind=el.dataset.kind;draw()});
+  features.forEach(el=>el.onclick=()=>{feature=el.dataset.feature;draw()});
   all('[data-view]').forEach(el=>el.onclick=()=>{view=el.dataset.view;draw()});
-  form.oninput=draw;
+  form.oninput=ev=>{
+    if(ev.target.name==='reception' && feature==='遥控')feature='图传';
+    draw();
+  };
   form.onsubmit=ev=>ev.preventDefault();
-  form.onreset=()=>{kind='';setTimeout(draw,0)};
+  form.onreset=()=>{feature='';setTimeout(draw,0)};
   $('#share').onclick=()=>copy(location.href);
   output.onclick=ev=>{
     const trigger=ev.target.closest('[data-id],[data-ids]');

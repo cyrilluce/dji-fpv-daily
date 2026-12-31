@@ -13,7 +13,7 @@ function matrixPng() {
   function block(el,col) {
     const title=$('strong',el);
     const name=title?title.firstChild.textContent:el.textContent;
-    const tag=title?$('span',title).textContent.replace(' ›',''):'';
+    const tag=$('strong span',el)?.textContent.replace(' ›','')||'';
     const lines=all(':scope > span',el);
     const width=Math.max(measure(name,heading)+(tag?measure(tag)+18:0),...lines.map(line=>measure(line.textContent)));
     widths[col]=Math.max(widths[col],width+26);

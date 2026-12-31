@@ -79,13 +79,16 @@ async function check(browser) {
     'DJI Goggles Integra','DJI FPV Goggles V2','DJI FPV Goggles V1']);
   const stock = ['O4 Air Unit Pro','O4 Air Unit','O3 Air Unit','DJI FPV Air Unit（初代）','Avata 2','Neo'];
   assert.deepEqual(cols.slice(-stock.length), stock);
-  const key = r => JSON.stringify([r.hardware,r.software,r.mod,r.air,r.kind]);
+  const key = r => JSON.stringify([r.hardware,r.software,r.mod,r.air,r.feature,r.reception]);
   const options = await page.locator('.cross button').evaluateAll(buttons => buttons.map(b =>
     [(b.dataset.ids || b.dataset.id).split(',').map(Number), b.closest('tr').sectionRowIndex,
-     b.closest('td').cellIndex, b.innerText, b.dataset.status]));
+     b.closest('td').cellIndex, b.innerText, b.dataset.status, b.querySelector('strong span')?.textContent || '']));
   assert.equal(options.length, new Set(data.map(key)).size);
-  for (const [records, row, col, text, status] of options) {
+  for (const [records, row, col, text, status, tag] of options) {
     const r = data[records[0]];
+    const mixed = data.some(v => v.hardware===r.hardware && v.air===r.air && v.feature!==r.feature);
+    assert.equal(tag.includes('图传'), mixed && r.feature==='图传');
+    assert.equal(tag.includes('遥控'), r.feature==='遥控');
     const states = records.map(i => data[i].status);
     assert(states.includes(status));
     if (states.includes('实飞记录')) assert.equal(status, '实飞记录');
@@ -125,7 +128,39 @@ async function check(browser) {
   const isStock = i => stock.includes(data[i].air);
   assert.deepEqual(listed, [...listed].sort((a,b) => isStock(a)-isStock(b) ||
     rows.indexOf(data[a].hardware)-rows.indexOf(data[b].hardware) ||
-    cols.indexOf(data[a].air)-cols.indexOf(data[b].air)));
+    cols.indexOf(data[a].air)-cols.indexOf(data[b].air) ||
+    (data[a].feature==='遥控')-(data[b].feature==='遥控')));
+  const matching = test => data.flatMap((r,i) => test(r) ? [i] : []);
+  const oldKinds = {
+    '图传': r => r.feature==='图传' && r.reception!=='网卡接收',
+    '网卡': r => r.reception==='网卡接收',
+    '遥控': r => r.feature==='遥控'
+  };
+  for(const [kind, test] of Object.entries(oldKinds)) {
+    await page.goto(base+'matrix/?kind='+kind);
+    await page.waitForSelector('.cross');
+    assert.deepEqual(await ids(),matching(test));
+    assert(!new URL(page.url()).searchParams.has('kind'));
+  }
+  await page.click('[data-feature="图传"]');
+  assert.deepEqual(await ids(),matching(r=>r.feature==='图传'));
+  assert.equal(await page.locator('.cross strong span').filter({hasText:'图传'}).count(),0);
+  await page.click('[data-field="reception"] summary');
+  for(const method of ['独立接收器','网卡接收'])await page.check('input[value="'+method+'"]');
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await page.waitForSelector('.cross');
+  assert.deepEqual(await ids(),matching(r=>['独立接收器','网卡接收'].includes(r.reception)));
+  await page.click('[data-feature="遥控"]');
+  assert.deepEqual(await ids(),matching(oldKinds['遥控']));
+  assert(!new URL(page.url()).searchParams.has('reception'));
+  assert.equal(await page.locator('[data-field="reception"] summary span').innerText(), '不适用');
+  await page.click('[data-field="reception"] summary');
+  await page.check('input[value="网卡接收"]');
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await ids(),matching(oldKinds['网卡']));
+  await page.click('[data-view="list"]');
+  assert((await page.locator('.list tbody tr').first().innerText()).includes('图传 · 网卡接收'));
   await page.goto(base + 'matrix/?software=Visor&view=grid');
   await page.waitForSelector('.cross');
   const visor = data.findIndex(r => r.software === 'Visor' && r.softwareVersion && r.build);
@@ -198,6 +233,21 @@ async function check(browser) {
   const quick = name => page.locator('#quick select[name="'+name+'"] option').allTextContents();
   assert.deepEqual((await quick('hardware')).slice(1), rows);
   assert.deepEqual((await quick('air')).slice(1), cols.slice(1));
+
+  // Separating functions and reception methods must survive version grouping.
+  const video = {...latest, status:'实机验证', stability:undefined};
+  await page.route('**/compatibility.json', route => route.fulfill({json: [
+    {...video, feature:'遥控', reception:null, status:'待验证'},
+    video, {...video, build:'older', highlight:undefined},
+    {...video, reception:'独立接收器', status:'项目支持'}
+  ]}));
+  await page.goto(base+'matrix/');
+  await page.waitForSelector('.cross');
+  assert.deepEqual(await page.locator('.cross button').evaluateAll(cards=>cards.map(c=>c.dataset.status)),
+    ['实机验证','项目支持','待验证']);
+  assert.deepEqual(await page.locator('.cross strong span').allTextContents(),
+    ['图传 · 眼镜直收 · 2 条 ›','图传 · 独立接收器','遥控']);
+  await page.unroute('**/compatibility.json');
 
   // Only the matching fix retires an alert. Keep the old incident searchable.
   const repair = {...latest, build: '0.7.1', firmware: 'paired', highlight: '修复版', status: '实机验证', stability: '修复待复测'};

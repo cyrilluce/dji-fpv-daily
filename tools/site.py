@@ -19,7 +19,8 @@ STATUS = ('官方支持','实飞记录','实机验证','作者验证','项目支
 
 
 # The scheme and version keys are independent of display labels and release dates.
-SCHEME = ('hardware', 'software', 'mod', 'air', 'kind')
+SCHEME = ('hardware', 'software', 'mod', 'air', 'feature', 'reception')
+RECEPTIONS = {'图传': ('眼镜直收','独立接收器','网卡接收'), '遥控': (None,)}
 VERSION = ('firmware', 'softwareVersion', 'build', 'airFirmware')
 HIGHLIGHTS = ('最新发布','插件稳定版','修复版','同场对照')
 STAGES = {'实机验证': ('连续运行','修复待复测'),
@@ -56,7 +57,7 @@ def check_matrix(data):
         if set(r) - optional != keys:
             raise ValueError(f'Invalid fields: {r}')
         for k in keys | (r.keys() & {'softwareVersion','highlight','fixSource'}):
-            if k in ['mod', 'build'] and r[k] is None:
+            if k in ('mod', 'build', 'reception') and r[k] is None:
                 continue
             if not isinstance(r[k],str) or not r[k].strip():
                 raise ValueError(f'Invalid {k} in {r}')
@@ -89,7 +90,9 @@ def check_matrix(data):
             if 'source' in m:
                 check_source(m['source'])
         identity = scheme + tuple(r.get(k) for k in VERSION)
-        if identity in seen or r['status'] not in STATUS or r['kind'] not in ('图传','遥控','网卡'):
+        if r['reception'] not in RECEPTIONS.get(r['feature'], ()):
+            raise ValueError(f'Invalid feature/reception combination: {identity}')
+        if identity in seen or r['status'] not in STATUS:
             raise ValueError(f'Check compatibility combination {identity}')
         date.fromisoformat(r['checked'])
         seen.add(identity)
@@ -198,21 +201,22 @@ def front(day, count):
 
 
 def matrix_view():
-    fields={'hardware':'硬件平台','software':'软件平台','mod':'MOD','air':'天空端','status':'验证情况',
+    fields={'hardware':'硬件平台','reception':'接收方式','software':'软件平台','mod':'MOD','air':'天空端','status':'验证情况',
             'stability':'实飞稳定性','timing':'延迟口径'}
+    features=''.join(f'<button data-feature="{name}">{name or "全部"}</button>' for name in ('', *RECEPTIONS))
     filters=''.join(f'<details name="filters" data-field="{k}"><summary>{title}<span>全部</span></summary>'
                     f'<div class="choices" role="group" aria-label="{title}"></div></details>' for k,title in fields.items())
     legend=''.join(f'<span class="badge" data-status="{s}">{s}</span>' for s in STATUS)
     return f'''<section class="intro"><div class="stamp"><i></i><span id="checked">兼容性记录</span></div>
 <h1>兼容矩阵</h1><p>按方案看概况，点开比较版本、实飞和延迟。切到列表可逐条查看。</p></section>
-<section id="matrix" class="paper" data-scheme="{" ".join(SCHEME)}" data-highlights="{" ".join(HIGHLIGHTS)}" data-timings="{" ".join(TIMINGS)}"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
+<section id="matrix" class="paper" data-scheme="{" ".join(SCHEME)}" data-highlights="{" ".join(HIGHLIGHTS)}" data-timings="{" ".join(TIMINGS)}" data-receptions="{" ".join(RECEPTIONS['图传'])}"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
 <button type="reset" class="text">重置筛选</button><button type="button" class="btn" id="share">复制筛选链接</button>
 <button type="button" class="btn primary" id="copy-matrix" hidden>复制矩阵图</button></div><div class="fields">{filters}</div></form>
-<div class="switches"><div class="group" aria-label="接收路径"><button data-kind="">全部</button><button data-kind="图传">图传</button><button data-kind="网卡">网卡</button><button data-kind="遥控">遥控</button></div>
+<div class="switches"><div class="group" role="group" aria-label="功能">{features}</div>
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="grid">交叉表</button><button data-view="list">列表</button></div></div>
 <div class="legend" hidden>{legend}<span>— 暂无记录</span></div>
 <div id="results">载入数据中…</div>
-<div class="guide">“实机验证”表示真机已收到画面，尚无该版本的实飞记录。“实飞稳定”需同版本多方反复实飞，且有连续运行和弱信号恢复记录。未评估表示证据不足。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></div></section>
+<div class="guide">图传和遥控分别验证。图传的“实机验证”表示真机已收到画面，尚无该版本的实飞记录。“实飞稳定”需同版本多方反复实飞，且有连续运行和弱信号恢复记录。未评估表示证据不足。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></div></section>
 <dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>
 <script type="module" src="../{asset('matrix-image.js')}"></script>'''
 
