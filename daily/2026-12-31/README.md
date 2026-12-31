@@ -1,12 +1,14 @@
 # DJI 眼镜与开放 FPV 日报 · 详报
 
-第 001 期 · 2026 年 12 月 31 日 · 北京时间 00:00 至 19:37
+第 001 期 · 2026 年 12 月 31 日 · 北京时间 00:00 至 23:53（全面扫描至 23:50，随后补核两条评论）
 
 [群聊速览](brief.txt) · [今日事件与原始出处](sources.md) · [历期日报](../README.md) · [阶段总结](../../summary.md)
 
-> **19:16 更新**　[fpvOS 0.2.0 Beta 1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1) 已提供 N3 0900 和 G3 1600 两个包。14:35 初版提到的“上游尚未发 N3 包”已过时。下载包仍待实机复测，N3 配 P1 AIO 仍缺明确板型的实飞证据。
+> **19:16 更新**　[fpvOS 0.2.0 Beta 1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1) 已提供 N3 0900 和 G3 1600 两个包。14:35 初版提到的“上游尚未发 N3 包”已过时。当时下载包仍待实机复测，N3 的 P1 测试也未注明板型。
 
-> **19:37 补充**　19:16 后仅跟进 N3 连接 Mac 和 Draco 重装 fpvOS 两条反馈。
+> **19:37 补充**　这次仅跟进 N3 连接 Mac 和 Draco 重装 fpvOS 两条反馈。
+
+> **23:53 更新**　[N3 配 P1 AIO 已有实飞记录](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499)。cyrilluce 使用本地构建补飞，重连时仍出现延迟尖峰。还缺独立复测，Beta 1 下载包也需单独验证。
 
 ## 01　眼镜与插件
 
@@ -33,6 +35,10 @@
 
 **19:18 · Mac 无法识别 N3。** [一位 N3 用户报告](https://github.com/tinkerglass-org/tinkerglass/issues/394)，固件 01.00.1500 下用 USB-C 连接 MacBook Air M1（macOS 27.3.1），开启眼镜「设置 → 关于 → OTG 有线连接」的电脑模式后，Mac 恢复识别。[用户在 19:22 补充了系统版本，G3 未测](https://github.com/tinkerglass-org/tinkerglass/issues/394#issuecomment-8252576371)。
 
+**20:25–22:31 · 插件送审。** [DVR Audio 0.5.3](https://github.com/tinkerglass-org/tinkerglass-mods/issues/77)、[Thermal Camera 0.4.6](https://github.com/tinkerglass-org/tinkerglass-mods/issues/78) 和 [Wallpaper Commander 0.2.1](https://github.com/tinkerglass-org/tinkerglass-mods/issues/79) 先后提交审核。最后一项面向 N3 1500，标为 Alpha。
+
+**21:13 · N3 相册卡死。** [一位用户报告](https://github.com/tinkerglass-org/tinkerglass/issues/395)，N3 1500 在 TinkerGlass 主线 `225afd69` 热更新约十分钟后，打开相册无法播放或退出。重启眼镜后同一文件恢复播放。仅出现一次，未定位到具体插件。
+
 **遥控桥接 · 既有支持**　[RC Bridge 作者](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md)在 G3 上验证过 Avata 2、O4 标准版和 Pro，O3 与 Neo 仍待测。未见 N3 发布包。
 
 ### 两款名字相近的老眼镜，进展差在哪？
@@ -58,6 +64,16 @@
 
 **为什么下了 0.2.0 还看到 0.1.0？** 16:47 的 Beta 1 来自 `9180540`，[包对应的版本字段](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/mod.json)仍是 0.1.0。17:29 才[在主分支改成 0.2.0](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/29)。核对时请看下载文件名和发布标签。
 
+### N3 配 P1 实飞时，录像流畅为何眼镜仍卡顿？
+
+22:25，cyrilluce 就同组两段实飞提交三帖。设备为 N3 0900、TinkerGlass `0.5.0-dev-138cd30`、fpvOS 插件 [`dfc9c6e431`](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/compare/9180540a44...dfc9c6e431)，比 Beta 1 多 7 个提交，使用 1080p60、CH15。日志里的 BETAFPV P1 Air 是天空端上报的名称，单凭它无法区分独立板与 AIO。
+
+- **画面与重连。** [日志](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31)显示，5 MHz 重连恢复期间延迟下界峰值为 930.7 毫秒。显示端跳过 1,715 帧，占收到的 25,730 帧约 6.7%。SD 录像在解码显示队列之前取流，回放更顺也可能看不到眼镜端的跳帧。
+- **低码率。** [20 MHz 链路](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30)连续 80 秒处于低码率，中位 603 kbps，28,230 块中没有坏块。
+- **功率设置。** [选择固定 200 mW](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32) 时，日志曾记录请求值 151，表示自动上限 150 mW。未实测射频输出功率。
+
+**23:53 · 同一作者补飞。** [明确使用 N3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499)，1080p60，眼镜本地构建 `c382a9a9`，天空端 `6954d4e3`。在 `low_power=0`、`strips=4` 时，链路从 20 MHz 回落到 5 MHz 再恢复，日志延迟下界仍达到 936.6 毫秒，原因未定。两次峰值都只反映恢复阶段的机内计时，不能代表常态或光学端到端延迟。[补飞没有重现 80 秒低码率](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504)，但此前反复探测速率失败的条件也没有重现，天空端固件又有变化，尚不能判定修复。
+
 ### 哪些已经测过
 
 - **N3 + P1 的链路。** [12 月 31 日真机测试](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25)使用一副 N3，测试者在距眼镜 2–3 米处移动 P1，59 秒切换天线 7 次，未漏应答。另一轮双天线高功率测试同样持续 59 秒，最高 78 °C，3,582 帧中有 3 次解码错误。两轮分开记录。自动选天线与自动功率同时启用仍缺真机复测，P1 未注明板型。
@@ -81,12 +97,13 @@
 
 ### P1 与 Ascent 到哪一步了？
 
-**P1 AIO 目前哪套有实飞记录？** G3 有几次短飞，N3 的 P1 出图记录未注明板型。表中机载端均运行 fpvOS，不能据此判断原厂天空端的兼容性。
+**P1 AIO 目前哪套有实飞记录？** G3 有几次短飞，N3 有作者本人补飞记录，重连仍有异常。表中机载端均运行 fpvOS，不能据此判断原厂天空端的兼容性。
 
 | 地面端 | 天空端 | 证据与边界 |
 |---|---|---|
 | G3 · TinkerGlass 插件 | P1 AIO | [作者完成几次短飞](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md)，长航时和距离待测 |
-| N3 · 0900 开发版实测 | P1，具体板型未注明 | [已有实时画面](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md)，暂无明确点名 AIO 的可靠实飞记录 |
+| N3 · 0900 开发版实测 | P1，具体板型未注明 | [已有实时画面](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md)，这份早期记录未注明板型 |
+| N3 · 本地构建 `c382a9a9` | P1 AIO · `6954d4e3` | [本人实飞](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499)，出现延迟尖峰，待独立复测 |
 | N3 · 旧移植版 0.1.02-beta | Ascent Lite+ | [两次试飞异常](https://github.com/apoorv1in/tinkerglass-mod-fpvos/pull/2#issuecomment-8183820832)，20 MHz 丢图，40 MHz 严重花屏 |
 | P1 Nano VRX · 测试版 | P1 Air | [今日合入修复](https://github.com/gehee/fpvOS/pull/77)，切到 720p60 后，1080p 屏幕上的黑色竖条消失 |
 | Ascent VRX Pro · 测试版 | Ascent Lite+ | [今日提案](https://github.com/gehee/fpvOS/pull/80) 支持 HDMI 同时输出 USB 视频，已在安卓平板出图，延迟未测 |
@@ -98,6 +115,7 @@
 - **14:05 · P1 恢复工具**　[Companion #6](https://github.com/gehee/fpvOS_companion/pull/6) 修复通过部分 USB 集线器识别失败的问题。P1 Air 验证了上传和校验，VRX Nano 越过原报错。未覆盖 P1 AIO。
 - **14:40–14:47 · HGLRC Draco。** [fpvOS #78](https://github.com/gehee/fpvOS/pull/78#issuecomment-8246682593)的安装器修改待真机验证，维护者请 [Companion #7](https://github.com/gehee/fpvOS_companion/pull/7#issuecomment-8246818049) 暂缓。不能据此标为六种原厂版本都已验证。
 - **19:28 · Draco 台架复测。** [测试者](https://github.com/gehee/fpvOS/pull/78#issuecomment-8252688670)通过 Companion 安装 fpvOS，切回原厂 B04 后再次安装耗时 26 秒，随后成功启动。测试时 PR 尚未合并，这次复测不涉及实飞。
+- **19:55 · Draco 双向换槽。** [同一测试者补充](https://github.com/gehee/fpvOS/pull/78#issuecomment-8253264133)，B04 在 A 槽时装到 B 槽、在 B 槽时装到 A 槽，均首次安装即成功启动 fpvOS。仅验证这台设备的台架安装。
 - **新增关注对象。** [G3 Fusion](https://github.com/perico85/g3-fusion/blob/7cbab6dae9a2/README.md) 是独立整合项目，其 fpvOS 插件标为 G3、0.1.1，和今天上游的双机型包分开追踪。
 
 ---
@@ -122,7 +140,7 @@
 **补录 12 月 19 日发布的手机实飞评测。** [Oscar Liang](https://oscarliang.com/analog-android-phone-fpvdroid/)使用 TP-Link Archer T3U Plus、USB 3 OTG、一加 7 Pro 和 Android 12 收 5.8 GHz 模拟，有室内飞行体验。端到端延迟在屏幕 90 Hz 时为 **12–20 ms**，60 Hz 时为 **16–28 ms**。应用版本、样本数和分位值未注明。
 
 - **17:06 · 网卡驱动。** [waybeam-sdr #137](https://github.com/snokvist/waybeam-sdr/pull/137)合入 RTL8812BU 的 USB 端口复位识别，新增 Buffalo WI-U3-866DHP 与 ASUS USB-AC58 设备识别。已有网卡的连续 6 次快速复位测试中记录到 2 次丢数。新加的两款与手机都还没做这轮测试。
-- **18:31 · 启动耗时。** [devourer #698](https://github.com/OpenIPC/devourer/pull/698) 报告一块 RTL8812BU 的启动时间从 1.50 秒降到 1.23 秒。改动仍是提案，数字只描述设备启动。
+- **18:31 · 启动耗时。** [devourer #698](https://github.com/OpenIPC/devourer/pull/698) 报告一块 RTL8822B 的启动时间从 1.50 秒降到 1.23 秒。改动于 21:41 合入，数字只描述设备启动。
 
 ### 网卡与独立接收器能收到哪些图传？
 
@@ -146,8 +164,8 @@
 
 ### 下期优先核对
 
-1. 核对 Beta 1 下载包在两款眼镜上的实机复测，尤其是 N3 配 P1 AIO 的板型、连续时长、飞行录像和恢复表现。
+1. 核对 Beta 1 下载包在两款眼镜上的实机复测，另请独立飞手复测 N3 配 P1 AIO 的重连尖峰、低码率滞留与显示跳帧。
 2. 看下一版是否包含模拟直切、修正的版本号，以及 G3 的复测结果。跟进 Nexus X5 的黑屏报告。
 3. 查同条件下 20 与 40 MHz 的画面中断次数、持续时间，再看新版本延迟。补查其他 Walksnail 天空端和网卡新型号。
 
-本期检查了 52 个 GitHub 仓库，补查高活跃项目的评论、插件目录、官网、论坛和 Reddit，并在发布前复查至北京时间 19:16。未核到 X 上新版本同场延迟测试的原文。未读取私有群组，未自行实测设备。旧资料按原日期单独标注。
+本期检查了 52 个 GitHub 仓库，补查高活跃项目的评论、插件目录、官网、论坛和 Reddit，全面扫描至北京时间 23:50，23:53 仅补核上述两条实飞评论。本轮 BETAFPV 产品页与支持页、IntoFPV 和 Reddit 数据接口访问受限，YouTube 重定向未完成。未核到 X 上新版本同场延迟测试的原文。未读取私有群组，未自行实测设备。旧资料按原日期单独标注。

@@ -143,6 +143,64 @@
     "software": "TinkerGlass",
     "firmware": "01.00.0900",
     "mod": "fpvOS",
+    "build": "c382a9a9（本地构建）",
+    "air": "P1 AIO",
+    "airFirmware": "fpvOS 6954d4e3",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "开发版实测",
+    "status": "实飞记录",
+    "note": "cyrilluce 本人补飞明确为 P1 AIO。重连时仍有延迟尖峰，原因未定。未再现此前 80 秒低码率，但触发条件与固件有变，待独立复测。不能据此验证 Beta 1 下载包。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499",
+    "checked": "2026-12-31",
+    "reports": [
+      {
+        "title": "同次补飞的码率记录",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504"
+      }
+    ],
+    "latency": {
+      "type": "机内计时",
+      "result": "延迟下界峰值 936.6 ms",
+      "test": "1080p60，low_power=0、strips=4，20 → 5 → 20 MHz 恢复阶段日志，非光学端到端。"
+    }
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "mod": "fpvOS",
+    "build": "dfc9c6e431",
+    "air": "P1（未分型）",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "开发版实测",
+    "status": "实飞记录",
+    "note": "cyrilluce 两段实飞，TinkerGlass 0.5.0-dev-138cd30。上报名称 BETAFPV P1 Air 无法区分独立板和 AIO。显示跳帧约 6.7%，20 MHz 下低码率持续 80 秒，固定功率请求异常。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31",
+    "checked": "2026-12-31",
+    "reports": [
+      {
+        "title": "低码率滞留",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30"
+      },
+      {
+        "title": "功率请求",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32"
+      }
+    ],
+    "latency": {
+      "type": "机内计时",
+      "result": "延迟下界峰值 930.7 ms",
+      "test": "1080p60 CH15，5 MHz 重连恢复日志，非光学端到端。"
+    }
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "mod": "fpvOS",
     "build": "N3 移植版",
     "air": "P1 AIO",
     "airFirmware": "fpvOS",
@@ -150,7 +208,7 @@
     "reception": "眼镜直收",
     "release": "实验分支",
     "status": "待验证",
-    "note": "原移植版只提到 P1，板型未注明。上游 0.2.0 Beta 1 已提供 N3 0900 包，仍未证实 P1 AIO 实飞。",
+    "note": "原移植版只提到 P1，板型未注明。后续本地构建的 AIO 实飞另列，Beta 1 下载包待复测。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md",
     "checked": "2026-12-31"
   },

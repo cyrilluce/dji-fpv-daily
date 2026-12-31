@@ -13,7 +13,7 @@
 <div class="external"><a aria-label="RSS 订阅" title="RSS 订阅" href="../feed.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.3" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg></a>
 <a href="https://github.com/cyrilluce/dji-fpv-daily" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.8-1-2.3 4.8-.6 6.8-2.6 6.8-6.4 0-1.6-.6-2.7-1.6-3.7.3-1 .4-2.5-.2-3.6-1.4.1-2.8.7-4 1.6a14 14 0 0 0-6 0C8 2.8 6.4 2 5 2c-.5 1.2-.5 2.6-.1 3.6C3.8 6.7 3.3 8 3.3 9.4c0 3.6 1.8 5.6 6.6 6.3-.6.5-.9 1.2-.9 2.5"/></svg>GitHub</a></div></div></header>
 <main class="wrap"><article class="paper long"><h1 id="dji-眼镜与开放-fpv-进展总结">DJI 眼镜与开放 FPV 进展总结</h1>
-<p>更新至 2026-12-31 19:16（北京时间）　·　<a href="../">最新速览</a>　·　<a href="../archive/">全部日报</a>　·　<a href="../daily/2026-12-31/">本期证据</a></p>
+<p>更新至 2026-12-31 23:53（全面扫描至 23:50，随后补核两条评论）（北京时间）　·　<a href="../">最新速览</a>　·　<a href="../archive/">全部日报</a>　·　<a href="../daily/2026-12-31/">本期证据</a></p>
 <h2 id="按用途选择接收方案">按用途选择接收方案</h2>
 <div class="scroll"><table>
 <thead>
@@ -36,8 +36,8 @@
 </tr>
 <tr>
 <td>用 DJI 眼镜收 fpvOS</td>
-<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">0.2.0 Beta 1</a> 已提供 N3 0900 和 G3 1600 包。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md" target="_blank" rel="noopener noreferrer">G3 + P1 AIO</a> 早期有短飞，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25" target="_blank" rel="noopener noreferrer">N3 + P1</a> 有真机测试</td>
-<td>两个下载包待复测，N3 未注明 P1 板型。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26" target="_blank" rel="noopener noreferrer">G3 配 Nexus X5</a> 有黑屏反馈</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">0.2.0 Beta 1</a> 已提供 N3 0900 和 G3 1600 包。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md" target="_blank" rel="noopener noreferrer">G3 + P1 AIO</a> 早期有短飞，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25" target="_blank" rel="noopener noreferrer">N3 + P1</a> 有真机测试，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499" target="_blank" rel="noopener noreferrer">N3 + P1 AIO</a> 有作者本人实飞记录</td>
+<td>两个下载包待复测，N3 的本地构建仍有重连延迟尖峰，缺独立复测。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26" target="_blank" rel="noopener noreferrer">G3 配 Nexus X5</a> 有黑屏反馈</td>
 </tr>
 <tr>
 <td>用 G3 收 Walksnail</td>
@@ -61,6 +61,7 @@
 </tr>
 </tbody>
 </table></div>
+<p><strong>N3 配 P1 AIO。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499" target="_blank" rel="noopener noreferrer">同一飞手补测</a>使用本地构建 <code>c382a9a9</code>、天空端 <code>6954d4e3</code>，1080p60，重连期间机内延迟下界达到 936.6 毫秒，不能当作常态端到端延迟。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504" target="_blank" rel="noopener noreferrer">低码率滞留未重现</a>，触发条件与固件有变，尚不能确认修复。</p>
 <p><strong>fpvOS 版本与温控。</strong> 12 月 31 日 16:47 上游首次发布 N3 包，取代本期初版“等待上游打包”的判断。<a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298" target="_blank" rel="noopener noreferrer">作者说明</a>旧版 0.1.0 的温度读数不刷新，过热停发失效。作者称 Beta 已修复，但 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">Beta 1 页面也显示 0.1.0</a>，需核对包名。另有 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414" target="_blank" rel="noopener noreferrer">G3 自编译版恢复出图</a>与 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/docs/n3.md#L19-L39" target="_blank" rel="noopener noreferrer">N3 人为降低保护阈值后停发</a>的记录。尚缺长航时、真实过热及冷却恢复测试。</p>
 <h2 id="哪些方案飞过延迟测到了哪一步">哪些方案飞过，延迟测到了哪一步？</h2>
 <p><a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?status=实飞记录" target="_blank" rel="noopener noreferrer">看实飞记录</a> · <a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?stability=已知异常&amp;stability=修复待复测" target="_blank" rel="noopener noreferrer">看已知异常和修复</a> · <a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?timing=端到端" target="_blank" rel="noopener noreferrer">只看端到端延迟</a></p>

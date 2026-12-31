@@ -1,6 +1,6 @@
 # 12 月 31 日公开动态
 
-2026-12-31 · 北京时间 00:00 至 19:37（19:16 后仅补核 N3 与 Draco 两条反馈）　｜　[技术详报](README.md) · [可复制速览](brief.txt)
+2026-12-31 · 北京时间 00:00 至 23:53（全面扫描至 23:50，随后补核两条评论）　｜　[技术详报](README.md) · [可复制速览](brief.txt)
 
 时间按公开提交、合并、发布或评论记录，实验本身可能更早完成。仅列影响兼容性或验证结论的事件。不同时间发布的版本分别记录。
 
@@ -31,9 +31,15 @@
 | 17:32 | 原报告人自编译后，G3 配 Air65 II HD P1 恢复出图 | [复测](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414) |
 | 17:59 | 作者说明 fpvOS 旧版 0.1.0 过热停发功能失效 | [作者回复](https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298) |
 | 18:03 | TinkerGlass 提交插件版本选择、依赖提示和失败重试草案 | [版本](https://github.com/tinkerglass-org/tinkerglass/pull/388) · [依赖](https://github.com/tinkerglass-org/tinkerglass/pull/389) · [重试](https://github.com/tinkerglass-org/tinkerglass/pull/392) |
-| 18:31 | devourer 提交网卡启动提速方案，仍待合入 | [PR #698](https://github.com/OpenIPC/devourer/pull/698) |
+| 18:31 | devourer 提交网卡启动提速方案，21:41 合入 | [PR #698](https://github.com/OpenIPC/devourer/pull/698) |
 | 19:18 / 19:22 | N3 1500 开启 OTG 电脑模式后，MacBook Air M1 恢复识别，G3 未测 | [timteichrib 报告](https://github.com/tinkerglass-org/tinkerglass/issues/394) · [系统版本与范围](https://github.com/tinkerglass-org/tinkerglass/issues/394#issuecomment-8252576371) |
 | 19:28 | Draco 台架切回原厂 B04 后用 Companion 重装 fpvOS，耗时 26 秒，随后启动成功，PR 当时未合并 | [The-Real-MasterCG 复测](https://github.com/gehee/fpvOS/pull/78#issuecomment-8252688670) |
+| 19:55 | Draco B04 两个方向换槽安装均首试启动成功 | [台架补测](https://github.com/gehee/fpvOS/pull/78#issuecomment-8253264133) |
+| 20:25 / 21:04 | DVR Audio 0.5.3、Thermal Camera 0.4.6 送审 | [录音](https://github.com/tinkerglass-org/tinkerglass-mods/issues/77) · [热成像](https://github.com/tinkerglass-org/tinkerglass-mods/issues/78) |
+| 21:13 | N3 1500 热更新后相册卡死一次，重启恢复 | [TinkerGlass #395](https://github.com/tinkerglass-org/tinkerglass/issues/395) |
+| 22:25 | cyrilluce 同组两段 N3 实飞，插件 dfc9c6e431 | [低码率](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30) · [重连与跳帧](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31) · [功率](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32) · [与 Beta 1 对比](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/compare/9180540a44...dfc9c6e431) |
+| 22:31 | Wallpaper Commander 0.2.1 Alpha 送审 | [N3 1500](https://github.com/tinkerglass-org/tinkerglass-mods/issues/79) |
+| 23:53 | 同一作者补飞明确 N3 配 P1 AIO，延迟尖峰再现，低码率滞留未重现 | [延迟日志](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499) · [码率与条件](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504) |
 
 ### 补核的社区资料
 

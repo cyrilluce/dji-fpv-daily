@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026-12-31 日报 · FPV 日报</title><meta name="description" content="N3 首发 fpvOS 测试包。0.2.0 Beta 1 对应 N3 0900 和 G3 1600，插件页仍显示 0.1.0。旧包 0.1.0 过热停发失效。">
+<title>2026-12-31 日报 · FPV 日报</title><meta name="description" content="N3 配 P1 AIO 已有实飞。cyrilluce 用本地构建补飞，1080p60 重连时日志延迟下界达 936.6 毫秒。原因未定，仍缺独立复测。这个峰值不能代表常态端到端延迟。">
 <link rel="canonical" href="https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/"><meta property="og:title" content="2026-12-31 日报 · FPV 日报">
-<meta property="og:description" content="N3 首发 fpvOS 测试包。0.2.0 Beta 1 对应 N3 0900 和 G3 1600，插件页仍显示 0.1.0。旧包 0.1.0 过热停发失效。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/">
+<meta property="og:description" content="N3 配 P1 AIO 已有实飞。cyrilluce 用本地构建补飞，1080p60 重连时日志延迟下界达 936.6 毫秒。原因未定，仍缺独立复测。这个峰值不能代表常态端到端延迟。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/">
 <link rel="icon" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../assets/theme.css?v=7282a26ae59d"><link rel="stylesheet" href="../../assets/site.css?v=4f6a9e563674">
 <link rel="alternate" type="application/rss+xml" href="../../feed.xml" title="FPV 日报">
@@ -14,32 +14,31 @@
 <a href="https://github.com/cyrilluce/dji-fpv-daily" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.8-1-2.3 4.8-.6 6.8-2.6 6.8-6.4 0-1.6-.6-2.7-1.6-3.7.3-1 .4-2.5-.2-3.6-1.4.1-2.8.7-4 1.6a14 14 0 0 0-6 0C8 2.8 6.4 2 5 2c-.5 1.2-.5 2.6-.1 3.6C3.8 6.7 3.3 8 3.3 9.4c0 3.6 1.8 5.6 6.6 6.3-.6.5-.9 1.2-.9 2.5"/></svg>GitHub</a></div></div></header>
 <main class="wrap"><article class="paper long"><div class="stamp"><a href="../../archive/">← 日报归档</a>　 /　2026-12-31</div>
 <h1>DJI 眼镜与开放 FPV 日报</h1><div class="actions"><button class="btn" data-copy="brief-text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>复制群聊速览</button><a class="btn primary" href="../../matrix/">查兼容矩阵 →</a><a href="#sources">查看来源 ↓</a></div>
-<textarea hidden id="brief-text">【DJI 眼镜与开放 FPV 速览】2026.12.31｜截至北京时间 19:37（19:16 后仅补⑦⑧）
+<textarea hidden id="brief-text">【DJI 眼镜与开放 FPV 速览】2026.12.31｜截至北京时间 23:53（23:50 后仅补核两条评论）
 
-① N3 首发 fpvOS 测试包。0.2.0 Beta 1 对应 N3 0900 和 G3 1600，插件页仍显示 0.1.0。旧包 0.1.0 过热停发失效。
+① N3 配 P1 AIO 已有实飞。cyrilluce 用本地构建补飞，1080p60 重连时日志延迟下界达 936.6 毫秒。原因未定，仍缺独立复测。这个峰值不能代表常态端到端延迟。
 
-② N3 配 P1。59 秒切换天线 7 次，未漏应答。另一轮有 3 次解码错误。P1 板型未知，发布包待复测。
+② N3 早先两段实飞。显示端跳帧约 6.7%，20 MHz 下低码率持续 80 秒。补飞未重现低码率，条件有变，尚不能确认修复。
 
-③ G3 温度误报有复测。自编译后 P1 恢复出图。另有用户反馈，G3 配 Nexus X5 满格却黑屏。
+③ fpvOS 0.2.0 Beta 1 已提供 N3 0900 和 G3 1600 包。包内仍显示 0.1.0。上述实飞用的是其他构建，下载包待复测。
 
-④ N3 1500 支持双向投屏。模拟用 0.11.0。0900 用模拟 0.10.0，另有 HDZero 和 fpvOS 包。
+④ N3 1500 热更新后有一次相册卡死报告，重启恢复。另有用户开启 OTG 电脑模式后，MacBook Air M1 恢复识别。
 
-⑤ G3 直收 Walksnail。Moonlight 近距离测试 19 分钟未断链，仍缺实飞。
+⑤ G3 自编译后 P1 恢复出图。另有用户反馈，G3 配 Nexus X5 满格却黑屏。
 
-⑥ 网卡收模拟。此前实测 fpvDROID 配一加 7 Pro，90 Hz 端到端延迟 12–20 ms，60 Hz 为 16–28 ms。应用版号未注明。
-
-⑦ Mac 识别 N3。一位 1500 用户开启 OTG 电脑模式后，MacBook Air M1 恢复识别。G3 未测。
-
-⑧ Draco 台架复测。切回原厂 B04 后用 Companion 重装 fpvOS 用了 26 秒，随后启动成功。PR 当时未合并，未实飞。
+⑥ Draco 台架复测。原厂 B04 用 Companion 重装 fpvOS 耗时 26 秒，两个方向换槽安装都首次启动成功。
 
 详报与兼容表 https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/</textarea>
-<h2 id="brief">本期速览</h2><ol><li id="item-1">N3 首发 fpvOS 测试包。0.2.0 Beta 1 对应 N3 0900 和 G3 1600，插件页仍显示 0.1.0。旧包 0.1.0 过热停发失效。</li><li id="item-2">N3 配 P1。59 秒切换天线 7 次，未漏应答。另一轮有 3 次解码错误。P1 板型未知，发布包待复测。</li><li id="item-3">G3 温度误报有复测。自编译后 P1 恢复出图。另有用户反馈，G3 配 Nexus X5 满格却黑屏。</li><li id="item-4">N3 1500 支持双向投屏。模拟用 0.11.0。0900 用模拟 0.10.0，另有 HDZero 和 fpvOS 包。</li><li id="item-5">G3 直收 Walksnail。Moonlight 近距离测试 19 分钟未断链，仍缺实飞。</li><li id="item-6">网卡收模拟。此前实测 fpvDROID 配一加 7 Pro，90 Hz 端到端延迟 12–20 ms，60 Hz 为 16–28 ms。应用版号未注明。</li><li id="item-7">Mac 识别 N3。一位 1500 用户开启 OTG 电脑模式后，MacBook Air M1 恢复识别。G3 未测。</li><li id="item-8">Draco 台架复测。切回原厂 B04 后用 Companion 重装 fpvOS 用了 26 秒，随后启动成功。PR 当时未合并，未实飞。</li></ol>
-<p>第 001 期 · 2026 年 12 月 31 日 · 北京时间 00:00 至 19:37</p>
+<h2 id="brief">本期速览</h2><ol><li id="item-1">N3 配 P1 AIO 已有实飞。cyrilluce 用本地构建补飞，1080p60 重连时日志延迟下界达 936.6 毫秒。原因未定，仍缺独立复测。这个峰值不能代表常态端到端延迟。</li><li id="item-2">N3 早先两段实飞。显示端跳帧约 6.7%，20 MHz 下低码率持续 80 秒。补飞未重现低码率，条件有变，尚不能确认修复。</li><li id="item-3">fpvOS 0.2.0 Beta 1 已提供 N3 0900 和 G3 1600 包。包内仍显示 0.1.0。上述实飞用的是其他构建，下载包待复测。</li><li id="item-4">N3 1500 热更新后有一次相册卡死报告，重启恢复。另有用户开启 OTG 电脑模式后，MacBook Air M1 恢复识别。</li><li id="item-5">G3 自编译后 P1 恢复出图。另有用户反馈，G3 配 Nexus X5 满格却黑屏。</li><li id="item-6">Draco 台架复测。原厂 B04 用 Companion 重装 fpvOS 耗时 26 秒，两个方向换槽安装都首次启动成功。</li></ol>
+<p>第 001 期 · 2026 年 12 月 31 日 · 北京时间 00:00 至 23:53（全面扫描至 23:50，随后补核两条评论）</p>
 <blockquote>
-<p><strong>19:16 更新</strong>　<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">fpvOS 0.2.0 Beta 1</a> 已提供 N3 0900 和 G3 1600 两个包。14:35 初版提到的“上游尚未发 N3 包”已过时。下载包仍待实机复测，N3 配 P1 AIO 仍缺明确板型的实飞证据。</p>
+<p><strong>19:16 更新</strong>　<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">fpvOS 0.2.0 Beta 1</a> 已提供 N3 0900 和 G3 1600 两个包。14:35 初版提到的“上游尚未发 N3 包”已过时。当时下载包仍待实机复测，N3 的 P1 测试也未注明板型。</p>
 </blockquote>
 <blockquote>
-<p><strong>19:37 补充</strong>　19:16 后仅跟进 N3 连接 Mac 和 Draco 重装 fpvOS 两条反馈。</p>
+<p><strong>19:37 补充</strong>　这次仅跟进 N3 连接 Mac 和 Draco 重装 fpvOS 两条反馈。</p>
+</blockquote>
+<blockquote>
+<p><strong>23:53 更新</strong>　<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499" target="_blank" rel="noopener noreferrer">N3 配 P1 AIO 已有实飞记录</a>。cyrilluce 使用本地构建补飞，重连时仍出现延迟尖峰。还缺独立复测，Beta 1 下载包也需单独验证。</p>
 </blockquote>
 <h2 id="01-眼镜与插件">01　眼镜与插件</h2>
 <h3 id="n3-与-g3-插件速查">N3 与 G3 插件速查</h3>
@@ -108,6 +107,8 @@
 <p><strong>模拟飞手</strong>　<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.10.0" target="_blank" rel="noopener noreferrer">0.10.0</a> 改进弱信号恢复，修复部分 PAL 相机锁定慢和 N3 录像慢放。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0" target="_blank" rel="noopener noreferrer">0.11.0</a> 调整了 1500 的屏幕刷新时序。开发者用 NTSC 相机在真机上测试了画面接收、录像和切回 O4，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93" target="_blank" rel="noopener noreferrer">这轮没测 PAL 或实飞</a>。</p>
 <p><strong>模拟器与观赛</strong>　开发者在 N3 上用 <a href="https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/17" target="_blank" rel="noopener noreferrer">PC Display</a> 接收电脑测试视频，另用 <a href="https://github.com/tinkerglass-org/tinkerglass-mod-screencast/pull/13" target="_blank" rel="noopener noreferrer">Screencast</a> 向电脑输出 1080p60。今天发布的 Whoop Gates 1.0.0 则把模拟和数字镜头的校准分开保存，旧校准需要重做。</p>
 <p><strong>19:18 · Mac 无法识别 N3。</strong> <a href="https://github.com/tinkerglass-org/tinkerglass/issues/394" target="_blank" rel="noopener noreferrer">一位 N3 用户报告</a>，固件 01.00.1500 下用 USB-C 连接 MacBook Air M1（macOS 27.3.1），开启眼镜「设置 → 关于 → OTG 有线连接」的电脑模式后，Mac 恢复识别。<a href="https://github.com/tinkerglass-org/tinkerglass/issues/394#issuecomment-8252576371" target="_blank" rel="noopener noreferrer">用户在 19:22 补充了系统版本，G3 未测</a>。</p>
+<p><strong>20:25–22:31 · 插件送审。</strong> <a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/77" target="_blank" rel="noopener noreferrer">DVR Audio 0.5.3</a>、<a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/78" target="_blank" rel="noopener noreferrer">Thermal Camera 0.4.6</a> 和 <a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/79" target="_blank" rel="noopener noreferrer">Wallpaper Commander 0.2.1</a> 先后提交审核。最后一项面向 N3 1500，标为 Alpha。</p>
+<p><strong>21:13 · N3 相册卡死。</strong> <a href="https://github.com/tinkerglass-org/tinkerglass/issues/395" target="_blank" rel="noopener noreferrer">一位用户报告</a>，N3 1500 在 TinkerGlass 主线 <code>225afd69</code> 热更新约十分钟后，打开相册无法播放或退出。重启眼镜后同一文件恢复播放。仅出现一次，未定位到具体插件。</p>
 <p><strong>遥控桥接 · 既有支持</strong>　<a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md" target="_blank" rel="noopener noreferrer">RC Bridge 作者</a>在 G3 上验证过 Avata 2、O4 标准版和 Pro，O3 与 Neo 仍待测。未见 N3 发布包。</p>
 <h3 id="两款名字相近的老眼镜进展差在哪">两款名字相近的老眼镜，进展差在哪？</h3>
 <ul>
@@ -123,6 +124,14 @@
 <p>16:47 发布的 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">0.2.0 Beta 1</a> 要求 TinkerGlass 高于 0.4.0。截稿时<a href="https://tinkerglass.org/app/" target="_blank" rel="noopener noreferrer">正式站</a>仍为 0.4.0，<a href="https://dev.tinkerglass.org/app/" target="_blank" rel="noopener noreferrer">开发站</a>显示 0.5.0-dev-225afd69。N3 包对应 01.00.0900，G3 包对应 01.00.1600。</p>
 <p><strong>旧版温控提醒</strong>　<a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298" target="_blank" rel="noopener noreferrer">作者在 17:59 说明</a>，旧版 0.1.0 的温度读数不刷新，导致过热停发功能失效。作者称 0.2.0 Beta 已修复。下面分开列出温度误报、保护动作和实际飞行的证据。</p>
 <p><strong>为什么下了 0.2.0 还看到 0.1.0？</strong> 16:47 的 Beta 1 来自 <code>9180540</code>，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/mod.json" target="_blank" rel="noopener noreferrer">包对应的版本字段</a>仍是 0.1.0。17:29 才<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/29" target="_blank" rel="noopener noreferrer">在主分支改成 0.2.0</a>。核对时请看下载文件名和发布标签。</p>
+<h3 id="n3-配-p1-实飞时录像流畅为何眼镜仍卡顿">N3 配 P1 实飞时，录像流畅为何眼镜仍卡顿？</h3>
+<p>22:25，cyrilluce 就同组两段实飞提交三帖。设备为 N3 0900、TinkerGlass <code>0.5.0-dev-138cd30</code>、fpvOS 插件 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/compare/9180540a44...dfc9c6e431" target="_blank" rel="noopener noreferrer"><code>dfc9c6e431</code></a>，比 Beta 1 多 7 个提交，使用 1080p60、CH15。日志里的 BETAFPV P1 Air 是天空端上报的名称，单凭它无法区分独立板与 AIO。</p>
+<ul>
+<li><strong>画面与重连。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31" target="_blank" rel="noopener noreferrer">日志</a>显示，5 MHz 重连恢复期间延迟下界峰值为 930.7 毫秒。显示端跳过 1,715 帧，占收到的 25,730 帧约 6.7%。SD 录像在解码显示队列之前取流，回放更顺也可能看不到眼镜端的跳帧。</li>
+<li><strong>低码率。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30" target="_blank" rel="noopener noreferrer">20 MHz 链路</a>连续 80 秒处于低码率，中位 603 kbps，28,230 块中没有坏块。</li>
+<li><strong>功率设置。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32" target="_blank" rel="noopener noreferrer">选择固定 200 mW</a> 时，日志曾记录请求值 151，表示自动上限 150 mW。未实测射频输出功率。</li>
+</ul>
+<p><strong>23:53 · 同一作者补飞。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499" target="_blank" rel="noopener noreferrer">明确使用 N3 + P1 AIO</a>，1080p60，眼镜本地构建 <code>c382a9a9</code>，天空端 <code>6954d4e3</code>。在 <code>low_power=0</code>、<code>strips=4</code> 时，链路从 20 MHz 回落到 5 MHz 再恢复，日志延迟下界仍达到 936.6 毫秒，原因未定。两次峰值都只反映恢复阶段的机内计时，不能代表常态或光学端到端延迟。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504" target="_blank" rel="noopener noreferrer">补飞没有重现 80 秒低码率</a>，但此前反复探测速率失败的条件也没有重现，天空端固件又有变化，尚不能判定修复。</p>
 <h3 id="哪些已经测过">哪些已经测过</h3>
 <ul>
 <li><strong>N3 + P1 的链路。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25" target="_blank" rel="noopener noreferrer">12 月 31 日真机测试</a>使用一副 N3，测试者在距眼镜 2–3 米处移动 P1，59 秒切换天线 7 次，未漏应答。另一轮双天线高功率测试同样持续 59 秒，最高 78 °C，3,582 帧中有 3 次解码错误。两轮分开记录。自动选天线与自动功率同时启用仍缺真机复测，P1 未注明板型。</li>
@@ -157,7 +166,7 @@
 </table></div>
 <p>两次测试的数据均来自<a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">作者的真机测试记录</a>。相距数米，尚无外部相机复测或实飞记录。文档记录了两台 Moonlight，<a href="https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/" target="_blank" rel="noopener noreferrer">作者今天另提到用过三台</a>，没有列出其他板型。另一个 <a href="https://github.com/wdunn001/g3-walksnail/blob/0a3dd5aaa4ef/README.md" target="_blank" rel="noopener noreferrer">g3-walksnail</a> 尚未实现实时画面。</p>
 <h3 id="p1-与-ascent-到哪一步了">P1 与 Ascent 到哪一步了？</h3>
-<p><strong>P1 AIO 目前哪套有实飞记录？</strong> G3 有几次短飞，N3 的 P1 出图记录未注明板型。表中机载端均运行 fpvOS，不能据此判断原厂天空端的兼容性。</p>
+<p><strong>P1 AIO 目前哪套有实飞记录？</strong> G3 有几次短飞，N3 有作者本人补飞记录，重连仍有异常。表中机载端均运行 fpvOS，不能据此判断原厂天空端的兼容性。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -175,7 +184,12 @@
 <tr>
 <td>N3 · 0900 开发版实测</td>
 <td>P1，具体板型未注明</td>
-<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md" target="_blank" rel="noopener noreferrer">已有实时画面</a>，暂无明确点名 AIO 的可靠实飞记录</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md" target="_blank" rel="noopener noreferrer">已有实时画面</a>，这份早期记录未注明板型</td>
+</tr>
+<tr>
+<td>N3 · 本地构建 <code>c382a9a9</code></td>
+<td>P1 AIO · <code>6954d4e3</code></td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499" target="_blank" rel="noopener noreferrer">本人实飞</a>，出现延迟尖峰，待独立复测</td>
 </tr>
 <tr>
 <td>N3 · 旧移植版 0.1.02-beta</td>
@@ -201,6 +215,7 @@
 <li><strong>14:05 · P1 恢复工具</strong>　<a href="https://github.com/gehee/fpvOS_companion/pull/6" target="_blank" rel="noopener noreferrer">Companion #6</a> 修复通过部分 USB 集线器识别失败的问题。P1 Air 验证了上传和校验，VRX Nano 越过原报错。未覆盖 P1 AIO。</li>
 <li><strong>14:40–14:47 · HGLRC Draco。</strong> <a href="https://github.com/gehee/fpvOS/pull/78#issuecomment-8246682593" target="_blank" rel="noopener noreferrer">fpvOS #78</a>的安装器修改待真机验证，维护者请 <a href="https://github.com/gehee/fpvOS_companion/pull/7#issuecomment-8246818049" target="_blank" rel="noopener noreferrer">Companion #7</a> 暂缓。不能据此标为六种原厂版本都已验证。</li>
 <li><strong>19:28 · Draco 台架复测。</strong> <a href="https://github.com/gehee/fpvOS/pull/78#issuecomment-8252688670" target="_blank" rel="noopener noreferrer">测试者</a>通过 Companion 安装 fpvOS，切回原厂 B04 后再次安装耗时 26 秒，随后成功启动。测试时 PR 尚未合并，这次复测不涉及实飞。</li>
+<li><strong>19:55 · Draco 双向换槽。</strong> <a href="https://github.com/gehee/fpvOS/pull/78#issuecomment-8253264133" target="_blank" rel="noopener noreferrer">同一测试者补充</a>，B04 在 A 槽时装到 B 槽、在 B 槽时装到 A 槽，均首次安装即成功启动 fpvOS。仅验证这台设备的台架安装。</li>
 <li><strong>新增关注对象。</strong> <a href="https://github.com/perico85/g3-fusion/blob/7cbab6dae9a2/README.md" target="_blank" rel="noopener noreferrer">G3 Fusion</a> 是独立整合项目，其 fpvOS 插件标为 G3、0.1.1，和今天上游的双机型包分开追踪。</li>
 </ul>
 <hr />
@@ -248,7 +263,7 @@
 <p><strong>补录 12 月 19 日发布的手机实飞评测。</strong> <a href="https://oscarliang.com/analog-android-phone-fpvdroid/" target="_blank" rel="noopener noreferrer">Oscar Liang</a>使用 TP-Link Archer T3U Plus、USB 3 OTG、一加 7 Pro 和 Android 12 收 5.8 GHz 模拟，有室内飞行体验。端到端延迟在屏幕 90 Hz 时为 <strong>12–20 ms</strong>，60 Hz 时为 <strong>16–28 ms</strong>。应用版本、样本数和分位值未注明。</p>
 <ul>
 <li><strong>17:06 · 网卡驱动。</strong> <a href="https://github.com/snokvist/waybeam-sdr/pull/137" target="_blank" rel="noopener noreferrer">waybeam-sdr #137</a>合入 RTL8812BU 的 USB 端口复位识别，新增 Buffalo WI-U3-866DHP 与 ASUS USB-AC58 设备识别。已有网卡的连续 6 次快速复位测试中记录到 2 次丢数。新加的两款与手机都还没做这轮测试。</li>
-<li><strong>18:31 · 启动耗时。</strong> <a href="https://github.com/OpenIPC/devourer/pull/698" target="_blank" rel="noopener noreferrer">devourer #698</a> 报告一块 RTL8812BU 的启动时间从 1.50 秒降到 1.23 秒。改动仍是提案，数字只描述设备启动。</li>
+<li><strong>18:31 · 启动耗时。</strong> <a href="https://github.com/OpenIPC/devourer/pull/698" target="_blank" rel="noopener noreferrer">devourer #698</a> 报告一块 RTL8822B 的启动时间从 1.50 秒降到 1.23 秒。改动于 21:41 合入，数字只描述设备启动。</li>
 </ul>
 <h3 id="网卡与独立接收器能收到哪些图传">网卡与独立接收器能收到哪些图传？</h3>
 <p><strong>手机接网卡能直接收 P1 AIO 吗？</strong> 公开测试只写了 fpvOS 天空端，尚未指明 P1 AIO。下表把已发布功能和开发分支分开列。</p>
@@ -292,14 +307,14 @@
 <p><strong>OpenN3Display 0.7.1</strong>　<a href="https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1" target="_blank" rel="noopener noreferrer">修复版</a>仍缺明确版号的自然飞行复测。另一条<a href="https://github.com/nitinbngowda/OpenN3Display/issues/81#issuecomment-8217668701" target="_blank" rel="noopener noreferrer">弱信号黑屏反馈</a>未写版号，无法确认是否属于新版复发。</p>
 <h3 id="下期优先核对">下期优先核对</h3>
 <ol type="1">
-<li>核对 Beta 1 下载包在两款眼镜上的实机复测，尤其是 N3 配 P1 AIO 的板型、连续时长、飞行录像和恢复表现。</li>
+<li>核对 Beta 1 下载包在两款眼镜上的实机复测，另请独立飞手复测 N3 配 P1 AIO 的重连尖峰、低码率滞留与显示跳帧。</li>
 <li>看下一版是否包含模拟直切、修正的版本号，以及 G3 的复测结果。跟进 Nexus X5 的黑屏报告。</li>
 <li>查同条件下 20 与 40 MHz 的画面中断次数、持续时间，再看新版本延迟。补查其他 Walksnail 天空端和网卡新型号。</li>
 </ol>
-<p>本期检查了 52 个 GitHub 仓库，补查高活跃项目的评论、插件目录、官网、论坛和 Reddit，并在发布前复查至北京时间 19:16。未核到 X 上新版本同场延迟测试的原文。未读取私有群组，未自行实测设备。旧资料按原日期单独标注。</p>
+<p>本期检查了 52 个 GitHub 仓库，补查高活跃项目的评论、插件目录、官网、论坛和 Reddit，全面扫描至北京时间 23:50，23:53 仅补核上述两条实飞评论。本轮 BETAFPV 产品页与支持页、IntoFPV 和 Reddit 数据接口访问受限，YouTube 重定向未完成。未核到 X 上新版本同场延迟测试的原文。未读取私有群组，未自行实测设备。旧资料按原日期单独标注。</p>
 
 <h2 id="sources">当期事件与证据</h2>
-<p>2026-12-31 · 北京时间 00:00 至 19:37（19:16 后仅补核 N3 与 Draco 两条反馈）　｜　<a href="../../daily/2026-12-31/">技术详报</a> · <a href="../../daily/2026-12-31/#brief">可复制速览</a></p>
+<p>2026-12-31 · 北京时间 00:00 至 23:53（全面扫描至 23:50，随后补核两条评论）　｜　<a href="../../daily/2026-12-31/">技术详报</a> · <a href="../../daily/2026-12-31/#brief">可复制速览</a></p>
 <p>时间按公开提交、合并、发布或评论记录，实验本身可能更早完成。仅列影响兼容性或验证结论的事件。不同时间发布的版本分别记录。</p>
 <div class="scroll"><table>
 <thead>
@@ -437,7 +452,7 @@
 </tr>
 <tr>
 <td>18:31</td>
-<td>devourer 提交网卡启动提速方案，仍待合入</td>
+<td>devourer 提交网卡启动提速方案，21:41 合入</td>
 <td><a href="https://github.com/OpenIPC/devourer/pull/698" target="_blank" rel="noopener noreferrer">PR #698</a></td>
 </tr>
 <tr>
@@ -449,6 +464,36 @@
 <td>19:28</td>
 <td>Draco 台架切回原厂 B04 后用 Companion 重装 fpvOS，耗时 26 秒，随后启动成功，PR 当时未合并</td>
 <td><a href="https://github.com/gehee/fpvOS/pull/78#issuecomment-8252688670" target="_blank" rel="noopener noreferrer">The-Real-MasterCG 复测</a></td>
+</tr>
+<tr>
+<td>19:55</td>
+<td>Draco B04 两个方向换槽安装均首试启动成功</td>
+<td><a href="https://github.com/gehee/fpvOS/pull/78#issuecomment-8253264133" target="_blank" rel="noopener noreferrer">台架补测</a></td>
+</tr>
+<tr>
+<td>20:25 / 21:04</td>
+<td>DVR Audio 0.5.3、Thermal Camera 0.4.6 送审</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/77" target="_blank" rel="noopener noreferrer">录音</a> · <a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/78" target="_blank" rel="noopener noreferrer">热成像</a></td>
+</tr>
+<tr>
+<td>21:13</td>
+<td>N3 1500 热更新后相册卡死一次，重启恢复</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass/issues/395" target="_blank" rel="noopener noreferrer">TinkerGlass #395</a></td>
+</tr>
+<tr>
+<td>22:25</td>
+<td>cyrilluce 同组两段 N3 实飞，插件 dfc9c6e431</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30" target="_blank" rel="noopener noreferrer">低码率</a> · <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31" target="_blank" rel="noopener noreferrer">重连与跳帧</a> · <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32" target="_blank" rel="noopener noreferrer">功率</a> · <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/compare/9180540a44...dfc9c6e431" target="_blank" rel="noopener noreferrer">与 Beta 1 对比</a></td>
+</tr>
+<tr>
+<td>22:31</td>
+<td>Wallpaper Commander 0.2.1 Alpha 送审</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/79" target="_blank" rel="noopener noreferrer">N3 1500</a></td>
+</tr>
+<tr>
+<td>23:53</td>
+<td>同一作者补飞明确 N3 配 P1 AIO，延迟尖峰再现，低码率滞留未重现</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499" target="_blank" rel="noopener noreferrer">延迟日志</a> · <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504" target="_blank" rel="noopener noreferrer">码率与条件</a></td>
 </tr>
 </tbody>
 </table></div>
