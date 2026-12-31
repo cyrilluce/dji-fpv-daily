@@ -36,6 +36,8 @@
 - **FPV Goggles V2 已有画面。** [Tinker V2](https://github.com/neonlightzz/tinkerv2/blob/ce412f2165f22112d221c5f83512b9082b19fc9b/README.md) 首次公开，依托 WTFOS，在一副 01.00.0607 眼镜上用内置射频接收模拟图传。项目报告 PAL 约 20–23 帧/秒，NTSC 约 26–28 帧/秒。仍是早期单机测试。
 - **Goggles 2 的这条移植还没出图。** 12:42 提交的 [TinkerGlass #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) 已实现采样、显示和触控，但增益控制尚未完成，近距离测试同步率仍为 0%。此结论只针对该提案。
 
+**15:45 补充核对 · 既有方案**　[HaloOS 项目组](https://halo.racecopter.io/analog.html)在 Goggles 2 上有 NTSC 模拟实飞记录，在 Integra 测试版上已收到 NTSC 和 PAL 画面。Goggles 3 的付费插件 Visor Analog VRX 已有[独立实飞评测](https://oscarliang.com/dji-goggles-3-visor-analog-review/)，[Visor 支持清单](https://visor.technology/#wiki/getting-started/installing-visor)列出原厂 01.00.1600。[查看分机型对照](https://cyrilluce.github.io/dji-fpv-daily/matrix/?software=HaloOS&software=Visor&view=grid)。
+
 ---
 
 ## 02　数字图传与地面站

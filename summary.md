@@ -1,6 +1,6 @@
 # DJI 眼镜与开放 FPV 进展总结
 
-更新至 2026-12-31 14:35（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2026-12-31/README.md)
+更新至 2026-12-31 15:45（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2026-12-31/README.md)
 
 ## 按用途选择接收方案
 
@@ -11,8 +11,21 @@
 | 用 DJI 眼镜收 fpvOS | [G3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md) 有短飞记录。[N3 + P1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md) 有台架画面 | N3 实测未注明具体 P1 板型。不能推定原厂机载固件兼容 |
 | 用 G3 收 Walksnail | [open-avatar + Moonlight](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md) 近距离台架最长 19 分钟 | 需要独立实飞与其他天空端复现 |
 | 用网卡替代专用接收器 | [RTL8812BU + fpvDROID](https://github.com/Auburn/fpvDROID) 有模拟与 HDZero 发布版 | [网卡直收 fpvOS](https://github.com/Auburn/fpvDROID/pull/220) 仍处提案阶段，未证实具体 AIO |
-| 复用老眼镜 | [FPV Goggles V2](https://github.com/neonlightzz/tinkerv2) 单机已收模拟 | [Goggles 2 的 TinkerGlass 移植](https://github.com/tinkerglass-org/tinkerglass/pull/382) 还没出图，两者是不同机型 |
+| 复用老眼镜 | [FPV Goggles V2](https://github.com/neonlightzz/tinkerv2) 单机已收模拟。另一款眼镜 Goggles 2 有 [HaloOS 实飞记录](https://halo.racecopter.io/analog.html) | Goggles 2 的 [TinkerGlass 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) 尚未出图 |
 | 第三方遥控器控制 DJI | [RC Bridge 0.3.3](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md) 作者报告 G3 配 Avata 2、O4 标准版和 Pro | N3 适配、失联保护、原厂遥控恢复和独立复现仍需跟进 |
+
+## HaloOS 和 Visor 能用在哪些眼镜上？
+
+[按机型对比两套方案](https://cyrilluce.github.io/dji-fpv-daily/matrix/?software=HaloOS&software=Visor&view=grid)。12 月 31 日补录既有测试，以下结果与 TinkerGlass 的移植进度分开核对。
+
+| 眼镜与方案 | 5.8 GHz 模拟直收 | 证据范围 |
+|---|---|---|
+| Goggles 2 · HaloOS | [项目组有 NTSC 实飞记录](https://halo.racecopter.io/analog.html) | R5、R8、F2 频道。实飞构建号未注明，[安装器](https://halo.racecopter.io/installer.html)核对时显示 0.9.200 |
+| Goggles Integra · HaloOS | [测试版真机收到 NTSC 和 PAL](https://halo.racecopter.io/analog.html) | 项目组确认出图与扫频，未确认实飞。需单独核对测试资格 |
+| Goggles 3 · Visor | [Analog VRX 有独立实飞评测](https://oscarliang.com/dji-goggles-3-visor-analog-review/) | [官方清单](https://visor.technology/#wiki/getting-started/installing-visor)列原厂 01.00.1600。[插件单独付费](https://visor.technology/#market)，早期评测有录像卡顿 |
+| Goggles N3 · Visor | [12 月 29 日对照表列为开发中](https://oscarliang.com/dji-goggles-mods/) | 官网未列该机型，未核到公开包或实飞记录 |
+
+**其他接收路径**　HaloOS 的 [Neo 实时画面](https://halo.racecopter.io/dji-neo.html)依赖 G2 的蓝牙和 Wi-Fi，Integra 不具备这条路径。[Walksnail 与 HDZero 的演示](https://halo.racecopter.io/hdmi-in.html)使用外部 HDMI 视频源和采集卡，不能据此判定眼镜可直接接收这两种无线图传。
 
 ## 哪些结果值得优先复测
 

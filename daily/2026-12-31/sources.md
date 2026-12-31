@@ -21,3 +21,10 @@
 | 12:42 | Goggles 2 适配提案报告同步率仍为 0% | [PR #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) |
 | 13:39 | OpenOFDM 补充传输块大小对平均与尾部延迟的模拟结果 | [讨论 #9](https://github.com/OpenOFDM/openofdm/issues/9#issuecomment-8245506448) |
 | 14:04 / 14:05 | P1 地面端显示修复和 Companion 恢复工具修复先后合入 | [显示 #77](https://github.com/gehee/fpvOS/pull/77) · [恢复 #6](https://github.com/gehee/fpvOS_companion/pull/6) |
+
+### 15:45 补核的既有资料
+
+本节记录补核时间，实测日期与当日事件分开。
+
+- **HaloOS**　[内置模拟测试记录](https://halo.racecopter.io/analog.html)区分 G2 的 NTSC 实飞与 Integra 测试版的两种制式出图。[官网](https://halo.racecopter.io/)和[安装器](https://halo.racecopter.io/installer.html)加载后显示 0.9.200，未确认实飞所用构建号。
+- **Visor**　[官方兼容说明](https://visor.technology/#wiki/getting-started/installing-visor)与[插件市场](https://visor.technology/#market)核对 G3 固件和 Analog VRX。[Oscar Liang 实飞](https://oscarliang.com/dji-goggles-3-visor-analog-review/)记录早期 DVR 表现，[12 月 29 日对照表](https://oscarliang.com/dji-goggles-mods/)另列 N3 开发线索。

@@ -22,15 +22,20 @@
 ### 01　DJI 眼镜平台与固件
 
 - **Goggles 3（G3，zv902）与 Goggles N3（N3，zv300）**　[TinkerGlass 主仓](https://github.com/tinkerglass-org/tinkerglass) · [正式站](https://tinkerglass.org/app/) · [开发站](https://dev.tinkerglass.org/app/) · [插件目录](https://api.tinkerglass.org/repos) · [插件审核](https://github.com/tinkerglass-org/tinkerglass-mods) · [OpenDJI](https://github.com/LAP87/OpenDJI)。核对每个包声明的机型、固件、依赖和实机验证，记录可用的旧版本。
-- **Goggles 2（G2，zv900）与 Integra**　[TinkerGlass G2 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) · [Integra 讨论 #248](https://github.com/tinkerglass-org/tinkerglass/issues/248) · [GxVRX](https://github.com/Twotoz/GxVRX) · [HaloOS 测试说明](https://halo.racecopter.io/analog.html)。分别跟踪原型、测试名额、公开包和完整源码。HaloOS 暂列对照。
+- **Goggles 2（G2，zv900）与 Integra**　[TinkerGlass G2 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) · [Integra 讨论 #248](https://github.com/tinkerglass-org/tinkerglass/issues/248) · [GxVRX](https://github.com/Twotoz/GxVRX)。分别跟踪原型、测试名额、公开包和完整源码。HaloOS 另见下方每日核对项。
 - **DJI FPV Goggles V1 / V2**　[Tinker V2](https://github.com/neonlightzz/tinkerv2) · [fpv.wtf](https://github.com/fpv-wtf) · [WTFOS](https://github.com/fpv-wtf/wtfos) · [MSP-OSD](https://github.com/fpv-wtf/msp-osd) · [DigiView](https://github.com/fpvout/DigiView-Android)。跟进老天空端、Vista、Link、视频输出与 OSD。V2 和 Goggles 2 分开建表。
 - **原厂基线**　[DJI 下载中心](https://www.dji.com/downloads) · [DJI 机型兼容说明](https://support.dji.com/help/content?customId=01700010143&spaceId=17) · [O4 Air Unit FAQ](https://www.dji.com/o4-air-unit/faq)。按设备查发布说明、官方配对范围和升级影响。早期 Goggles / Racing Edition、新机型有相关项目时纳入。
 
 ### 02　模拟 5.8 GHz
 
 - **主线与独立实现**　[Analog FPV](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases) · [Raven](https://github.com/raven-analog/raven) / [Raven 插件](https://github.com/raven-analog/tinkerglass-mod-raven) · [OpenN3Display](https://github.com/nitinbngowda/OpenN3Display) · [OpenGoggles](https://github.com/morrob955/OpenGoggles) · [Shramko Analog FPV Link](https://github.com/AndriiShramko/shramko-analog-fpv-link)。跟踪独立版、插件版与不同机型的分支。
-- **历史与对照**　[AnalG3N](https://github.com/0x796935/AnalG3N) · [analog-n3](https://github.com/TamairNV/analog-n3) 已转向上游。另看 [Visor](https://visor.technology/) 等商业方案、RapidFire、VR04 模拟版、传统模拟眼镜的同场表现。
+- **历史与对照**　[AnalG3N](https://github.com/0x796935/AnalG3N) · [analog-n3](https://github.com/TamairNV/analog-n3) 已转向上游。另看 RapidFire、VR04 模拟版、传统模拟眼镜的同场表现。
 - **重点**　NTSC / PAL 锁定、同步丢失与恢复、天线分集或合并、室内多径、穿透、拖影与撕裂、OSD 可读性、端到端延迟、DVR 录速、音频、切回 O4。记录天线、摆位、带宽、发射功率，区分屏幕实拍和录像文件。
+
+#### 每日核对的独立平台与商业方案
+
+- **Halo / HaloOS**　[平台与发布说明](https://halo.racecopter.io/) · [当前版本](https://halo.racecopter.io/installer.html) · [内置模拟](https://halo.racecopter.io/analog.html) · [HDMI 输入](https://halo.racecopter.io/hdmi-in.html) · [Neo](https://halo.racecopter.io/dji-neo.html)。分别查 G2 和 Integra 的开放范围、原厂固件和测试版本。区分内置接收与外接采集卡，测试记录需注明制式。
+- **Visor**　[官方支持清单](https://visor.technology/#wiki/getting-started/installing-visor) · [插件市场](https://visor.technology/#market) · [Analog VRX 实飞](https://oscarliang.com/dji-goggles-3-visor-analog-review/) · [跨机型对照](https://oscarliang.com/dji-goggles-mods/)。逐项查 G3 与 N3 的机型和固件、Core 与插件版本、授权及 DVR 表现。付费插件、同名社区项目和开发预告分开记录。
 
 ### 03　数字图传与跨品牌兼容
 

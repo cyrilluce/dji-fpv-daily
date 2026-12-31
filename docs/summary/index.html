@@ -13,7 +13,7 @@
 <div class="external"><a aria-label="RSS 订阅" title="RSS 订阅" href="../feed.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.3" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg></a>
 <a href="https://github.com/cyrilluce/dji-fpv-daily" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.8-1-2.3 4.8-.6 6.8-2.6 6.8-6.4 0-1.6-.6-2.7-1.6-3.7.3-1 .4-2.5-.2-3.6-1.4.1-2.8.7-4 1.6a14 14 0 0 0-6 0C8 2.8 6.4 2 5 2c-.5 1.2-.5 2.6-.1 3.6C3.8 6.7 3.3 8 3.3 9.4c0 3.6 1.8 5.6 6.6 6.3-.6.5-.9 1.2-.9 2.5"/></svg>GitHub</a></div></div></header>
 <main class="wrap"><article class="paper long"><h1 id="dji-眼镜与开放-fpv-进展总结">DJI 眼镜与开放 FPV 进展总结</h1>
-<p>更新至 2026-12-31 14:35（北京时间）　·　<a href="../">最新速览</a>　·　<a href="../archive/">全部日报</a>　·　<a href="../daily/2026-12-31/">本期证据</a></p>
+<p>更新至 2026-12-31 15:45（北京时间）　·　<a href="../">最新速览</a>　·　<a href="../archive/">全部日报</a>　·　<a href="../daily/2026-12-31/">本期证据</a></p>
 <h2 id="按用途选择接收方案">按用途选择接收方案</h2>
 <div class="scroll"><table>
 <thead>
@@ -51,8 +51,8 @@
 </tr>
 <tr>
 <td>复用老眼镜</td>
-<td><a href="https://github.com/neonlightzz/tinkerv2" target="_blank" rel="noopener noreferrer">FPV Goggles V2</a> 单机已收模拟</td>
-<td><a href="https://github.com/tinkerglass-org/tinkerglass/pull/382" target="_blank" rel="noopener noreferrer">Goggles 2 的 TinkerGlass 移植</a> 还没出图，两者是不同机型</td>
+<td><a href="https://github.com/neonlightzz/tinkerv2" target="_blank" rel="noopener noreferrer">FPV Goggles V2</a> 单机已收模拟。另一款眼镜 Goggles 2 有 <a href="https://halo.racecopter.io/analog.html" target="_blank" rel="noopener noreferrer">HaloOS 实飞记录</a></td>
+<td>Goggles 2 的 <a href="https://github.com/tinkerglass-org/tinkerglass/pull/382" target="_blank" rel="noopener noreferrer">TinkerGlass 移植 #382</a> 尚未出图</td>
 </tr>
 <tr>
 <td>第三方遥控器控制 DJI</td>
@@ -61,6 +61,40 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="haloos-和-visor-能用在哪些眼镜上">HaloOS 和 Visor 能用在哪些眼镜上？</h2>
+<p><a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?software=HaloOS&amp;software=Visor&amp;view=grid" target="_blank" rel="noopener noreferrer">按机型对比两套方案</a>。12 月 31 日补录既有测试，以下结果与 TinkerGlass 的移植进度分开核对。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>眼镜与方案</th>
+<th>5.8 GHz 模拟直收</th>
+<th>证据范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goggles 2 · HaloOS</td>
+<td><a href="https://halo.racecopter.io/analog.html" target="_blank" rel="noopener noreferrer">项目组有 NTSC 实飞记录</a></td>
+<td>R5、R8、F2 频道。实飞构建号未注明，<a href="https://halo.racecopter.io/installer.html" target="_blank" rel="noopener noreferrer">安装器</a>核对时显示 0.9.200</td>
+</tr>
+<tr>
+<td>Goggles Integra · HaloOS</td>
+<td><a href="https://halo.racecopter.io/analog.html" target="_blank" rel="noopener noreferrer">测试版真机收到 NTSC 和 PAL</a></td>
+<td>项目组确认出图与扫频，未确认实飞。需单独核对测试资格</td>
+</tr>
+<tr>
+<td>Goggles 3 · Visor</td>
+<td><a href="https://oscarliang.com/dji-goggles-3-visor-analog-review/" target="_blank" rel="noopener noreferrer">Analog VRX 有独立实飞评测</a></td>
+<td><a href="https://visor.technology/#wiki/getting-started/installing-visor" target="_blank" rel="noopener noreferrer">官方清单</a>列原厂 01.00.1600。<a href="https://visor.technology/#market" target="_blank" rel="noopener noreferrer">插件单独付费</a>，早期评测有录像卡顿</td>
+</tr>
+<tr>
+<td>Goggles N3 · Visor</td>
+<td><a href="https://oscarliang.com/dji-goggles-mods/" target="_blank" rel="noopener noreferrer">12 月 29 日对照表列为开发中</a></td>
+<td>官网未列该机型，未核到公开包或实飞记录</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>其他接收路径</strong>　HaloOS 的 <a href="https://halo.racecopter.io/dji-neo.html" target="_blank" rel="noopener noreferrer">Neo 实时画面</a>依赖 G2 的蓝牙和 Wi-Fi，Integra 不具备这条路径。<a href="https://halo.racecopter.io/hdmi-in.html" target="_blank" rel="noopener noreferrer">Walksnail 与 HDZero 的演示</a>使用外部 HDMI 视频源和采集卡，不能据此判定眼镜可直接接收这两种无线图传。</p>
 <h2 id="哪些结果值得优先复测">哪些结果值得优先复测</h2>
 <ol type="1">
 <li><strong>弱信号下的恢复能力。</strong> <a href="https://github.com/apoorv1in/tinkerglass-mod-fpvos/pull/2#issuecomment-8183820832" target="_blank" rel="noopener noreferrer">N3 旧移植版配 Ascent Lite+</a> 出现过丢图和花屏。后续比较要保留双方版本、带宽、机载型号、断链时长与复现次数。</li>
