@@ -150,7 +150,7 @@
     "reception": "眼镜直收",
     "release": "实验分支",
     "status": "待验证",
-    "note": "有 P1 画面记录，但没有指明 AIO 板型。上游 0.1.0 只有 G3 包。",
+    "note": "原移植版只提到 P1，板型未注明。上游 0.2.0 Beta 1 已提供 N3 0900 包，仍未证实 P1 AIO 实飞。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md",
     "checked": "2026-12-31"
   },
@@ -166,7 +166,7 @@
     "reception": "眼镜直收",
     "release": "实验分支",
     "status": "实机验证",
-    "note": "一副 N3 配对后实时出图。未注明 P1 具体板型，尚未实测过热时能否停止发射。",
+    "note": "一副 N3 配对后实时出图，未注明 P1 板型。这轮未测过热停发，后续开发版的温控测试另列。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md",
     "checked": "2026-12-31"
   },
@@ -206,7 +206,13 @@
       "type": "机内计时",
       "result": "约 32 ms",
       "test": "0.9.1 文档中的真机测试记录，测试构建未单列。眼镜内部从相机采集计到面板显示，未经外部相机复核。1080p60、47 Mbps，17 分钟共 60,261 帧，常见 30–34 ms，最慢一帧 77 ms。720p100 另测 100 秒，约 34 ms。"
-    }
+    },
+    "reports": [
+      {
+        "title": "作者另称使用过三台 Moonlight，未说明对应版本",
+        "source": "https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles N3",
@@ -284,7 +290,7 @@
     "reception": "眼镜直收",
     "release": "实验分支",
     "status": "实测异常",
-    "note": "只针对本次 TinkerGlass 移植，采样与触控已有进展，增益控制未完成，同步率为 0%。",
+    "note": "本提案初版报告近距离同步率为 0%。随后更新了设备启动和错误提示，仍缺持续接收画面的复测。",
     "source": "https://github.com/tinkerglass-org/tinkerglass/pull/382",
     "checked": "2026-12-31"
   },
@@ -353,7 +359,7 @@
     "reception": "眼镜直收",
     "release": "插件稳定版 · 社区记录",
     "status": "项目支持",
-    "note": "DJI 原厂 01.00.1600 是 Visor 官网列出的 G3 固件要求。12 月 28 日 IntoFPV 转述 Analog VRX 0.3.130 已转稳定版。未核到当前稳定通道的 Core 版本或这套组合的连续实飞记录。",
+    "note": "DJI 原厂 01.00.1600 是 Visor 官网列出的 G3 固件要求。12 月 28 日 IntoFPV 转述 Analog VRX 0.3.130 已转稳定版。未核到当前稳定通道的 Core 版本或这套组合的连续实飞记录。另有飞手报告该插件版本的室内外试飞，未披露固件与 Core，单独列出。",
     "source": "https://intofpv.com/t-dji-goggles-3-on-analog?pid=248320#pid248320",
     "checked": "2026-12-31",
     "reports": [
@@ -1790,5 +1796,150 @@
         "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/101"
       }
     ]
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "mod": "fpvOS",
+    "build": "0.2.0-beta.1",
+    "air": "P1（未分型）",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "上游预发布",
+    "status": "项目支持",
+    "note": "预发布包要求 TinkerGlass 高于 0.4.0。包内版本仍显示 0.1.0。下载包本身待实机复测，40 MHz 可能短暂断图。未确认 P1 板型。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1",
+    "checked": "2026-12-31",
+    "highlight": "最新发布",
+    "reports": [
+      {
+        "title": "版本标注修订晚于本次发包",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/29"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.1600",
+    "mod": "fpvOS",
+    "build": "0.2.0-beta.1",
+    "air": "P1（未分型）",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "上游预发布",
+    "status": "项目支持",
+    "note": "预发布包要求 TinkerGlass 高于 0.4.0。包内版本仍显示 0.1.0。下载包本身待实机复测，40 MHz 可能短暂断图。未确认 P1 板型。作者称旧版 0.1.0 的过热停发功能失效，0.2.0 Beta 已修复。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1",
+    "checked": "2026-12-31",
+    "highlight": "最新发布",
+    "reports": [
+      {
+        "title": "版本标注修订晚于本次发包",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/29"
+      },
+      {
+        "title": "作者对旧版温控失效的说明",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "mod": "fpvOS",
+    "build": "PR #25",
+    "air": "P1（未分型）",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "开发版实测",
+    "status": "实机验证",
+    "note": "一副 N3 配 P1，板型未知。在 2–3 米内移动天空端，59 秒切换天线 7 次，未漏应答。另一轮 59 秒，最高 78 °C，3,582 帧中报告 3 次解码错误。另测降低保护阈值后停止发射，未触及原设阈值。没有实飞记录。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25",
+    "checked": "2026-12-31",
+    "reports": [
+      {
+        "title": "温控与天线测试分轮记录",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/docs/n3.md#L19-L39"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.1600",
+    "mod": "fpvOS",
+    "build": "eeca131",
+    "air": "P1（未分型）",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "自编译",
+    "status": "实机验证",
+    "note": "原报告人复测，温度读数恢复正常，Air65 II HD P1 恢复出图。没有明确板卡修订、连续时长和实飞数据。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414",
+    "checked": "2026-12-31",
+    "softwareVersion": "0.5.0-dev-225afd69-6fc60d58"
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.1600",
+    "mod": "fpvOS",
+    "build": "eeca131",
+    "air": "Caddx Nexus X5",
+    "airFirmware": "fpvOS 2026.12.beta2",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "自编译",
+    "status": "实测异常",
+    "note": "一位用户报告下行信号满格，但配对未完成且无视频。未核实新包是否复现，不外推到 Ascent GT Pro。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26",
+    "checked": "2026-12-31",
+    "softwareVersion": "0.5.0-dev-225afd6"
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "Visor",
+    "firmware": "未注明",
+    "mod": "Analog VRX",
+    "build": "0.3.130",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "飞手自报版本",
+    "status": "实飞记录",
+    "note": "12 月 28 日 IntoFPV #82。Fusion 模式室内和室外试飞，部分位置仍有多径干扰。Core、原厂固件、连续时长和延迟未披露。",
+    "source": "https://intofpv.com/t-dji-goggles-3-on-analog?pid=248321#pid248321",
+    "checked": "2026-12-31",
+    "stability": "独立试飞"
+  },
+  {
+    "hardware": "RTL8812BU",
+    "software": "fpvDROID",
+    "firmware": "OnePlus 7 Pro · Android 12",
+    "mod": null,
+    "build": "未注明",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "网卡接收",
+    "release": "评测版本未注明",
+    "status": "实飞记录",
+    "note": "Oscar Liang 12 月 19 日发表的评测。TP-Link Archer T3U Plus 经 USB 3 OTG 连接安卓手机，室内实飞。没有连续时长与掉帧统计。",
+    "source": "https://oscarliang.com/analog-android-phone-fpvdroid/",
+    "checked": "2026-12-31",
+    "stability": "独立试飞",
+    "latency": {
+      "type": "端到端",
+      "result": "90 Hz 12–20 ms，60 Hz 16–28 ms",
+      "test": "同一台手机分别以 90 Hz 和 60 Hz 测量镜头至屏幕的延迟。未给出应用版本、样本数或 P95。"
+    }
   }
 ]

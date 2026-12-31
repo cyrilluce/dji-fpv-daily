@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026-12-31 日报 · FPV 日报</title><meta name="description" content="N3 新增电脑投屏。1500 固件可在电脑和眼镜之间双向传画，模拟用 0.11.0。0900 用模拟 0.10.0，OpenOFDM 的 N3 版 HDZero 插件仍只匹配 0900。">
+<title>2026-12-31 日报 · FPV 日报</title><meta name="description" content="N3 首发 fpvOS 测试包。0.2.0 Beta 1 对应 N3 0900 和 G3 1600，插件页仍显示 0.1.0。旧包 0.1.0 过热停发失效。">
 <link rel="canonical" href="https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/"><meta property="og:title" content="2026-12-31 日报 · FPV 日报">
-<meta property="og:description" content="N3 新增电脑投屏。1500 固件可在电脑和眼镜之间双向传画，模拟用 0.11.0。0900 用模拟 0.10.0，OpenOFDM 的 N3 版 HDZero 插件仍只匹配 0900。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/">
+<meta property="og:description" content="N3 首发 fpvOS 测试包。0.2.0 Beta 1 对应 N3 0900 和 G3 1600，插件页仍显示 0.1.0。旧包 0.1.0 过热停发失效。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/">
 <link rel="icon" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../assets/theme.css?v=7282a26ae59d"><link rel="stylesheet" href="../../assets/site.css?v=4f6a9e563674">
 <link rel="alternate" type="application/rss+xml" href="../../feed.xml" title="FPV 日报">
@@ -14,28 +14,30 @@
 <a href="https://github.com/cyrilluce/dji-fpv-daily" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.8-1-2.3 4.8-.6 6.8-2.6 6.8-6.4 0-1.6-.6-2.7-1.6-3.7.3-1 .4-2.5-.2-3.6-1.4.1-2.8.7-4 1.6a14 14 0 0 0-6 0C8 2.8 6.4 2 5 2c-.5 1.2-.5 2.6-.1 3.6C3.8 6.7 3.3 8 3.3 9.4c0 3.6 1.8 5.6 6.6 6.3-.6.5-.9 1.2-.9 2.5"/></svg>GitHub</a></div></div></header>
 <main class="wrap"><article class="paper long"><div class="stamp"><a href="../../archive/">← 日报归档</a>　 /　2026-12-31</div>
 <h1>DJI 眼镜与开放 FPV 日报</h1><div class="actions"><button class="btn" data-copy="brief-text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>复制群聊速览</button><a class="btn primary" href="../../matrix/">查兼容矩阵 →</a><a href="#sources">查看来源 ↓</a></div>
-<textarea hidden id="brief-text">【DJI 眼镜与开放 FPV 速览】2026.12.31｜截至北京时间 14:35
+<textarea hidden id="brief-text">【DJI 眼镜与开放 FPV 速览】2026.12.31｜截至北京时间 19:16
 
-① N3 新增电脑投屏。1500 固件可在电脑和眼镜之间双向传画，模拟用 0.11.0。0900 用模拟 0.10.0，OpenOFDM 的 N3 版 HDZero 插件仍只匹配 0900。
+① N3 首发 fpvOS 测试包。0.2.0 Beta 1 对应 N3 0900 和 G3 1600，插件页仍显示 0.1.0。旧包 0.1.0 过热停发失效。
 
-② G3 直收 Walksnail Moonlight。作者近距离测试了 19 分钟，期间没断链，尚未实飞。open-avatar 和 fpvOS 已能共装，需要切换使用。
+② N3 配 P1。59 秒切换天线 7 次，未漏应答。另一轮有 3 次解码错误。P1 板型未知，发布包待复测。
 
-③ P1 AIO 配 G3 已有短飞记录。N3 实验版能收 P1，但没确认具体板型，上游还没发 N3 包。
+③ G3 温度误报有复测。自编译后 P1 恢复出图。另有用户反馈，G3 配 Nexus X5 满格却黑屏。
 
-④ FPV Goggles V2 已用内置射频收到模拟画面。名字相近的 Goggles 2 也有 TinkerGlass 移植提案，这次还没出图。
+④ N3 1500 支持双向投屏。模拟用 0.11.0。0900 用模拟 0.10.0，另有 HDZero 和 fpvOS 包。
 
-⑤ fpvDROID 网卡收模拟，Pixel 9a 的分条绘制测试省了 2 毫秒。只测了采样到绘制这段，改动还没合并。
+⑤ G3 直收 Walksnail。Moonlight 近距离测试 19 分钟未断链，仍缺实飞。
+
+⑥ 网卡收模拟。此前实测 fpvDROID 配一加 7 Pro，90 Hz 端到端延迟 12–20 ms，60 Hz 为 16–28 ms。应用版号未注明。
 
 详报与兼容表 https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/</textarea>
-<h2 id="brief">本期速览</h2><ol><li id="item-1">N3 新增电脑投屏。1500 固件可在电脑和眼镜之间双向传画，模拟用 0.11.0。0900 用模拟 0.10.0，OpenOFDM 的 N3 版 HDZero 插件仍只匹配 0900。</li><li id="item-2">G3 直收 Walksnail Moonlight。作者近距离测试了 19 分钟，期间没断链，尚未实飞。open-avatar 和 fpvOS 已能共装，需要切换使用。</li><li id="item-3">P1 AIO 配 G3 已有短飞记录。N3 实验版能收 P1，但没确认具体板型，上游还没发 N3 包。</li><li id="item-4">FPV Goggles V2 已用内置射频收到模拟画面。名字相近的 Goggles 2 也有 TinkerGlass 移植提案，这次还没出图。</li><li id="item-5">fpvDROID 网卡收模拟，Pixel 9a 的分条绘制测试省了 2 毫秒。只测了采样到绘制这段，改动还没合并。</li></ol>
-<p>第 001 期 · 2026 年 12 月 31 日 · 北京时间 00:00 至 14:35</p>
+<h2 id="brief">本期速览</h2><ol><li id="item-1">N3 首发 fpvOS 测试包。0.2.0 Beta 1 对应 N3 0900 和 G3 1600，插件页仍显示 0.1.0。旧包 0.1.0 过热停发失效。</li><li id="item-2">N3 配 P1。59 秒切换天线 7 次，未漏应答。另一轮有 3 次解码错误。P1 板型未知，发布包待复测。</li><li id="item-3">G3 温度误报有复测。自编译后 P1 恢复出图。另有用户反馈，G3 配 Nexus X5 满格却黑屏。</li><li id="item-4">N3 1500 支持双向投屏。模拟用 0.11.0。0900 用模拟 0.10.0，另有 HDZero 和 fpvOS 包。</li><li id="item-5">G3 直收 Walksnail。Moonlight 近距离测试 19 分钟未断链，仍缺实飞。</li><li id="item-6">网卡收模拟。此前实测 fpvDROID 配一加 7 Pro，90 Hz 端到端延迟 12–20 ms，60 Hz 为 16–28 ms。应用版号未注明。</li></ol>
+<p>第 001 期 · 2026 年 12 月 31 日 · 北京时间 00:00 至 19:16</p>
 <blockquote>
-<p><strong>先看版本，再看实测。</strong> 表里的版本号表示有对应发布包。实机验证、短飞和长航时实飞分开记录。文中保留此前的实测，供对照今天的变化。</p>
+<p><strong>19:16 更新</strong>　<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">fpvOS 0.2.0 Beta 1</a> 已提供 N3 0900 和 G3 1600 两个包。14:35 初版提到的“上游尚未发 N3 包”已过时。下载包仍待实机复测，N3 配 P1 AIO 仍缺明确板型的实飞证据。</p>
 </blockquote>
 <h2 id="01-眼镜与插件">01　眼镜与插件</h2>
 <h3 id="n3-与-g3-插件速查">N3 与 G3 插件速查</h3>
-<p><strong>怎么选</strong>　需要连接电脑玩模拟器或向电脑投屏，1500 已有对应插件。要用 OpenOFDM 收 HDZero，目前目录里的 N3 包只匹配 0900。两版都能收模拟图传。</p>
-<p>凌晨 02:46，<a href="https://github.com/tinkerglass-org/tinkerglass/pull/358" target="_blank" rel="noopener noreferrer">TinkerGlass 合入 N3 新固件适配</a>。截至截稿，新固件仍需<a href="https://dev.tinkerglass.org/app/" target="_blank" rel="noopener noreferrer">开发站</a>。下表按<a href="https://api.tinkerglass.org/repos" target="_blank" rel="noopener noreferrer">插件目录</a>列出各机型对应的发布包。“未列”表示目录中未找到匹配包，开发分支另计。</p>
+<p><strong>怎么选</strong>　需要连接电脑玩模拟器或向电脑投屏，1500 已有对应插件。需要直收 HDZero 或 fpvOS，已核到的 N3 包均对应 0900。两版都能收模拟图传。</p>
+<p>凌晨 02:46，<a href="https://github.com/tinkerglass-org/tinkerglass/pull/358" target="_blank" rel="noopener noreferrer">TinkerGlass 合入 N3 新固件适配</a>。截至截稿，新固件仍需<a href="https://dev.tinkerglass.org/app/" target="_blank" rel="noopener noreferrer">开发站</a>。下表对照<a href="https://api.tinkerglass.org/repos" target="_blank" rel="noopener noreferrer">插件目录</a>和上游发布页。“未列”表示未找到匹配包。fpvOS 的预发布包在 GitHub 单列，目录仍只列 G3 0.1.0。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -77,10 +79,10 @@
 <td>1.0.0</td>
 </tr>
 <tr>
-<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases" target="_blank" rel="noopener noreferrer">fpvOS</a> · 数字接收</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">fpvOS</a> · 数字接收</td>
+<td>0.2.0 Beta 1</td>
 <td>未列</td>
-<td>未列</td>
-<td>0.1.0</td>
+<td>0.2.0 Beta 1</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Rockthecasbahh/open-avatar/releases/tag/v0.9.1" target="_blank" rel="noopener noreferrer">open-avatar</a> · Walksnail</td>
@@ -102,11 +104,26 @@
 <h3 id="两款名字相近的老眼镜进展差在哪">两款名字相近的老眼镜，进展差在哪？</h3>
 <ul>
 <li><strong>FPV Goggles V2 已有画面。</strong> <a href="https://github.com/neonlightzz/tinkerv2/blob/ce412f2165f22112d221c5f83512b9082b19fc9b/README.md" target="_blank" rel="noopener noreferrer">Tinker V2</a> 首次公开，依托 WTFOS，在一副 01.00.0607 眼镜上用内置射频接收模拟图传。项目报告 PAL 约 20–23 帧/秒，NTSC 约 26–28 帧/秒。仍是早期单机测试。</li>
-<li><strong>Goggles 2 的这条移植还没出图。</strong> 12:42 提交的 <a href="https://github.com/tinkerglass-org/tinkerglass/pull/382" target="_blank" rel="noopener noreferrer">TinkerGlass #382</a> 已实现采样、显示和触控，但增益控制尚未完成，近距离测试同步率仍为 0%。此结论只针对该提案。</li>
+<li><strong>Goggles 2 的移植仍在测试。</strong> 12:42 提交的 <a href="https://github.com/tinkerglass-org/tinkerglass/pull/382" target="_blank" rel="noopener noreferrer">TinkerGlass #382</a> 初版报告近距离同步率为 0%。下午又更新了设备启动和错误提示，尚未核到持续接收画面的新测试。此结论只针对该提案。</li>
 </ul>
 <p><strong>15:45 补充核对 · 既有方案</strong>　<a href="https://halo.racecopter.io/analog.html" target="_blank" rel="noopener noreferrer">HaloOS 项目组</a>在 Goggles 2 上有 NTSC 模拟实飞记录，在 Integra 测试版上已收到 NTSC 和 PAL 画面。Goggles 3 的付费插件 Visor Analog VRX 已有<a href="https://oscarliang.com/dji-goggles-3-visor-analog-review/" target="_blank" rel="noopener noreferrer">独立实飞评测</a>，<a href="https://visor.technology/#wiki/getting-started/installing-visor" target="_blank" rel="noopener noreferrer">Visor 支持清单</a>列出原厂 01.00.1600。<a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?software=HaloOS&amp;software=Visor&amp;view=grid" target="_blank" rel="noopener noreferrer">查看分机型对照</a>。</p>
+<p><strong>G3 模拟实飞补录</strong>　<a href="https://intofpv.com/t-dji-goggles-3-on-analog?pid=248321#pid248321" target="_blank" rel="noopener noreferrer">12 月 28 日，一名飞手报告</a>使用 Visor Analog VRX 0.3.130 的 Fusion 模式在室内和室外实飞，部分位置仍有多径干扰。未披露 Core、原厂固件、架次与时长。<a href="https://www.fpvknowitall.com/visor-vs-tinkerglass-dji-goggles-3/" target="_blank" rel="noopener noreferrer">两款插件此前的同场对照</a>比较的是 TinkerGlass Analog 0.6.0 和 Visor Analog VRX 0.3.127，首像素均值相差 0.98 ms。未查到 0.11.0 与 0.3.130 的同场重测。</p>
+<p><strong>18:02–18:03 · 插件管理界面提案</strong>　TinkerGlass 提交了<a href="https://github.com/tinkerglass-org/tinkerglass/pull/388" target="_blank" rel="noopener noreferrer">选择版本</a>、<a href="https://github.com/tinkerglass-org/tinkerglass/pull/389" target="_blank" rel="noopener noreferrer">提示依赖与冲突</a>和<a href="https://github.com/tinkerglass-org/tinkerglass/pull/392" target="_blank" rel="noopener noreferrer">跳过出错插件后重试</a>等草案，截稿时尚未合入。</p>
 <hr />
 <h2 id="02-数字图传与地面站">02　数字图传与地面站</h2>
+<h3 id="fpvos-首次同时发布-n3-和-g3-测试包">fpvOS 首次同时发布 N3 和 G3 测试包</h3>
+<p>16:47 发布的 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">0.2.0 Beta 1</a> 要求 TinkerGlass 高于 0.4.0。截稿时<a href="https://tinkerglass.org/app/" target="_blank" rel="noopener noreferrer">正式站</a>仍为 0.4.0，<a href="https://dev.tinkerglass.org/app/" target="_blank" rel="noopener noreferrer">开发站</a>显示 0.5.0-dev-225afd69。N3 包对应 01.00.0900，G3 包对应 01.00.1600。</p>
+<p><strong>旧版温控提醒</strong>　<a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298" target="_blank" rel="noopener noreferrer">作者在 17:59 说明</a>，旧版 0.1.0 的温度读数不刷新，导致过热停发功能失效。作者称 0.2.0 Beta 已修复。下面分开列出温度误报、保护动作和实际飞行的证据。</p>
+<p><strong>为什么下了 0.2.0 还看到 0.1.0？</strong> 16:47 的 Beta 1 来自 <code>9180540</code>，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/mod.json" target="_blank" rel="noopener noreferrer">包对应的版本字段</a>仍是 0.1.0。17:29 才<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/29" target="_blank" rel="noopener noreferrer">在主分支改成 0.2.0</a>。核对时请看下载文件名和发布标签。</p>
+<h3 id="哪些已经测过">哪些已经测过</h3>
+<ul>
+<li><strong>N3 + P1 的链路。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25" target="_blank" rel="noopener noreferrer">12 月 31 日真机测试</a>使用一副 N3，测试者在距眼镜 2–3 米处移动 P1，59 秒切换天线 7 次，未漏应答。另一轮双天线高功率测试同样持续 59 秒，最高 78 °C，3,582 帧中有 3 次解码错误。两轮分开记录。自动选天线与自动功率同时启用仍缺真机复测，P1 未注明板型。</li>
+<li><strong>N3 过热时会不会停发？</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/docs/n3.md#L19-L39" target="_blank" rel="noopener noreferrer">测试记录</a>显示，人为降低保护阈值后约 15 秒停止发射，再过约 1 秒画面停止。正常阈值没有触发，冷却后恢复画面的时长也未给出。</li>
+<li><strong>G3 + Air65 II HD P1。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414" target="_blank" rel="noopener noreferrer">原报告人在 17:32 回报</a>，G3 1600 自编译 <code>eeca131</code> 后传感器读数恢复正常，fpvOS 画面恢复。只确认该用户这套设备，没给出架次或连续时长。</li>
+<li><strong>G3 + Caddx Nexus X5。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26" target="_blank" rel="noopener noreferrer">16:22 的新故障报告</a>使用眼镜插件 <code>eeca131</code> 和天空端 fpvOS 2026.12.beta2。信号满格，配对未完成，无视频。该反馈只适用于这套配置，Ascent GT Pro 仍需单独测试。</li>
+<li><strong>模拟切换。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/28" target="_blank" rel="noopener noreferrer">17:11 合入的修复</a>允许从 Analog 切到 fpvOS，省去先切 O4 的步骤。只在 N3 搭配 Analog 0.9.0 上验证。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/22#issuecomment-8249659235" target="_blank" rel="noopener noreferrer">维护者说明</a>会在下一版 Beta 提供。另据 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/dfc9c6e43106c15359064210f0d78ef0e6fe4cbb/docs/n3.md#L41-L49" target="_blank" rel="noopener noreferrer">N3 测试文档</a>，N3 已复测解锁自动录像，菜单内 OSD 重复显示的问题也已修复。</li>
+</ul>
+<p><strong>旧实飞记录提醒。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/dfc9c6e43106c15359064210f0d78ef0e6fe4cbb/docs/status.md#L185-L186" target="_blank" rel="noopener noreferrer">12 月 29 日 G3 试飞</a>在 33 秒内出现 6 次画面中断，每次 47–63 ms，都发生在 40 MHz。缺同条件 20 MHz 对照。这是中断时长，不能当作端到端延迟。新包仍默认最高 20 MHz，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">发布说明</a>也保留了画面冻结和分条模式曾导致眼镜重启的警告。</p>
 <h3 id="g3-直收-walksnail近距离测试-19-分钟未断链">G3 直收 Walksnail，近距离测试 19 分钟未断链</h3>
 <p>今天 <a href="https://github.com/Rockthecasbahh/open-avatar/compare/v0.8.1...v0.9.1" target="_blank" rel="noopener noreferrer">open-avatar 连发三个版本</a>。05:11 发布的 0.8.8 改进断链重连，08:06 的 0.9.0 加入眼镜与天空端录像、无线芯片温度监测，09:28 的 0.9.1 允许和 fpvOS 共装。<strong>两种插件共用一套射频，同一时间只能运行一种。</strong></p>
 <div class="scroll"><table>
@@ -130,7 +147,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>两次测试的数据均来自<a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">作者的真机测试记录</a>。相距数米，尚无外部相机复测或实飞记录。其他 Walksnail 天空端和 N3 仍待验证。</p>
+<p>两次测试的数据均来自<a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">作者的真机测试记录</a>。相距数米，尚无外部相机复测或实飞记录。文档记录了两台 Moonlight，<a href="https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/" target="_blank" rel="noopener noreferrer">作者今天另提到用过三台</a>，没有列出其他板型。另一个 <a href="https://github.com/wdunn001/g3-walksnail/blob/0a3dd5aaa4ef/README.md" target="_blank" rel="noopener noreferrer">g3-walksnail</a> 尚未实现实时画面。</p>
 <h3 id="p1-与-ascent-到哪一步了">P1 与 Ascent 到哪一步了？</h3>
 <p><strong>P1 AIO 目前哪套有实飞记录？</strong> G3 有几次短飞，N3 的 P1 出图记录未注明板型。表中机载端均运行 fpvOS，不能据此判断原厂天空端的兼容性。</p>
 <div class="scroll"><table>
@@ -148,7 +165,7 @@
 <td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md" target="_blank" rel="noopener noreferrer">作者完成几次短飞</a>，长航时和距离待测</td>
 </tr>
 <tr>
-<td>N3 · 0900 实验版</td>
+<td>N3 · 0900 开发版实测</td>
 <td>P1，具体板型未注明</td>
 <td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md" target="_blank" rel="noopener noreferrer">已有实时画面</a>，暂无明确点名 AIO 的可靠实飞记录</td>
 </tr>
@@ -169,13 +186,14 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="代码已合入哪些还要等发布">代码已合入，哪些还要等发布？</h3>
+<h3 id="其他项目进展">其他项目进展</h3>
 <ul>
-<li><strong>09:16–09:17 · DJI 眼镜端 fpvOS 插件</strong>　<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/23" target="_blank" rel="noopener noreferrer">温度校准</a>和 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/24" target="_blank" rel="noopener noreferrer">40 MHz 高速档</a>先后合入。高速档只对均衡和画质模式开放。上游仍只发布 G3 0.1.0，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8240055823" target="_blank" rel="noopener noreferrer">温度误报</a>待用户复测，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/19" target="_blank" rel="noopener noreferrer">N3 过热停发</a>也缺真机验证。</li>
+<li><strong>09:16–09:17 · DJI 眼镜端 fpvOS 插件</strong>　<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/23" target="_blank" rel="noopener noreferrer">温度校准</a>和 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/24" target="_blank" rel="noopener noreferrer">40 MHz 高速档</a>先后合入。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">本轮预发布</a>已收录两项修改，高速档仅向均衡和画质模式开放。</li>
 <li><strong>10:08 · HDZero</strong>　<a href="https://github.com/OpenOFDM/openofdm/pull/37" target="_blank" rel="noopener noreferrer">OpenOFDM #37</a> 进入开发分支。构建与测试通过，作者明确说还没用实机复测，暂时无法判断丢图或延迟是否改善。</li>
 <li><strong>14:05 · P1 恢复工具</strong>　<a href="https://github.com/gehee/fpvOS_companion/pull/6" target="_blank" rel="noopener noreferrer">Companion #6</a> 修复通过部分 USB 集线器识别失败的问题。P1 Air 验证了上传和校验，VRX Nano 越过原报错。未覆盖 P1 AIO。</li>
+<li><strong>14:40–14:47 · HGLRC Draco。</strong> <a href="https://github.com/gehee/fpvOS/pull/78#issuecomment-8246682593" target="_blank" rel="noopener noreferrer">fpvOS #78</a>的安装器修改待真机验证，维护者请 <a href="https://github.com/gehee/fpvOS_companion/pull/7#issuecomment-8246818049" target="_blank" rel="noopener noreferrer">Companion #7</a> 暂缓。不能据此标为六种原厂版本都已验证。</li>
+<li><strong>新增关注对象。</strong> <a href="https://github.com/perico85/g3-fusion/blob/7cbab6dae9a2/README.md" target="_blank" rel="noopener noreferrer">G3 Fusion</a> 是独立整合项目，其 fpvOS 插件标为 G3、0.1.1，和今天上游的双机型包分开追踪。</li>
 </ul>
-<p><strong>接下来要看</strong>　<a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8244431457" target="_blank" rel="noopener noreferrer">TinkerGlass 插件审核讨论</a>中，维护者今天询问了眼镜主动发射的硬件风险。讨论仍在进行。插件进入目录和完成审核是两件事。</p>
 <hr />
 <h2 id="03-网卡接收与实测">03　网卡接收与实测</h2>
 <h3 id="fpvdroid-在一台手机上省下了-2-毫秒">fpvDROID 在一台手机上省下了 2 毫秒</h3>
@@ -218,6 +236,11 @@
 </table></div>
 <p>测试条件为 Android 17、NTSC、20 MS/s、120 Hz，关闭垂直同步。第 99 百分位表示约 99% 的样本耗时不超过该值。数据只覆盖接收和绘制的一段，不能拿来和镜头到屏幕的总延迟排名。</p>
 <p><strong>8 行不一定适合所有手机。</strong> 作者发现约四分之一的情况下要合并绘制，较慢的手机未必能省下同样的时间。提案尚未合并，默认值保留 32 行。</p>
+<p><strong>补录 12 月 19 日发布的手机实飞评测。</strong> <a href="https://oscarliang.com/analog-android-phone-fpvdroid/" target="_blank" rel="noopener noreferrer">Oscar Liang</a>使用 TP-Link Archer T3U Plus、USB 3 OTG、一加 7 Pro 和 Android 12 收 5.8 GHz 模拟，有室内飞行体验。端到端延迟在屏幕 90 Hz 时为 <strong>12–20 ms</strong>，60 Hz 时为 <strong>16–28 ms</strong>。应用版本、样本数和分位值未注明。</p>
+<ul>
+<li><strong>17:06 · 网卡驱动。</strong> <a href="https://github.com/snokvist/waybeam-sdr/pull/137" target="_blank" rel="noopener noreferrer">waybeam-sdr #137</a>合入 RTL8812BU 的 USB 端口复位识别，新增 Buffalo WI-U3-866DHP 与 ASUS USB-AC58 设备识别。已有网卡的连续 6 次快速复位测试中记录到 2 次丢数。新加的两款与手机都还没做这轮测试。</li>
+<li><strong>18:31 · 启动耗时。</strong> <a href="https://github.com/OpenIPC/devourer/pull/698" target="_blank" rel="noopener noreferrer">devourer #698</a> 报告一块 RTL8812BU 的启动时间从 1.50 秒降到 1.23 秒。改动仍是提案，数字只描述设备启动。</li>
+</ul>
 <h3 id="网卡与独立接收器能收到哪些图传">网卡与独立接收器能收到哪些图传？</h3>
 <p><strong>手机接网卡能直接收 P1 AIO 吗？</strong> 公开测试只写了 fpvOS 天空端，尚未指明 P1 AIO。下表把已发布功能和开发分支分开列。</p>
 <div class="scroll"><table>
@@ -251,17 +274,23 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="两个容易误读的数字">两个容易误读的数字</h3>
+<h3 id="三组容易误读的数字">三组容易误读的数字</h3>
 <ul>
-<li><strong>N3 比 VR04 慢 32.3 ms？</strong> <a href="https://www.reddit.com/r/fpv/comments/1ys3k06/dji_goggles_n3_analog_with_openn3display_v063_mod/" target="_blank" rel="noopener noreferrer">此前的同场对照</a>用 240 fps 拍摄两副眼镜，309 对样本，50% 阈值下差值为 32.3 ± 6.1 ms。测试用的是 OpenN3Display 0.6.3，不能套到今天的 TinkerGlass。</li>
-<li><strong>HDZero 平均快了 0.84 ms？</strong> <a href="https://github.com/OpenOFDM/openofdm/issues/9#issuecomment-8245506448" target="_blank" rel="noopener noreferrer">今天的模拟结果</a>中，传输块从 32 缩至 8 个符号，平均等待缩短，第 99.9 百分位却从 5.8 升至 8.7 ms。还需要真机对照。</li>
+<li><p><strong>G3 收 HDZero 只要 3 ms？</strong> 补录<a href="https://www.reddit.com/r/fpv/comments/1yufxo0/openofdm_on_goggles_3_3314_ms_glasstoglass/" target="_blank" rel="noopener noreferrer">开发者光电二极管测试</a>，720p60，正文给出首次亮度变化 3.249 ms、半亮 7.69 ms、90% 亮度 12.42 ms。标题数字与正文有差异。低延迟实验代码未完整发布，数字只对应实验版本及各自亮度阈值。不能直接套用到 <a href="https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4" target="_blank" rel="noopener noreferrer">0.2.4</a>。</p></li>
+<li><p><strong>N3 比 VR04 慢 32.3 ms？</strong> <a href="https://www.reddit.com/r/fpv/comments/1ys3k06/dji_goggles_n3_analog_with_openn3display_v063_mod/" target="_blank" rel="noopener noreferrer">此前的同场对照</a>用 240 fps 拍摄两副眼镜，309 对样本，50% 阈值下差值为 32.3 ± 6.1 ms。测试用的是 OpenN3Display 0.6.3，不能套到今天的 TinkerGlass。</p></li>
+<li><p><strong>HDZero 平均快了 0.84 ms？</strong> <a href="https://github.com/OpenOFDM/openofdm/issues/9#issuecomment-8245506448" target="_blank" rel="noopener noreferrer">今天的模拟结果</a>中，传输块从 32 缩至 8 个符号，平均等待缩短，第 99.9 百分位却从 5.8 升至 8.7 ms。还需要真机对照。</p></li>
 </ul>
+<p><strong>OpenN3Display 0.7.1</strong>　<a href="https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1" target="_blank" rel="noopener noreferrer">修复版</a>仍缺明确版号的自然飞行复测。另一条<a href="https://github.com/nitinbngowda/OpenN3Display/issues/81#issuecomment-8217668701" target="_blank" rel="noopener noreferrer">弱信号黑屏反馈</a>未写版号，无法确认是否属于新版复发。</p>
 <h3 id="下期优先核对">下期优先核对</h3>
-<p>N3 的 fpvOS 安装包与 P1 AIO 实飞、G3 直收其他 Walksnail 天空端、fpvDROID 网卡直收的具体机型，以及 1500 固件上的 HDZero 支持。</p>
-<p>本期复核了 52 个 GitHub 仓库的公开动态，并补查插件目录与公开社区记录。时间均为北京时间。未读取私有群组，未自行实测设备。文中项目名、版本号和测试记录可点击查看来源。</p>
+<ol type="1">
+<li>核对 Beta 1 下载包在两款眼镜上的实机复测，尤其是 N3 配 P1 AIO 的板型、连续时长、飞行录像和恢复表现。</li>
+<li>看下一版是否包含模拟直切、修正的版本号，以及 G3 的复测结果。跟进 Nexus X5 的黑屏报告。</li>
+<li>查同条件下 20 与 40 MHz 的画面中断次数、持续时间，再看新版本延迟。补查其他 Walksnail 天空端和网卡新型号。</li>
+</ol>
+<p>本期检查了 52 个 GitHub 仓库，补查高活跃项目的评论、插件目录、官网、论坛和 Reddit，并在发布前复查至北京时间 19:16。未核到 X 上新版本同场延迟测试的原文。未读取私有群组，未自行实测设备。旧资料按原日期单独标注。</p>
 
 <h2 id="sources">当期事件与证据</h2>
-<p>2026-12-31 · 北京时间 00:00 至 14:35　｜　<a href="../../daily/2026-12-31/">技术详报</a> · <a href="../../daily/2026-12-31/#brief">可复制速览</a></p>
+<p>2026-12-31 · 北京时间 00:00 至 19:16　｜　<a href="../../daily/2026-12-31/">技术详报</a> · <a href="../../daily/2026-12-31/#brief">可复制速览</a></p>
 <p>时间按公开提交、合并、发布或评论记录，实验本身可能更早完成。仅列影响兼容性或验证结论的事件。不同时间发布的版本分别记录。</p>
 <div class="scroll"><table>
 <thead>
@@ -347,13 +376,72 @@
 <td>P1 地面端显示修复和 Companion 恢复工具修复先后合入</td>
 <td><a href="https://github.com/gehee/fpvOS/pull/77" target="_blank" rel="noopener noreferrer">显示 #77</a> · <a href="https://github.com/gehee/fpvOS_companion/pull/6" target="_blank" rel="noopener noreferrer">恢复 #6</a></td>
 </tr>
+<tr>
+<td>14:40 / 14:47</td>
+<td>Draco 安装器等待真机复测，Companion 暂缓合入</td>
+<td><a href="https://github.com/gehee/fpvOS/pull/78#issuecomment-8246682593" target="_blank" rel="noopener noreferrer">固件</a> · <a href="https://github.com/gehee/fpvOS_companion/pull/7#issuecomment-8246818049" target="_blank" rel="noopener noreferrer">工具</a></td>
+</tr>
+<tr>
+<td>16:22</td>
+<td>G3 与 Nexus X5 有信号却黑屏，测试构建为 eeca131</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26" target="_blank" rel="noopener noreferrer">故障报告</a></td>
+</tr>
+<tr>
+<td>16:26</td>
+<td>N3 自动选天线合入，公开 P1 应答、温度和解码记录</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a> · <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/docs/n3.md#L19-L39" target="_blank" rel="noopener noreferrer">温控测试</a></td>
+</tr>
+<tr>
+<td>16:47</td>
+<td>fpvOS 首次同时提供 N3 0900 和 G3 1600 的预发布包</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">0.2.0 Beta 1</a> · <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/mod.json" target="_blank" rel="noopener noreferrer">版本字段</a></td>
+</tr>
+<tr>
+<td>17:06</td>
+<td>waybeam-sdr 改进 USB 复位识别，新增两个网卡型号</td>
+<td><a href="https://github.com/snokvist/waybeam-sdr/pull/137" target="_blank" rel="noopener noreferrer">PR #137</a></td>
+</tr>
+<tr>
+<td>17:11</td>
+<td>模拟直切 fpvOS 合入，维护者说明随下一版提供</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/28" target="_blank" rel="noopener noreferrer">PR #28</a> · <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/22#issuecomment-8249659235" target="_blank" rel="noopener noreferrer">版本说明</a></td>
+</tr>
+<tr>
+<td>17:29</td>
+<td>fpvOS 主分支更正版本号，补充 N3 录像和 OSD 复测</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/29" target="_blank" rel="noopener noreferrer">PR #29</a></td>
+</tr>
+<tr>
+<td>17:32</td>
+<td>原报告人自编译后，G3 配 Air65 II HD P1 恢复出图</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414" target="_blank" rel="noopener noreferrer">复测</a></td>
+</tr>
+<tr>
+<td>17:59</td>
+<td>作者说明 fpvOS 旧版 0.1.0 过热停发功能失效</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298" target="_blank" rel="noopener noreferrer">作者回复</a></td>
+</tr>
+<tr>
+<td>18:03</td>
+<td>TinkerGlass 提交插件版本选择、依赖提示和失败重试草案</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass/pull/388" target="_blank" rel="noopener noreferrer">版本</a> · <a href="https://github.com/tinkerglass-org/tinkerglass/pull/389" target="_blank" rel="noopener noreferrer">依赖</a> · <a href="https://github.com/tinkerglass-org/tinkerglass/pull/392" target="_blank" rel="noopener noreferrer">重试</a></td>
+</tr>
+<tr>
+<td>18:31</td>
+<td>devourer 提交网卡启动提速方案，仍待合入</td>
+<td><a href="https://github.com/OpenIPC/devourer/pull/698" target="_blank" rel="noopener noreferrer">PR #698</a></td>
+</tr>
 </tbody>
 </table></div>
-<h3 id="1545-补核的既有资料">15:45 补核的既有资料</h3>
-<p>本节记录补核时间，实测日期与当日事件分开。</p>
+<h3 id="补核的社区资料">补核的社区资料</h3>
+<p>以下按原始记录区分发布时间与测试版本。</p>
 <ul>
 <li><strong>HaloOS</strong>　<a href="https://halo.racecopter.io/analog.html" target="_blank" rel="noopener noreferrer">内置模拟测试记录</a>区分 G2 的 NTSC 实飞与 Integra 测试版的两种制式出图。<a href="https://halo.racecopter.io/" target="_blank" rel="noopener noreferrer">官网</a>和<a href="https://halo.racecopter.io/installer.html" target="_blank" rel="noopener noreferrer">安装器</a>加载后显示 0.9.200，未确认实飞所用构建号。</li>
 <li><strong>Visor</strong>　<a href="https://visor.technology/#wiki/getting-started/installing-visor" target="_blank" rel="noopener noreferrer">官方兼容说明</a>与<a href="https://visor.technology/#market" target="_blank" rel="noopener noreferrer">插件市场</a>核对 G3 固件和 Analog VRX。<a href="https://oscarliang.com/dji-goggles-3-visor-analog-review/" target="_blank" rel="noopener noreferrer">Oscar Liang 实飞</a>记录早期 DVR 表现，<a href="https://oscarliang.com/dji-goggles-mods/" target="_blank" rel="noopener noreferrer">12 月 29 日对照表</a>另列 N3 开发线索。</li>
+<li><strong>Visor 飞手报告</strong>　<a href="https://intofpv.com/t-dji-goggles-3-on-analog?pid=248321#pid248321" target="_blank" rel="noopener noreferrer">12 月 28 日 Fusion 模式试飞</a>未注明 Core 版本。</li>
+<li><strong>fpvDROID</strong>　<a href="https://oscarliang.com/analog-android-phone-fpvdroid/" target="_blank" rel="noopener noreferrer">12 月 19 日一加 7 Pro 实飞和端到端测量</a>未注明应用版本。</li>
+<li><strong>Walksnail</strong>　<a href="https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/" target="_blank" rel="noopener noreferrer">open-avatar 作者在 Reddit 补充 Moonlight 样本数</a>，仍需其他型号验证。</li>
+<li><strong>OpenOFDM</strong>　<a href="https://www.reddit.com/r/fpv/comments/1yufxo0/openofdm_on_goggles_3_3314_ms_glasstoglass/" target="_blank" rel="noopener noreferrer">低延迟实验版光电测量</a>按屏幕亮度阈值分列。</li>
 </ul>
 
 </article></main>

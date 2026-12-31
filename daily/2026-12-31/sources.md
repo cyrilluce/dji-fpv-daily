@@ -1,6 +1,6 @@
 # 12 月 31 日公开动态
 
-2026-12-31 · 北京时间 00:00 至 14:35　｜　[技术详报](README.md) · [可复制速览](brief.txt)
+2026-12-31 · 北京时间 00:00 至 19:16　｜　[技术详报](README.md) · [可复制速览](brief.txt)
 
 时间按公开提交、合并、发布或评论记录，实验本身可能更早完成。仅列影响兼容性或验证结论的事件。不同时间发布的版本分别记录。
 
@@ -21,10 +21,25 @@
 | 12:42 | Goggles 2 适配提案报告同步率仍为 0% | [PR #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) |
 | 13:39 | OpenOFDM 补充传输块大小对平均与尾部延迟的模拟结果 | [讨论 #9](https://github.com/OpenOFDM/openofdm/issues/9#issuecomment-8245506448) |
 | 14:04 / 14:05 | P1 地面端显示修复和 Companion 恢复工具修复先后合入 | [显示 #77](https://github.com/gehee/fpvOS/pull/77) · [恢复 #6](https://github.com/gehee/fpvOS_companion/pull/6) |
+| 14:40 / 14:47 | Draco 安装器等待真机复测，Companion 暂缓合入 | [固件](https://github.com/gehee/fpvOS/pull/78#issuecomment-8246682593) · [工具](https://github.com/gehee/fpvOS_companion/pull/7#issuecomment-8246818049) |
+| 16:22 | G3 与 Nexus X5 有信号却黑屏，测试构建为 eeca131 | [故障报告](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26) |
+| 16:26 | N3 自动选天线合入，公开 P1 应答、温度和解码记录 | [PR #25](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25) · [温控测试](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/docs/n3.md#L19-L39) |
+| 16:47 | fpvOS 首次同时提供 N3 0900 和 G3 1600 的预发布包 | [0.2.0 Beta 1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1) · [版本字段](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/mod.json) |
+| 17:06 | waybeam-sdr 改进 USB 复位识别，新增两个网卡型号 | [PR #137](https://github.com/snokvist/waybeam-sdr/pull/137) |
+| 17:11 | 模拟直切 fpvOS 合入，维护者说明随下一版提供 | [PR #28](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/28) · [版本说明](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/22#issuecomment-8249659235) |
+| 17:29 | fpvOS 主分支更正版本号，补充 N3 录像和 OSD 复测 | [PR #29](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/29) |
+| 17:32 | 原报告人自编译后，G3 配 Air65 II HD P1 恢复出图 | [复测](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414) |
+| 17:59 | 作者说明 fpvOS 旧版 0.1.0 过热停发功能失效 | [作者回复](https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298) |
+| 18:03 | TinkerGlass 提交插件版本选择、依赖提示和失败重试草案 | [版本](https://github.com/tinkerglass-org/tinkerglass/pull/388) · [依赖](https://github.com/tinkerglass-org/tinkerglass/pull/389) · [重试](https://github.com/tinkerglass-org/tinkerglass/pull/392) |
+| 18:31 | devourer 提交网卡启动提速方案，仍待合入 | [PR #698](https://github.com/OpenIPC/devourer/pull/698) |
 
-### 15:45 补核的既有资料
+### 补核的社区资料
 
-本节记录补核时间，实测日期与当日事件分开。
+以下按原始记录区分发布时间与测试版本。
 
 - **HaloOS**　[内置模拟测试记录](https://halo.racecopter.io/analog.html)区分 G2 的 NTSC 实飞与 Integra 测试版的两种制式出图。[官网](https://halo.racecopter.io/)和[安装器](https://halo.racecopter.io/installer.html)加载后显示 0.9.200，未确认实飞所用构建号。
 - **Visor**　[官方兼容说明](https://visor.technology/#wiki/getting-started/installing-visor)与[插件市场](https://visor.technology/#market)核对 G3 固件和 Analog VRX。[Oscar Liang 实飞](https://oscarliang.com/dji-goggles-3-visor-analog-review/)记录早期 DVR 表现，[12 月 29 日对照表](https://oscarliang.com/dji-goggles-mods/)另列 N3 开发线索。
+- **Visor 飞手报告**　[12 月 28 日 Fusion 模式试飞](https://intofpv.com/t-dji-goggles-3-on-analog?pid=248321#pid248321)未注明 Core 版本。
+- **fpvDROID**　[12 月 19 日一加 7 Pro 实飞和端到端测量](https://oscarliang.com/analog-android-phone-fpvdroid/)未注明应用版本。
+- **Walksnail**　[open-avatar 作者在 Reddit 补充 Moonlight 样本数](https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/)，仍需其他型号验证。
+- **OpenOFDM**　[低延迟实验版光电测量](https://www.reddit.com/r/fpv/comments/1yufxo0/openofdm_on_goggles_3_3314_ms_glasstoglass/)按屏幕亮度阈值分列。
