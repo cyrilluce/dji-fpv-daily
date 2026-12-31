@@ -1,6 +1,6 @@
 # 12 月 31 日公开动态
 
-2026-12-31 · 北京时间 00:00 至 19:16　｜　[技术详报](README.md) · [可复制速览](brief.txt)
+2026-12-31 · 北京时间 00:00 至 19:37（19:16 后仅补核 N3 与 Draco 两条反馈）　｜　[技术详报](README.md) · [可复制速览](brief.txt)
 
 时间按公开提交、合并、发布或评论记录，实验本身可能更早完成。仅列影响兼容性或验证结论的事件。不同时间发布的版本分别记录。
 
@@ -32,6 +32,8 @@
 | 17:59 | 作者说明 fpvOS 旧版 0.1.0 过热停发功能失效 | [作者回复](https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298) |
 | 18:03 | TinkerGlass 提交插件版本选择、依赖提示和失败重试草案 | [版本](https://github.com/tinkerglass-org/tinkerglass/pull/388) · [依赖](https://github.com/tinkerglass-org/tinkerglass/pull/389) · [重试](https://github.com/tinkerglass-org/tinkerglass/pull/392) |
 | 18:31 | devourer 提交网卡启动提速方案，仍待合入 | [PR #698](https://github.com/OpenIPC/devourer/pull/698) |
+| 19:18 / 19:22 | N3 1500 开启 OTG 电脑模式后，MacBook Air M1 恢复识别，G3 未测 | [timteichrib 报告](https://github.com/tinkerglass-org/tinkerglass/issues/394) · [系统版本与范围](https://github.com/tinkerglass-org/tinkerglass/issues/394#issuecomment-8252576371) |
+| 19:28 | Draco 台架切回原厂 B04 后用 Companion 重装 fpvOS，耗时 26 秒，随后启动成功，PR 当时未合并 | [The-Real-MasterCG 复测](https://github.com/gehee/fpvOS/pull/78#issuecomment-8252688670) |
 
 ### 补核的社区资料
 

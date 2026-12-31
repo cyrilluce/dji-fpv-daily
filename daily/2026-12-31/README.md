@@ -1,10 +1,12 @@
 # DJI 眼镜与开放 FPV 日报 · 详报
 
-第 001 期 · 2026 年 12 月 31 日 · 北京时间 00:00 至 19:16
+第 001 期 · 2026 年 12 月 31 日 · 北京时间 00:00 至 19:37
 
 [群聊速览](brief.txt) · [今日事件与原始出处](sources.md) · [历期日报](../README.md) · [阶段总结](../../summary.md)
 
 > **19:16 更新**　[fpvOS 0.2.0 Beta 1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1) 已提供 N3 0900 和 G3 1600 两个包。14:35 初版提到的“上游尚未发 N3 包”已过时。下载包仍待实机复测，N3 配 P1 AIO 仍缺明确板型的实飞证据。
+
+> **19:37 补充**　19:16 后仅跟进 N3 连接 Mac 和 Draco 重装 fpvOS 两条反馈。
 
 ## 01　眼镜与插件
 
@@ -28,6 +30,8 @@
 **模拟飞手**　[0.10.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.10.0) 改进弱信号恢复，修复部分 PAL 相机锁定慢和 N3 录像慢放。[0.11.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0) 调整了 1500 的屏幕刷新时序。开发者用 NTSC 相机在真机上测试了画面接收、录像和切回 O4，[这轮没测 PAL 或实飞](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93)。
 
 **模拟器与观赛**　开发者在 N3 上用 [PC Display](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/17) 接收电脑测试视频，另用 [Screencast](https://github.com/tinkerglass-org/tinkerglass-mod-screencast/pull/13) 向电脑输出 1080p60。今天发布的 Whoop Gates 1.0.0 则把模拟和数字镜头的校准分开保存，旧校准需要重做。
+
+**19:18 · Mac 无法识别 N3。** [一位 N3 用户报告](https://github.com/tinkerglass-org/tinkerglass/issues/394)，固件 01.00.1500 下用 USB-C 连接 MacBook Air M1（macOS 27.3.1），开启眼镜「设置 → 关于 → OTG 有线连接」的电脑模式后，Mac 恢复识别。[用户在 19:22 补充了系统版本，G3 未测](https://github.com/tinkerglass-org/tinkerglass/issues/394#issuecomment-8252576371)。
 
 **遥控桥接 · 既有支持**　[RC Bridge 作者](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md)在 G3 上验证过 Avata 2、O4 标准版和 Pro，O3 与 Neo 仍待测。未见 N3 发布包。
 
@@ -93,6 +97,7 @@
 - **10:08 · HDZero**　[OpenOFDM #37](https://github.com/OpenOFDM/openofdm/pull/37) 进入开发分支。构建与测试通过，作者明确说还没用实机复测，暂时无法判断丢图或延迟是否改善。
 - **14:05 · P1 恢复工具**　[Companion #6](https://github.com/gehee/fpvOS_companion/pull/6) 修复通过部分 USB 集线器识别失败的问题。P1 Air 验证了上传和校验，VRX Nano 越过原报错。未覆盖 P1 AIO。
 - **14:40–14:47 · HGLRC Draco。** [fpvOS #78](https://github.com/gehee/fpvOS/pull/78#issuecomment-8246682593)的安装器修改待真机验证，维护者请 [Companion #7](https://github.com/gehee/fpvOS_companion/pull/7#issuecomment-8246818049) 暂缓。不能据此标为六种原厂版本都已验证。
+- **19:28 · Draco 台架复测。** [测试者](https://github.com/gehee/fpvOS/pull/78#issuecomment-8252688670)通过 Companion 安装 fpvOS，切回原厂 B04 后再次安装耗时 26 秒，随后成功启动。测试时 PR 尚未合并，这次复测不涉及实飞。
 - **新增关注对象。** [G3 Fusion](https://github.com/perico85/g3-fusion/blob/7cbab6dae9a2/README.md) 是独立整合项目，其 fpvOS 插件标为 G3、0.1.1，和今天上游的双机型包分开追踪。
 
 ---
