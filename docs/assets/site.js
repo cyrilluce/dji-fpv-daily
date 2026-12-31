@@ -99,27 +99,88 @@ function gridOption(r) {
     '<strong>'+safe(r.status)+'<span>'+safe(r.kind)+'</span></strong>'+
     details.filter(Boolean).map(text=>'<span>'+safe(text)+'</span>').join('')+'</button>';
 }
-function gridView(data,axes) {
-  const present=new Set(data.map(r=>r.air));
-  const cols=axes.air.filter(air=>present.has(air));
+// Filter exact records first. Never copy a measurement between builds.
+function schemes(rows,fields,highlights) {
   const groups=new Map();
-  for(const r of data) {
-    if(!groups.has(r.hardware)) groups.set(r.hardware,[]);
-    groups.get(r.hardware).push(r);
+  for(const r of rows) {
+    const key=JSON.stringify(fields.map(k=>r[k]));
+    if(!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(r);
   }
+  function rank(r) {
+    if(r.stability==='实飞稳定')return -1;
+    return r.highlight ? highlights.indexOf(r.highlight) : highlights.length;
+  }
+  return Array.from(groups.values(),group=>group.sort((a,b)=>rank(a)-rank(b)));
+}
+function schemeName(r) {
+  return r.software+(r.mod==='无 MOD' ? '' : ' · '+r.mod);
+}
+function variantName(r) {
+  return [r.highlight||r.release,r.build].filter(Boolean).join(' ');
+}
+function groupCard(group) {
+  const r=group[0];
+  if(group.length===1)return gridOption(r);
+  const lines=[variantName(r)+' · '+(r.stability==='实飞稳定'?r.stability:r.status),firmware(r)];
+  const flights=group.filter(v=>v.status==='实飞记录');
+  if(flights.length)lines.push(flights.some(v=>v.stability==='多方试飞')?'多方实飞（含历史）':'有实飞记录（含历史）');
+  if(r.status!=='实测异常' && group.some(v=>v.status==='实测异常'))lines.push('含异常记录');
+  const measured=group.find(v=>v.highlight==='同场对照'&&v.latency);
+  if(measured)lines.push(measured.build+' · '+timingText(measured));
+  else if(r.latency)lines.push(timingText(r));
+  const title=group.map(v=>[variantName(v),firmware(v),v.status,v.latency&&timingText(v)].filter(Boolean).join(' · ')).join('\n');
+  return '<button data-ids="'+group.map(v=>v.id).join(',')+'" data-status="'+safe(r.status)+'" title="'+safe(title)+'" aria-haspopup="dialog">'+
+    '<strong>'+safe(schemeName(r))+'<span>'+group.length+' 条 ›</span></strong>'+
+    lines.filter(Boolean).map(line=>'<span>'+safe(line)+'</span>').join('')+'</button>';
+}
+function gridView(groups,axes) {
+  const cells=new Map();
+  const present=new Set();
+  for(const group of groups) {
+    const {hardware,air}=group[0];
+    present.add(air);
+    if(!cells.has(hardware)) cells.set(hardware,new Map());
+    const row=cells.get(hardware);
+    row.set(air,(row.get(air)||'')+groupCard(group));
+  }
+  const cols=axes.air.filter(air=>present.has(air));
   let html='<div class="scroll" tabindex="0"><table class="cross"><thead><tr><th scope="col">地面硬件</th>'+
     cols.map(c=>'<th scope="col">'+safe(c)+'</th>').join('')+'</tr></thead><tbody>';
   for(const hardware of axes.hardware) {
-    const group=groups.get(hardware);
-    if(!group)continue;
+    const row=cells.get(hardware);
+    if(!row)continue;
     html+='<tr><th scope="row">'+safe(hardware)+'</th>';
     for(const air of cols) {
-      const options=group.filter(r=>r.air===air).map(gridOption).join('');
-      html+=options ? '<td><div>'+options+'</div></td>' : '<td>—</td>';
+      html+=row.has(air)?'<td><div>'+row.get(air)+'</div></td>':'<td>—</td>';
     }
     html+='</tr>';
   }
-  return '<p class="hint">每行一种地面硬件，左右滑动对比天空端。每个色块代表一种方案，点击查看证据。</p>'+html+'</tbody></table></div>';
+  return '<p class="hint">颜色对应代表版本的验证情况。悬停预览，点击查看全部匹配记录。</p>'+html+'</tbody></table></div>';
+}
+function evidence(url,label) {
+  return '<a class="btn" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+' ↗</a>';
+}
+function recordDetails(r) {
+  const pairs=[['软件平台',platform(r)],['固件 / 环境',firmware(r)||'未注明'],
+    ['MOD / 版本',[r.mod,modBuild(r)].filter(Boolean).join(' · ')],['天空端固件',r.airFirmware],
+    ['实飞稳定性',r.stability],['延迟',timingText(r)]];
+  return '<div class="stamp">'+safe(r.kind)+'　 /　'+safe(r.checked)+' 核对</div>'+badge(r.status)+'　'+safe(r.release)+
+    '<dl>'+pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+safe(v)+'</dd>').join('')+
+    '</dl><p>'+safe(r.note)+'</p>'+(r.latency?'<p><b>延迟测试</b>　'+safe(r.latency.test)+'</p>':'')+
+    '<div class="actions">'+evidence(r.source,'原始证据')+(r.reports||[]).map(x=>evidence(x.source,x.title)).join('')+
+    (r.latency?.source?evidence(r.latency.source,'延迟来源'):'')+'</div>';
+}
+function recordView(group) {
+  const r=group[0];
+  const title='<h2>'+safe(r.hardware)+' × '+safe(r.air)+'</h2>';
+  if(group.length===1)return title+recordDetails(r);
+  return title+'<h3>'+safe(schemeName(r))+'</h3>'+group.map(v=>{
+    const info=[v.softwareVersion&&platform(v),firmware(v),v.airFirmware!=='未注明'&&v.airFirmware,
+      v.latency&&timingText(v)].filter(Boolean);
+    return '<details class="variant" data-version="'+v.id+'"><summary>'+badge(v.status)+' '+safe(variantName(v))+
+      (info.length?'<small>'+safe(info.join(' · '))+'</small>':'')+'</summary>'+recordDetails(v)+'</details>';
+  }).join('');
 }
 async function start() {
   const response=await fetch(document.body.dataset.base+'compatibility.json',{cache:'no-cache'});
@@ -128,11 +189,12 @@ async function start() {
   const data=(await response.json()).map((r,id)=>({...r,id,mod:r.mod||'无 MOD',
     stability:r.stability||stages[r.status]||'未评估',timing:r.latency?.type||'未收录'}));
   const form=$('#filters')||$('#quick');
+  const config=$('#matrix')?.dataset;
   const axes={
     hardware:ordered(data.map(r=>r.hardware),hardwareOrder),
     air:ordered(data.map(r=>r.air),airOrder,djiAir),
     stability:ordered(['实飞稳定',...data.map(r=>r.stability)],['实飞稳定','多方试飞','独立试飞','单方试飞','短飞验证','连续台架','仅台架','修复待复测','已知异常']),
-    timing:ordered(data.map(r=>r.timing),['端到端','首像素','相对差值','机内计时','局部耗时','官方标称'])
+    timing:ordered(data.map(r=>r.timing),config?.timings.split(' ')||[])
   };
   const options=name=>axes[name]||unique(data.map(r=>r[name]));
   if(form.id==='quick') {
@@ -148,6 +210,7 @@ async function start() {
     axes.hardware.indexOf(a.hardware)-axes.hardware.indexOf(b.hardware)||
     axes.air.indexOf(a.air)-axes.air.indexOf(b.air));
   const aliases={'DJI Goggles Integra':'飞行眼镜一体版 G2一体','DJI Goggles 3':'G3 zv902','DJI Goggles N3':'N3 zv300','DJI Goggles 2':'G2 zv900','DJI FPV Goggles V2':'V2'};
+  const fieldsInScheme=config.scheme.split(' '), highlights=config.highlights.split(' ');
   let kind='',view='grid';
   const output=$('#results'), dialog=$('#evidence');
   const incoming=new URLSearchParams(location.search);
@@ -203,17 +266,18 @@ async function start() {
       if(!filters.every(([name,values])=>values.includes(r[name])))return false;
       if(!terms.length)return true;
       const text=plain([r.hardware,aliases[r.hardware]||'',platform(r),r.firmware,r.mod,r.build,r.air,r.airFirmware,r.note,r.status,r.kind,r.release,
-        r.stability,timingText(r),r.latency?.test].join(' '));
+        r.stability,timingText(r),r.latency?.test,r.highlight,...(r.reports||[]).map(x=>x.title)].join(' '));
       return terms.every(term=>text.includes(term));
     });
     $('.legend').hidden=view!=='grid'||!rows.length;
     all('[data-kind]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.kind===kind));
     all('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));
-    $('#total').textContent=rows.length+' / '+data.length+' 条';
+    const groups=schemes(rows,fieldsInScheme,highlights);
+    $('#total').textContent=groups.length+' 个方案 · '+rows.length+' / '+data.length+' 条';
     const empty=params.has('stability','实飞稳定')
       ? '实飞稳定需要同版本多方反复实飞、连续运行和弱信号恢复记录。可放宽筛选查看现有实测。'
       : '尚未收录不代表不兼容。可减少筛选条件，或查看相邻版本。';
-    output.innerHTML=rows.length ? (view==='grid'?gridView(rows,axes):listView(rows)) :
+    output.innerHTML=rows.length ? (view==='grid'?gridView(groups,axes):listView(rows)) :
       '<div class="blank"><h3>暂无这个组合的记录</h3><p>'+empty+'</p><button class="btn primary" id="clear">清除筛选</button></div>';
     if($('#clear'))$('#clear').onclick=()=>form.reset();
   }
@@ -224,19 +288,12 @@ async function start() {
   form.onreset=()=>{kind='';setTimeout(draw,0)};
   $('#share').onclick=()=>copy(location.href);
   output.onclick=ev=>{
-    const trigger=ev.target.closest('[data-id]');
+    const trigger=ev.target.closest('[data-id],[data-ids]');
     if(!trigger)return;
-    const r=data[Number(trigger.dataset.id)];
-    const evidence=(url,label)=>'<a class="btn" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
-    $('#record').innerHTML='<div class="stamp">'+safe(r.kind)+'　 /　'+safe(r.checked)+' 核对</div>'+
-      '<h2>'+safe(r.hardware)+' × '+safe(r.air)+'</h2>'+badge(r.status)+'　'+safe(r.release)+
-      '<dl>'+[['软件平台',platform(r)],['固件 / 环境',firmware(r)||'未注明'],
-        ['MOD / 版本',[r.mod,modBuild(r)].filter(Boolean).join(' · ')],['天空端固件',r.airFirmware],
-        ['实飞稳定性',r.stability],['延迟',timingText(r)]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+safe(v)+'</dd>').join('')+
-      '</dl><p>'+safe(r.note)+'</p>'+(r.latency?'<p><b>延迟测试</b>　'+safe(r.latency.test)+'</p>':'')+
-      '<div class="actions">'+evidence(r.source,'原始证据')+(r.versionSource?evidence(r.versionSource,'固件依据'):'')+
-      (r.latency?.source?evidence(r.latency.source,'延迟来源'):'')+'</div>';
+    const ids=trigger.dataset.ids||trigger.dataset.id;
+    $('#record').innerHTML=recordView(ids.split(',').map(id=>data[Number(id)]));
     dialog.showModal();
+    dialog.scrollTop=0;
   };
   dialog.onclick=ev=>{if(ev.target===dialog)dialog.close()};
   draw();

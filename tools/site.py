@@ -18,50 +18,76 @@ GH = 'https://github.com/cyrilluce/dji-fpv-daily'
 STATUS = ('官方支持','实飞记录','台架出图','作者验证','项目支持','待验证','实测异常','已移除')
 
 
+# The scheme and version keys are independent of display labels and release dates.
+SCHEME = ('hardware', 'software', 'mod', 'air', 'kind')
+VERSION = ('firmware', 'softwareVersion', 'build', 'airFirmware')
+HIGHLIGHTS = ('最新发布','插件稳定版','修复版','同场对照')
+STAGES = {'台架出图': ('连续台架','修复待复测'),
+          '实飞记录': ('短飞验证','独立试飞','多方试飞','实飞稳定')}
+TIMINGS = ('端到端','首像素','相对差值','机内计时','局部耗时','官方标称')
+
+
 def check_source(url):
     u = urlparse(url)
     if u.scheme != 'https' or not u.hostname or u.username is not None:
         raise ValueError(f'Invalid evidence URL: {url}')
 
 
-def matrix():
-    data = json.loads((OUT/'compatibility.json').read_text())
-    keys = 'hardware software firmware mod build air airFirmware kind release status note source checked'.split()
+def check_reports(r):
+    urls = {r['source']}
+    if 'reports' in r and not isinstance(r['reports'], list):
+        raise ValueError('Expected a list of additional reports')
+    for report in r.get('reports', []):
+        if (not isinstance(report, dict) or set(report) != {'title','source'}
+                or not all(isinstance(v, str) and v.strip() for v in report.values())
+                or report['source'] in urls):
+            raise ValueError(f'Invalid or duplicate report: {report}')
+        check_source(report['source'])
+        urls.add(report['source'])
+
+
+def check_matrix(data):
+    keys = set(SCHEME + VERSION) | {'release','status','note','source','checked'}
+    keys.remove('softwareVersion')
+    optional = {'stability','latency','softwareVersion','reports','highlight'}
+    marked = set()
     seen = set()
     for r in data:
-        if set(r) - {'stability','latency','softwareVersion','versionSource'} != set(keys):
+        if set(r) - optional != keys:
             raise ValueError(f'Invalid fields: {r}')
-        for k in keys:
+        for k in keys | (r.keys() & {'softwareVersion','highlight'}):
             if k in ['mod', 'build'] and r[k] is None:
                 continue
             if not isinstance(r[k],str) or not r[k].strip():
                 raise ValueError(f'Invalid {k} in {r}')
         check_source(r['source'])
-        for field in ('softwareVersion','versionSource'):
-            if field in r and (not isinstance(r[field], str) or not r[field].strip()):
-                raise ValueError(f'Invalid {field} in {r}')
-        if 'versionSource' in r:
-            check_source(r['versionSource'])
-        if 'stability' in r:
-            stages = {'台架出图': ('连续台架','修复待复测'),
-                      '实飞记录': ('短飞验证','独立试飞','多方试飞','实飞稳定')}
-            if r['stability'] not in stages.get(r['status'], ()):
-                raise ValueError(f'Conflicting stability evidence: {r}')
+        check_reports(r)
+        scheme = tuple(r[k] for k in SCHEME)
+        if 'highlight' in r:
+            slot = (scheme, r['highlight'])
+            if r['highlight'] not in HIGHLIGHTS or slot in marked:
+                raise ValueError(f'Invalid or duplicate highlight: {slot}')
+            if r['highlight']=='同场对照' and (not r['build'] or 'latency' not in r):
+                raise ValueError(f'Comparison needs a build and measurement: {r}')
+            marked.add(slot)
+        if 'stability' in r and r['stability'] not in STAGES.get(r['status'], ()):
+            raise ValueError(f'Conflicting stability evidence: {r}')
+        if r.get('stability')=='实飞稳定' and not r.get('reports'):
+            raise ValueError(f'Stable flight requires independent reports: {r}')
         if 'latency' in r:
             m = r['latency']
             if (not isinstance(m, dict) or set(m) - {'source'} != {'type','result','test'}
                     or not all(isinstance(v, str) and v.strip() for v in m.values())
-                    or m['type'] not in ('端到端','首像素','相对差值','机内计时','局部耗时','官方标称')
+                    or m['type'] not in TIMINGS
                     or 'ms' not in m['result']):
                 raise ValueError(f'Invalid latency evidence: {r}')
             if 'source' in m:
                 check_source(m['source'])
-        identity = tuple(r[k] for k in keys[:8]) + (r.get("softwareVersion"),)
+        identity = scheme + tuple(r.get(k) for k in VERSION)
         if identity in seen or r['status'] not in STATUS or r['kind'] not in ('图传','遥控','网卡'):
             raise ValueError(f'Check compatibility combination {identity}')
         date.fromisoformat(r['checked'])
         seen.add(identity)
-    return data
 
 
 def markdown(source, text, base):
@@ -173,8 +199,8 @@ def matrix_view():
                     f'<div class="choices" role="group" aria-label="{title}"></div></details>' for k,title in fields.items())
     legend=''.join(f'<span class="badge" data-status="{s}">{s}</span>' for s in STATUS)
     return f'''<section class="intro"><div class="stamp"><i></i><span id="checked">兼容性记录</span></div>
-<h1>兼容矩阵</h1><p>先看实飞稳定性，再选延迟口径。各栏可多选，点击记录查看测试条件和来源。</p></section>
-<section id="matrix" class="paper"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
+<h1>兼容矩阵</h1><p>按方案看概况，点开比较版本、实飞和延迟。切到列表可逐条查看。</p></section>
+<section id="matrix" class="paper" data-scheme="{" ".join(SCHEME)}" data-highlights="{" ".join(HIGHLIGHTS)}" data-timings="{" ".join(TIMINGS)}"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
 <button type="reset" class="text">重置筛选</button><button type="button" class="btn" id="share">复制筛选链接</button></div><div class="fields">{filters}</div></form>
 <div class="switches"><div class="group" aria-label="接收路径"><button data-kind="">全部</button><button data-kind="图传">图传</button><button data-kind="网卡">网卡</button><button data-kind="遥控">遥控</button></div>
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="grid">交叉表</button><button data-view="list">列表</button></div></div>
@@ -201,7 +227,8 @@ def report(day):
 
 
 def build(check):
-    data=matrix()
+    data=json.loads((OUT/'compatibility.json').read_text())
+    check_matrix(data)
     files={}
     days=sorted([p.parent.name for p in (ROOT/'daily').glob('????-??-??/brief.txt')],reverse=True)
     day=days[0]

@@ -1,6 +1,6 @@
 # DJI 眼镜与开放 FPV 进展总结
 
-更新至 2026-12-31 16:19（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2026-12-31/README.md)
+更新至 2026-12-31 16:26（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2026-12-31/README.md)
 
 ## 按用途选择接收方案
 
@@ -32,6 +32,15 @@
 **网卡稳定性要看手机和 USB 连接。** [同一飞手用同一网卡对比](https://github.com/Auburn/fpvDROID/issues/225)，Galaxy S9+ 直连 OTG 在 40 MS/s 下 60 秒内每秒都有丢数，[换 S23 Ultra](https://github.com/Auburn/fpvDROID/issues/225#issuecomment-8192688913)则反馈很少丢数。报告只验证 USB 传输，未标明天空端，暂不据此评价某种图传的实飞表现。
 
 [DJI O4 规格](https://www.dji.com/o4-air-unit/specs)给出开阔无干扰环境中的最低图传延迟，矩阵单列为「官方标称」。选设备时先看故障和恢复，再对照同一测法下的典型延迟与尖峰。
+
+## G3 用 TinkerGlass 飞模拟，和 Visor 有多近？
+
+**已有多方实飞。** [看 G3 模拟方案与版本](https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&air=5.8G+模拟)。此前仅把 0.11.0 这一轮的台架验证放在显眼位置，容易低估整套方案的实飞积累。
+
+- **飞手录像**　[0.3.2 与 Steadyview 3.3 同场](https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/)、[夜飞 DVR](https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/)、[花式动作](https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/)和[曝光反馈](https://www.reddit.com/r/fpv/comments/1ytpjpl/first_analog_flight/)提供了不同场景的证据。后三帖未能对应到确切发布包。录像不能量出目镜延迟。
+- **项目实飞**　[四包电联调](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27)未见射频重启。[另两次试飞](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30)的接收进程持续 2 小时 53 分钟，有图像的只有前 32 分钟。[弱信号模式对照](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49)有三次短飞，G3 在前两次启用新模式，清晰场比例一降一升。
+- **同一测法下相差 0.98 ms**　[Bardwell 对照](https://www.fpvknowitall.com/visor-vs-tinkerglass-dji-goggles-3/)中，TinkerGlass 模拟 0.6.0 与 Visor 插件 0.3.127 的首像素均值为 12.67 和 11.69 ms。这个结论限于当次测试。
+- **后续优化**　[0.7.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.7.0)合入的 [#30](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30) 把眼镜内部天线到面板的耗时从约 3.3 ms 降至 1.35 ms。不能据此换算整条链路的延迟。[0.10.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.10.0)改进弱信号恢复，[0.11.0](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0)明确 G3 无新增改动。未核到作者在 X 发布的 0.11.0 与 Visor 0.3.130 同场重测，最新版是否持平仍待验证。
 
 ## HaloOS 和 Visor 能用在哪些眼镜上？
 

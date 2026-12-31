@@ -55,8 +55,8 @@ aside{display:grid;gap:20px}
 aside .paper{padding:23px}
 .quick p{font-size:14px;color:var(--sub);margin:6px 0 18px}
 label,summary{display:block;font-size:13px;font-weight:550}
-select,input[type=search],summary span{display:block;width:100%;min-width:0;font-size:14px;font-weight:400;border:1px solid var(--control);background:var(--surface);border-radius:8px;height:42px;padding:0 10px}
-select,summary span{margin-top:5px}
+select,input[type=search],.fields summary span{display:block;width:100%;min-width:0;font-size:14px;font-weight:400;border:1px solid var(--control);background:var(--surface);border-radius:8px;height:42px;padding:0 10px}
+select,.fields summary span{margin-top:5px}
 input::placeholder{color:var(--sub);opacity:1}
 .quick label{margin-bottom:12px}
 .quick button{width:100%;margin-top:18px}
@@ -69,11 +69,11 @@ input::placeholder{color:var(--sub);opacity:1}
 #filters{padding:24px;display:grid;gap:18px}
 .fields{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(6,minmax(0,1fr));gap:14px}
 details,summary{position:relative}
-summary::-webkit-details-marker{display:none}
-summary span{line-height:40px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding-right:28px}
-summary:after{content:"";position:absolute;right:14px;bottom:19px;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-details[open] summary:after{transform:rotate(225deg);bottom:15px}
-details[open] summary span,details:has(:checked) summary span{border-color:var(--accent);color:var(--accent)}
+.fields summary::-webkit-details-marker{display:none}
+.fields summary span{line-height:40px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding-right:28px}
+.fields summary:after{content:"";position:absolute;right:14px;bottom:19px;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.fields details[open] summary:after{transform:rotate(225deg);bottom:15px}
+.fields details[open] summary span,.fields details:has(:checked) summary span{border-color:var(--accent);color:var(--accent)}
 .choices{position:absolute;z-index:4;top:calc(100% + 5px);width:max(100%,238px);max-height:min(320px,45vh);scroll-padding-bottom:44px;overflow:auto;overscroll-behavior:contain;padding:5px;background:var(--surface);border:1px solid var(--control);border-radius:10px;box-shadow:0 8px 24px var(--shadow)}
 details:nth-last-child(-n+2) .choices{right:0}
 .choices label{display:flex;align-items:center;gap:9px;padding:9px 8px;line-height:1.45;border-radius:6px;font-size:14px;font-weight:400;cursor:pointer}
@@ -127,6 +127,17 @@ td small,th small{font-size:12px;margin-top:3px;display:block;font-weight:400}
 .blank p{margin:12px 0 19px;color:var(--sub)}
 .blank button{margin:auto}
 dialog{background:var(--surface);width:min(490px,94%);padding:30px;border:none;border-radius:18px;color:var(--ink)}
+dialog:has(.variant){width:min(590px,94%)}
+.variant{border-top:1px solid var(--line);margin-top:8px}
+.variant summary{padding:11px 22px 4px 0;font-size:14px}
+.variant summary:after{content:"＋";position:absolute;right:0;top:10px;color:var(--sub)}
+.variant[open] summary:after{content:"−"}
+.variant summary small{display:block;margin-top:4px;font-weight:400}
+.variant[open] summary,.variant summary:hover{color:var(--accent)}
+.variant .actions{margin:10px 0 18px;gap:6px}
+.variant .btn{padding:7px 10px;min-height:36px}
+.cross button strong span{white-space:nowrap}
+.cross button[data-ids]{min-width:228px}
 dialog::backdrop{background:var(--scrim);backdrop-filter:blur(3px)}
 dialog form button{float:right;font-size:28px;line-height:1}
 dialog h2{margin:14px 0}dialog p{margin:15px 0 23px}

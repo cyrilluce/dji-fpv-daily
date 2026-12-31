@@ -27,7 +27,8 @@
     "status": "台架出图",
     "note": "1500 适配分支在 NTSC 台架上验证出图、搜台、录像和切回 O4。这次未测 PAL 或实飞。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "highlight": "最新发布"
   },
   {
     "hardware": "DJI Goggles 3",
@@ -38,11 +39,22 @@
     "air": "5.8G 模拟",
     "airFirmware": "NTSC",
     "kind": "图传",
-    "release": "发布包",
+    "release": "发布包 · 项目标为稳定",
     "status": "台架出图",
-    "note": "此次在 G3 1600 上用 NTSC 做回归测试，出图、搜台、录像、切回 O4 均通过。没有本次构建的实飞或端到端测量。",
+    "note": "项目将 G3 1600 标为稳定。0.11.0 的发布说明明确 G3 没有新增变化。此次 NTSC 台架回归验证出图、搜索、录像和切回 O4，未测这版的端到端延迟。其他版本的实飞另列。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "highlight": "最新发布",
+    "reports": [
+      {
+        "title": "0.11.0 发布说明",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0"
+      },
+      {
+        "title": "G3 与 N3 分机型状态",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles N3",
@@ -80,7 +92,8 @@
       "type": "首像素",
       "result": "平均 12.67 ms",
       "test": "评测者用微控制器测到首个像素出现，未列明计时起点、样本数和最差值。仅用于本次同场对照，不能与光源到屏幕的整链路结果直接比较。"
-    }
+    },
+    "highlight": "同场对照"
   },
   {
     "hardware": "DJI Goggles 3",
@@ -323,7 +336,13 @@
     "note": "DJI 原厂 01.00.1600 是 Visor 官网列出的 G3 固件要求。12 月 28 日 IntoFPV 转述 Analog VRX 0.3.130 已转稳定版。未核到当前稳定通道的 Core 版本或这套组合的连续实飞记录。",
     "source": "https://intofpv.com/t-dji-goggles-3-on-analog?pid=248320#pid248320",
     "checked": "2026-12-31",
-    "versionSource": "https://visor.technology/#wiki/getting-started/installing-visor"
+    "reports": [
+      {
+        "title": "原厂固件要求",
+        "source": "https://visor.technology/#wiki/getting-started/installing-visor"
+      }
+    ],
+    "highlight": "插件稳定版"
   },
   {
     "hardware": "DJI Goggles 3",
@@ -345,7 +364,8 @@
       "type": "首像素",
       "result": "平均 11.69 ms",
       "test": "评测者用微控制器测到首个像素出现，未列明计时起点、样本数和最差值。仅用于本次同场对照，不能与光源到屏幕的整链路结果直接比较。"
-    }
+    },
+    "highlight": "同场对照"
   },
   {
     "hardware": "DJI Goggles 3",
@@ -1505,7 +1525,8 @@
     "note": "项目在真机压力测试中连续触发 3 次限流，未冻结。人为中断后约 2 秒恢复画面。发布说明仍缺 5 分钟以上运行、PAL 和自然实飞负载复测。恢复时间与画面延迟分别看。",
     "source": "https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1",
     "checked": "2026-12-31",
-    "stability": "修复待复测"
+    "stability": "修复待复测",
+    "highlight": "修复版"
   },
   {
     "hardware": "DJI Goggles N3",
@@ -1561,5 +1582,110 @@
       "result": "中位 2.2 ms",
       "test": "从网卡采到该条首行到写入手机前缓冲，不含镜头采集与屏幕发光。20 MS/s、120 Hz、关闭垂直同步。每档两轮各测 15 秒。8 行时 P95 为 3.8 ms、P99 为 4.9 ms，最差 14.6 ms。默认 32 行中位 4.2 ms。"
     }
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "mod": "Analog FPV",
+    "air": "5.8G 模拟",
+    "kind": "图传",
+    "checked": "2026-12-31",
+    "firmware": "未注明",
+    "build": "0.3.2",
+    "airFirmware": "未注明",
+    "release": "历史实测",
+    "status": "实飞记录",
+    "stability": "独立试飞",
+    "note": "Reddit 飞手在同一次飞行中比较 G3 与 Steadyview 3.3 的接收表现。视频可确认实飞，作者提醒录像画质和流畅度与目镜有差异，未量化延迟。",
+    "source": "https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/"
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "mod": "Analog FPV",
+    "air": "5.8G 模拟",
+    "kind": "图传",
+    "checked": "2026-12-31",
+    "firmware": "未注明",
+    "build": null,
+    "airFirmware": "未注明",
+    "release": "社区实飞 · 版号未注明",
+    "status": "实飞记录",
+    "stability": "多方试飞",
+    "note": "多位飞手在 Reddit 展示了 G3 模拟实飞，包括夜飞、花式动作和首次模拟飞行。帖子没有给出可核的统一插件版本。DVR 和手感只证明这些场景下有实飞，不作为某个发布包的稳定性或延迟测量。",
+    "source": "https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/",
+    "reports": [
+      {
+        "title": "TinyWhoop 花式飞行及延迟体感",
+        "source": "https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/"
+      },
+      {
+        "title": "r/fpv 实飞与曝光反馈",
+        "source": "https://www.reddit.com/r/fpv/comments/1ytpjpl/first_analog_flight/"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "mod": "Analog FPV",
+    "air": "5.8G 模拟",
+    "kind": "图传",
+    "checked": "2026-12-31",
+    "firmware": "未注明",
+    "build": "PR #27 联调版",
+    "airFirmware": "NTSC",
+    "release": "历史实测",
+    "status": "实飞记录",
+    "note": "12 月 18 日，作者用 G3、20 MHz、四天线飞了四包电，未见采样丢失或射频重启。与 #14 和 #30 的早期实现一起测试，丢图恢复后的画面修正只做了离线核对。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27"
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "mod": "Analog FPV",
+    "air": "5.8G 模拟",
+    "kind": "图传",
+    "checked": "2026-12-31",
+    "firmware": "未注明",
+    "build": "PR #30 测试构建",
+    "airFirmware": "NTSC",
+    "release": "历史实测",
+    "status": "实飞记录",
+    "note": "项目用 8ddaf5aa 在 G3 上飞两次，接收进程持续 2 小时 53 分钟，其中只有前 32 分钟有图像。未见射频重启或丢样，恢复画面时有一段行显示延后。延迟来自另一次台架测量。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30",
+    "latency": {
+      "type": "局部耗时",
+      "result": "天线到面板约 1.35 ms",
+      "test": "项目用探针在 G3 上测得，20 MHz、四天线，原为约 3.3 ms。测量只覆盖眼镜接收与显示，未列样本数和最大值。最后一次调整后未重测均值，不能从旧版首像素或端到端结果中直接减去差额。"
+    },
+    "reports": [
+      {
+        "title": "0.7.0 收录该优化",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.7.0"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "mod": "Analog FPV",
+    "air": "5.8G 模拟",
+    "kind": "图传",
+    "checked": "2026-12-31",
+    "firmware": "未注明",
+    "build": "PR #49 弱信号测试版",
+    "airFirmware": "NTSC · R6",
+    "release": "历史实测",
+    "status": "实飞记录",
+    "stability": "短飞验证",
+    "note": "12 月 23 日，G3 与 N3 同时接收三次短飞的信号。前两次在 G3 启用新恢复模式，第三次在 N3 启用。G3 两次的弱信号噪点减少，清晰场比例一次下降、一次上升。两副眼镜的天线和位置不同。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49",
+    "reports": [
+      {
+        "title": "0.10.0 默认开启弱信号恢复",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/101"
+      }
+    ]
   }
 ]

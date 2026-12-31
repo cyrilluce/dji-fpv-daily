@@ -18,7 +18,8 @@ async function check(browser) {
     await page.keyboard.press('Escape');
     assert.deepEqual(new URL(page.url()).searchParams.getAll(name).sort(), [...values].sort());
   }
-  const ids = () => page.locator('[data-id]').evaluateAll(nodes => nodes.map(n => +n.dataset.id).sort((a,b) => a-b));
+  const ids = () => page.locator('#results [data-id], #results [data-ids]').evaluateAll(nodes =>
+    nodes.flatMap(n => (n.dataset.ids || n.dataset.id).split(',').map(Number)).sort((a,b) => a-b));
   assert.deepEqual(await ids(), expected);
   assert.equal(new URL(page.url()).searchParams.has('view'), false);
   await page.reload();
@@ -41,15 +42,36 @@ async function check(browser) {
     'DJI Goggles Integra','DJI FPV Goggles V2','DJI FPV Goggles V1']);
   const stock = ['O4 Air Unit Pro','O4 Air Unit','O3 Air Unit','DJI FPV Air Unit（初代）','Avata 2','Neo'];
   assert.deepEqual(cols.slice(-stock.length), stock);
+  const key = r => JSON.stringify([r.hardware,r.software,r.mod,r.air,r.kind]);
   const options = await page.locator('.cross button').evaluateAll(buttons => buttons.map(b =>
-    [+b.dataset.id, b.closest('tr').sectionRowIndex, b.closest('td').cellIndex, b.innerText]));
-  for (const [id, row, col, text] of options) {
-    const r = data[id];
+    [(b.dataset.ids || b.dataset.id).split(',').map(Number), b.closest('tr').sectionRowIndex,
+     b.closest('td').cellIndex, b.innerText, b.dataset.status]));
+  assert.equal(options.length, new Set(data.map(key)).size);
+  for (const [records, row, col, text, status] of options) {
+    const r = data[records[0]];
+    assert.equal(status, r.status);
+    assert(records.every(i => key(data[i]) === key(r)));
     assert.deepEqual([rows[row], cols[col]], [r.hardware, r.air]);
-    for (const value of [r.kind, r.status, r.software, r.softwareVersion, r.firmware, r.mod, r.build, r.airFirmware,
-                         r.stability, r.latency?.type, r.latency?.result]) {
+    for (const value of [r.status,r.software,r.firmware,r.mod,r.build]) {
       if (value && value !== '未注明') assert(text.includes(value), value + ' missing in ' + text);
     }
+  }
+  for (const card of await page.locator('.cross button[data-ids]').all()) {
+    const members = (await card.getAttribute('data-ids')).split(',').map(Number);
+    await card.click();
+    const variants = page.locator('#record .variant');
+    assert.equal(await variants.count(), members.length);
+    for(const id of members) {
+      const r = data[id];
+      const detail = page.locator('[data-version="'+id+'"]');
+      const text = await detail.textContent();
+      for (const value of [r.note,r.status,r.build,r.softwareVersion,r.latency?.result,r.latency?.test]) {
+        if (value) assert(text.includes(value),value);
+      }
+      const urls = await detail.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href')));
+      for(const url of [r.source,...(r.reports||[]).map(x=>x.source)]) assert(urls.includes(url));
+    }
+    await page.keyboard.press('Escape');
   }
   await page.click('[data-view="list"]');
   assert.equal(new URL(page.url()).searchParams.get('view'), 'list');
@@ -63,19 +85,32 @@ async function check(browser) {
   await page.goto(base + 'matrix/?software=Visor&view=grid');
   await page.waitForSelector('.cross');
   const visor = data.findIndex(r => r.software === 'Visor' && r.softwareVersion && r.build);
-  const release = data.findIndex(r => r.software === 'Visor' && r.versionSource);
+  const release = data.findIndex(r => r.software === 'Visor' && r.highlight === '插件稳定版');
   assert(visor >= 0 && release >= 0);
-  const cell = i => page.locator('.cross button[data-id="'+i+'"]');
-  const stockText = await cell(release).innerText();
+  const cell = page.locator('.cross button[data-ids]').first();
+  const stockText = await cell.innerText();
   assert(stockText.includes('DJI 固件 ' + data[release].firmware));
   assert(!stockText.includes('Visor Core ' + data[release].firmware));
-  await cell(visor).click();
-  const record = await page.locator('#record').innerText();
+  await cell.click();
+  const compared = page.locator('[data-version="'+visor+'"]');
+  await compared.locator('summary').click();
+  const record = await compared.innerText();
   assert(record.includes('Visor Core ' + data[visor].softwareVersion));
   assert(record.includes('Analog VRX · ' + data[visor].build));
   await page.keyboard.press('Escape');
   await page.fill('input[name="q"]', data[visor].softwareVersion);
   assert((await ids()).includes(visor));
+  assert.equal(await page.locator('.cross button[data-ids]').count(), 0);
+  await page.goto(base + 'matrix/?hardware=DJI+Goggles+3&software=TinkerGlass&mod=Analog+FPV');
+  await page.waitForSelector('.cross');
+  assert.equal(await page.locator('.cross button').count(), 1);
+  assert((await cell.innerText()).includes('多方实飞'));
+  await page.click('[data-field="timing"] summary');
+  await page.check('input[value="端到端"]');
+  await page.keyboard.press('Escape');
+  const matched = await ids();
+  assert(matched.length && matched.every(i => data[i].latency?.type==='端到端'));
+  assert(!(await page.locator('.cross').innerText()).includes('首像素'));
   const times = ['端到端','机内计时'];
   await page.goto(base + 'matrix/?view=list&timing=端到端&timing=机内计时');
   await page.waitForSelector('.list');

@@ -4,16 +4,16 @@
 <link rel="canonical" href="https://cyrilluce.github.io/dji-fpv-daily/summary/"><meta property="og:title" content="阶段总结 · FPV 日报">
 <meta property="og:description" content="按用途了解当前能用的设备组合、实测范围和限制。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/summary/">
 <link rel="icon" href="../assets/mark.svg">
-<link rel="stylesheet" href="../assets/theme.css?v=7282a26ae59d"><link rel="stylesheet" href="../assets/site.css?v=3490d8e7c141">
+<link rel="stylesheet" href="../assets/theme.css?v=7282a26ae59d"><link rel="stylesheet" href="../assets/site.css?v=ba7e9f7c5246">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="FPV 日报">
-<script defer src="../assets/site.js?v=309e2e909308"></script></head>
+<script defer src="../assets/site.js?v=2566230c13b2"></script></head>
 <body data-base="../"><header><div class="wrap bar">
 <a class="brand" href="../"><img src="../assets/mark.svg" width="40" height="35" alt="">FPV 日报</a>
 <nav><a href="../" class="">今日速览</a><a href="../matrix/" class="">兼容矩阵</a><a href="../archive/" class="">日报归档</a><a href="../summary/" class="current">阶段总结</a></nav>
 <div class="external"><a aria-label="RSS 订阅" title="RSS 订阅" href="../feed.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.3" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg></a>
 <a href="https://github.com/cyrilluce/dji-fpv-daily" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.8-1-2.3 4.8-.6 6.8-2.6 6.8-6.4 0-1.6-.6-2.7-1.6-3.7.3-1 .4-2.5-.2-3.6-1.4.1-2.8.7-4 1.6a14 14 0 0 0-6 0C8 2.8 6.4 2 5 2c-.5 1.2-.5 2.6-.1 3.6C3.8 6.7 3.3 8 3.3 9.4c0 3.6 1.8 5.6 6.6 6.3-.6.5-.9 1.2-.9 2.5"/></svg>GitHub</a></div></div></header>
 <main class="wrap"><article class="paper long"><h1 id="dji-眼镜与开放-fpv-进展总结">DJI 眼镜与开放 FPV 进展总结</h1>
-<p>更新至 2026-12-31 16:19（北京时间）　·　<a href="../">最新速览</a>　·　<a href="../archive/">全部日报</a>　·　<a href="../daily/2026-12-31/">本期证据</a></p>
+<p>更新至 2026-12-31 16:26（北京时间）　·　<a href="../">最新速览</a>　·　<a href="../archive/">全部日报</a>　·　<a href="../daily/2026-12-31/">本期证据</a></p>
 <h2 id="按用途选择接收方案">按用途选择接收方案</h2>
 <div class="scroll"><table>
 <thead>
@@ -107,6 +107,14 @@
 </table></div>
 <p><strong>网卡稳定性要看手机和 USB 连接。</strong> <a href="https://github.com/Auburn/fpvDROID/issues/225" target="_blank" rel="noopener noreferrer">同一飞手用同一网卡对比</a>，Galaxy S9+ 直连 OTG 在 40 MS/s 下 60 秒内每秒都有丢数，<a href="https://github.com/Auburn/fpvDROID/issues/225#issuecomment-8192688913" target="_blank" rel="noopener noreferrer">换 S23 Ultra</a>则反馈很少丢数。报告只验证 USB 传输，未标明天空端，暂不据此评价某种图传的实飞表现。</p>
 <p><a href="https://www.dji.com/o4-air-unit/specs" target="_blank" rel="noopener noreferrer">DJI O4 规格</a>给出开阔无干扰环境中的最低图传延迟，矩阵单列为「官方标称」。选设备时先看故障和恢复，再对照同一测法下的典型延迟与尖峰。</p>
+<h2 id="g3-用-tinkerglass-飞模拟和-visor-有多近">G3 用 TinkerGlass 飞模拟，和 Visor 有多近？</h2>
+<p><strong>已有多方实飞。</strong> <a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&amp;air=5.8G+模拟" target="_blank" rel="noopener noreferrer">看 G3 模拟方案与版本</a>。此前仅把 0.11.0 这一轮的台架验证放在显眼位置，容易低估整套方案的实飞积累。</p>
+<ul>
+<li><strong>飞手录像</strong>　<a href="https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/" target="_blank" rel="noopener noreferrer">0.3.2 与 Steadyview 3.3 同场</a>、<a href="https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/" target="_blank" rel="noopener noreferrer">夜飞 DVR</a>、<a href="https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/" target="_blank" rel="noopener noreferrer">花式动作</a>和<a href="https://www.reddit.com/r/fpv/comments/1ytpjpl/first_analog_flight/" target="_blank" rel="noopener noreferrer">曝光反馈</a>提供了不同场景的证据。后三帖未能对应到确切发布包。录像不能量出目镜延迟。</li>
+<li><strong>项目实飞</strong>　<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27" target="_blank" rel="noopener noreferrer">四包电联调</a>未见射频重启。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30" target="_blank" rel="noopener noreferrer">另两次试飞</a>的接收进程持续 2 小时 53 分钟，有图像的只有前 32 分钟。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49" target="_blank" rel="noopener noreferrer">弱信号模式对照</a>有三次短飞，G3 在前两次启用新模式，清晰场比例一降一升。</li>
+<li><strong>同一测法下相差 0.98 ms</strong>　<a href="https://www.fpvknowitall.com/visor-vs-tinkerglass-dji-goggles-3/" target="_blank" rel="noopener noreferrer">Bardwell 对照</a>中，TinkerGlass 模拟 0.6.0 与 Visor 插件 0.3.127 的首像素均值为 12.67 和 11.69 ms。这个结论限于当次测试。</li>
+<li><strong>后续优化</strong>　<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.7.0" target="_blank" rel="noopener noreferrer">0.7.0</a>合入的 <a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30" target="_blank" rel="noopener noreferrer">#30</a> 把眼镜内部天线到面板的耗时从约 3.3 ms 降至 1.35 ms。不能据此换算整条链路的延迟。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.10.0" target="_blank" rel="noopener noreferrer">0.10.0</a>改进弱信号恢复，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0" target="_blank" rel="noopener noreferrer">0.11.0</a>明确 G3 无新增改动。未核到作者在 X 发布的 0.11.0 与 Visor 0.3.130 同场重测，最新版是否持平仍待验证。</li>
+</ul>
 <h2 id="haloos-和-visor-能用在哪些眼镜上">HaloOS 和 Visor 能用在哪些眼镜上？</h2>
 <p><a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?software=HaloOS&amp;software=Visor&amp;view=grid" target="_blank" rel="noopener noreferrer">按机型对比两套方案</a>。12 月 31 日补录既有测试，以下结果与 TinkerGlass 的移植进度分开核对。</p>
 <div class="scroll"><table>
