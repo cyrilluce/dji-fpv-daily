@@ -2,7 +2,9 @@
 
 关注 DJI 眼镜、模拟与数字图传、网卡接收、开放硬件和遥控联动。每期区分软件发布、台架测试与实飞记录。
 
-**[阅读 2026-12-31 详报](daily/2026-12-31/README.md)**　·　[复制群聊速览](daily/2026-12-31/brief.txt)　·　[每日事件与来源](daily/2026-12-31/sources.md)
+**[打开日报网站](https://cyrilluce.github.io/dji-fpv-daily/)　·　[在线兼容矩阵](https://cyrilluce.github.io/dji-fpv-daily/matrix/)　·　[订阅 RSS](https://cyrilluce.github.io/dji-fpv-daily/feed.xml)**
+
+[阅读 2026-12-31 详报](daily/2026-12-31/README.md)**　·　[复制群聊速览](daily/2026-12-31/brief.txt)　·　[每日事件与来源](daily/2026-12-31/sources.md)
 
 [阶段总结](summary.md)　·　[历期日报](daily/README.md)　·　[追踪清单](skills/dji-fpv-daily/references/sources.md)
 
@@ -24,6 +26,7 @@
 
 ## 如何使用
 
+- [网站与数据维护说明](tools/README.md) · [兼容矩阵数据](docs/compatibility.json)
 - 分享本页，读者始终看到最近一期。分享日期目录，读者会打开指定日期的内容。
 - [阶段总结](summary.md)按用途整理当前结论。历史日报保留当期的版本范围和证据，后续更正注明日期。
 - [日报 Skill](skills/dji-fpv-daily/SKILL.md) 包含检索、核对与编排流程。可在本仓库中让 Codex 读取该文件，或把整个 [dji-fpv-daily](skills/dji-fpv-daily/) 目录放到本地技能目录。安装技能本身不会创建定时任务或授权推送。

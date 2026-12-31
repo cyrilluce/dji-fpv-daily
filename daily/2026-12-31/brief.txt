@@ -10,4 +10,4 @@
 
 ⑤ fpvDROID 网卡收模拟，Pixel 9a 的分条绘制测试省了 2 毫秒。只测了采样到绘制这段，改动还没合并。
 
-详报与兼容表 https://github.com/cyrilluce/dji-fpv-daily/tree/main/daily/2026-12-31
+详报与兼容表 https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/

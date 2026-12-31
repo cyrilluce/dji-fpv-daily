@@ -1,0 +1,211 @@
+"""Build GitHub Pages under docs/ from the reviewed public reports."""
+from datetime import date, datetime, timezone, timedelta
+from email.utils import format_datetime
+from html import escape as e, unescape
+from pathlib import Path
+from urllib.parse import urlparse
+from xml.etree import ElementTree as ET
+import argparse
+import json
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'docs'
+URL = 'https://cyrilluce.github.io/dji-fpv-daily/'
+GH = 'https://github.com/cyrilluce/dji-fpv-daily'
+STATUS = ('官方支持','实飞记录','台架出图','作者验证','项目支持','待验证','实测异常','已移除')
+
+
+def matrix():
+    data = json.loads((OUT/'compatibility.json').read_text())
+    keys = 'hardware software firmware mod build air airFirmware kind release status note source checked'.split()
+    seen = set()
+    for r in data:
+        if set(r) != set(keys):
+            raise ValueError(f'Invalid fields: {r}')
+        for k in keys:
+            if k in ['mod', 'build'] and r[k] is None:
+                continue
+            if not isinstance(r[k],str) or not r[k].strip():
+                raise ValueError(f'Invalid {k} in {r}')
+        u = urlparse(r['source'])
+        identity = tuple(r[k] for k in keys[:8])
+        if (identity in seen or r['status'] not in STATUS or u.scheme!='https'
+                or not u.hostname or u.username or r['kind'] not in ('图传','遥控','网卡')):
+            raise ValueError(f'Check compatibility combination {identity}')
+        date.fromisoformat(r['checked'])
+        seen.add(identity)
+    return data
+
+
+def markdown(source, text, base):
+    body = subprocess.check_output(['pandoc','-f','gfm-raw_html','-t','html5','--wrap=none'],
+                                   input=text, text=True)
+    def url(match):
+        raw = unescape(match[1])
+        if raw.startswith('https://'):
+            return f'href="{e(raw)}" target="_blank" rel="noopener noreferrer"'
+        if raw.startswith('#'):
+            return f'href="{e(raw)}"'
+        dest = (source.parent / raw).resolve().relative_to(ROOT).as_posix()
+        if dest == 'README.md':
+            link = base
+        elif dest == 'daily/README.md':
+            link = base+'archive/'
+        elif dest == 'summary.md':
+            link = base+'summary/'
+        elif dest.startswith('skills/'):
+            link = GH+'/blob/main/'+dest
+        elif re.fullmatch(r'daily/\d{4}-\d{2}-\d{2}/(README.md|brief.txt|sources.md)',dest):
+            link = base+dest.rsplit('/',1)[0]+'/'+{'README.md':'','sources.md':'#sources','brief.txt':'#brief'}[dest.split('/')[-1]]
+        else:
+            raise ValueError(f'Unexpected Markdown link: {raw}')
+        return 'href="'+e(link)+'"'
+    body = re.sub(r'href="([^"]+)"',url,body)
+    body = re.sub(r'<colgroup>.*?</colgroup>','',body,flags=re.S)
+    return re.sub(r'<table[^>]*>', '<div class="scroll"><table>',body).replace('</table>', '</table></div>')
+
+
+def shell(path, title, active, content, description):
+    base = '../' * path.count('/') or './'
+    nav = ''.join(f'<a href="{base+link}" class="{"current" if active==name else ""}">{name}</a>'
+                  for link,name in [('', '今日速览'),('matrix/','兼容矩阵'),('archive/','日报归档'),('summary/','阶段总结')])
+    return f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} · FPV 日报</title><meta name="description" content="{e(description)}">
+<link rel="canonical" href="{URL+path}"><meta property="og:title" content="{e(title)} · FPV 日报">
+<meta property="og:description" content="{e(description)}"><meta property="og:url" content="{URL+path}">
+<link rel="icon" href="{base}assets/mark.svg"><link rel="stylesheet" href="{base}assets/site.css">
+<link rel="alternate" type="application/rss+xml" href="{base}feed.xml" title="FPV 日报">
+<script defer src="{base}assets/site.js"></script></head>
+<body data-base="{base}"><header><div class="wrap bar">
+<a class="brand" href="{base}"><img src="{base}assets/mark.svg" width="40" height="35" alt="">FPV 日报</a>
+<nav>{nav}</nav>
+<div class="external"><a aria-label="RSS 订阅" title="RSS 订阅" href="{base}feed.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.3" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg></a>
+<a href="{GH}" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.8-1-2.3 4.8-.6 6.8-2.6 6.8-6.4 0-1.6-.6-2.7-1.6-3.7.3-1 .4-2.5-.2-3.6-1.4.1-2.8.7-4 1.6a14 14 0 0 0-6 0C8 2.8 6.4 2 5 2c-.5 1.2-.5 2.6-.1 3.6C3.8 6.7 3.3 8 3.3 9.4c0 3.6 1.8 5.6 6.6 6.3-.6.5-.9 1.2-.9 2.5"/></svg>GitHub</a></div></div></header>
+<main class="wrap">{content}</main>
+<footer class="wrap"><span>FPV 日报　/　独立社区资料汇编</span><span><a href="{GH}/blob/main/skills/dji-fpv-daily/references/sources.md">信息源</a>　<a href="{base}feed.xml">RSS</a>　<a href="{GH}/issues">提交反馈 ↗</a></span></footer>
+<div id="notice" role="status"></div></body></html>'''
+
+
+def read(day):
+    directory = ROOT/'daily'/day
+    detail = directory/'README.md'
+    src = directory/'sources.md'
+    brief = (directory/'brief.txt').read_text().strip()
+    lines = [line.strip() for line in brief.splitlines() if line.strip()]
+    notes = [re.sub(r'^[①-⑳\d.、 ]+', '', s) for s in lines[1:-1]]
+    clock = re.search(r'\d\d:\d\d',lines[0])
+    if not clock or not notes:
+        raise ValueError('Expected cutoff time in brief title and at least one news item')
+    return detail,src,brief,notes,clock[0]
+
+
+def copy_button():
+    return '<button class="btn white" data-copy="brief-text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>复制群聊速览</button>'
+
+
+def front(day, count):
+    detail,src,brief,notes,clock=read(day)
+    href=f'daily/{day}/'
+    items=''
+    for i,line in enumerate(notes,1):
+        title,sep,body=line.partition('。')
+        if not body:
+            title,body=line,''
+        items+=f'<a class="news" href="{href}#item-{i}"><b>{i:02d}</b><div><h3>{e(title)}</h3><p>{e(body)}</p></div><span>↗</span></a>'
+    events=[]
+    for line in src.read_text().splitlines():
+        cells=[c.strip() for c in line.strip('|').split('|')]
+        if len(cells)==3 and re.match(r'\d\d:\d\d',cells[0]):
+            events.append((cells[0][-5:],cells[1]))
+    recent=''.join(f'<a href="{href}#sources"><time>{e(t)}</time>{e(msg)}</a>' for t,msg in sorted(events,reverse=True)[:5])
+    return f'''<section class="hero"><div class="stamp"><i></i>第 {count:03d} 期　 /　{day.replace('-','.')}　 {clock} 北京时间</div>
+<h1>DJI 眼镜与开放 FPV</h1><p>追踪图传、接收硬件与开源社区的每日进展</p>
+<div class="actions"><a class="btn dark" href="{href}">阅读完整日报 <span>→</span></a>{copy_button()}</div>
+<textarea hidden id="brief-text">{e(brief)}</textarea></section>
+<div class="columns"><section class="paper newsbox"><div class="head"><h2>今日看点</h2><a href="{href}#sources">事件与来源 ↗</a></div>{items}</section>
+<aside><section class="paper quick"><h2>兼容速查</h2><p>查找眼镜、接收器与天空端的组合</p>
+<form action="matrix/" id="quick"><label>地面硬件<select name="hardware"><option value="">全部硬件</option></select></label>
+<label>天空端<select name="air"><option value="">全部天空端</option></select></label>
+<button class="btn orange">查看兼容矩阵 <span>→</span></button></form>
+<small id="stats"></small></section>
+<section class="paper updates"><div class="head"><h2>最近动态</h2><a href="{href}#sources">全部 →</a></div>{recent}</section></aside></div>'''
+
+
+def matrix_view():
+    fields={'hardware':'硬件平台','software':'软件平台','mod':'MOD','air':'天空端','status':'验证情况'}
+    filters=''.join(f'<label>{title}<select name="{k}"><option value="">全部</option></select></label>' for k,title in fields.items())
+    return f'''<section class="intro"><div class="stamp"><i></i><span id="checked">兼容性记录</span></div>
+<h1>兼容矩阵</h1><p>按接收设备、软件平台、MOD 和天空端查找组合。点击记录查看测试条件与原始证据。</p></section>
+<section id="matrix" class="paper"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
+<button type="reset" class="text">重置筛选</button><button type="button" class="btn white" id="share">复制筛选链接</button></div><div class="fields">{filters}</div></form>
+<div class="switches"><div class="group" aria-label="接收路径"><button data-kind="">全部</button><button data-kind="图传">图传</button><button data-kind="网卡">网卡</button><button data-kind="遥控">遥控</button></div>
+<span id="total" aria-live="polite"></span><div class="group"><button data-view="list">列表</button><button data-view="grid">交叉表</button></div></div>
+<div id="results" aria-live="polite">载入数据中…</div>
+<div class="guide">“项目支持”来自项目声明，“官方支持”来自原厂资料。台架与实飞记录仅适用于注明的版本。“—”表示没有收录证据，无法据此判定不兼容。<a href="../compatibility.json">查看数据 ↗</a></div></section>
+<dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>'''
+
+
+def report(day):
+    detail,src,brief,notes,clock=read(day)
+    lines=detail.read_text().splitlines()
+    text='\n'.join(line for line in lines[1:] if not line.startswith('[群聊速览]'))
+    blurb=''.join(f'<li id="item-{i}">{e(line)}</li>' for i,line in enumerate(notes,1))
+    log='\n'.join(src.read_text().splitlines()[1:])
+    return f'''<article class="paper long"><div class="stamp"><a href="../../archive/">← 日报归档</a>　 /　{day}</div>
+<h1>DJI 眼镜与开放 FPV 日报</h1><div class="actions">{copy_button()}<a class="btn dark" href="../../matrix/">查兼容矩阵 →</a><a href="#sources">查看来源 ↓</a></div>
+<textarea hidden id="brief-text">{e(brief)}</textarea>
+<h2 id="brief">本期速览</h2><ol>{blurb}</ol>
+{markdown(detail,text,'../../')}
+<h2 id="sources">当期事件与证据</h2>
+{markdown(src,log,'../../')}
+</article>'''
+
+
+def build(check):
+    data=matrix()
+    files={}
+    days=sorted([p.parent.name for p in (ROOT/'daily').glob('????-??-??/brief.txt')],reverse=True)
+    day=days[0]
+    def page(path,title,active,content,desc):
+        files[path+'index.html']=shell(path,title,active,content,desc)
+    page('', 'DJI 眼镜与开放 FPV', '今日速览',front(day,len(days)),read(day)[3][0])
+    page('matrix/','兼容矩阵','兼容矩阵',matrix_view(),'眼镜与接收器 × 软件平台 × MOD × 天空端，按机型查版本、实测与原始证据。')
+    summary=ROOT/'summary.md'
+    page('summary/','阶段总结','阶段总结','<article class="paper long">'+markdown(summary,summary.read_text(),'../')+'</article>','按用途了解当前能用的设备组合、实测范围和限制。')
+    archive='<section class="intro"><h1>日报归档</h1><p>按日期回看速览、详报和当期原始记录。</p></section><section class="paper archive"><input id="search" type="search" placeholder="搜索日期、标题或速览" aria-label="搜索归档">'
+    feed=ET.Element('rss',version='2.0')
+    channel=ET.SubElement(feed,'channel')
+    for k,v in [('title','DJI 眼镜与开放 FPV 日报'),('link',URL),('description','社区进展、实测与兼容矩阵'),('language','zh-CN')]:
+        ET.SubElement(channel,k).text=v
+    for i,d in enumerate(days):
+        _,_,brief,notes,clock=read(d)
+        path='daily/'+d+'/'
+        page(path,d+' 日报','日报归档',report(d),notes[0])
+        title=notes[0].partition('。')[0]
+        archive+=f'<a href="../{path}" data-search="{e(d+" "+" ".join(notes))}"><time>{d}</time><div><h3>{e(title)}</h3><p>{e(" · ".join(line.partition("。")[0] for line in notes[1:4]))}</p></div><span>→</span></a>'
+        if i<30:
+            post=ET.SubElement(channel,'item')
+            stamp=datetime.fromisoformat(d+'T'+clock).replace(tzinfo=timezone(timedelta(hours=8)))
+            for key,v in [('title',d+' · '+title),('link',URL+path),('guid',URL+path),('pubDate',format_datetime(stamp)),('description','<br/><br/>'.join(map(e,notes)))]:
+                ET.SubElement(post,key).text=v
+    archive+='<p hidden id="empty">没有匹配的日报，试试其他关键词。</p></section>'
+    page('archive/','日报归档','日报归档',archive,'历史速览、技术详报与事件来源')
+    files['feed.xml']=ET.tostring(feed,encoding='unicode',xml_declaration=True)
+    for name,text in files.items():
+        p=OUT/name
+        if check:
+            if not p.exists() or p.read_text()!=text:
+                raise ValueError('Stale page: '+name)
+        else:
+            p.parent.mkdir(parents=True,exist_ok=True)
+            p.write_text(text)
+    print(f'{len(days)} editions, {len(data)} combinations, {len(files)} generated files')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check',action='store_true')
+    build(parser.parse_args().check)

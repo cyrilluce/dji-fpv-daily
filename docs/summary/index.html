@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阶段总结 · FPV 日报</title><meta name="description" content="按用途了解当前能用的设备组合、实测范围和限制。">
+<link rel="canonical" href="https://cyrilluce.github.io/dji-fpv-daily/summary/"><meta property="og:title" content="阶段总结 · FPV 日报">
+<meta property="og:description" content="按用途了解当前能用的设备组合、实测范围和限制。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/summary/">
+<link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml" title="FPV 日报">
+<script defer src="../assets/site.js"></script></head>
+<body data-base="../"><header><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mark.svg" width="40" height="35" alt="">FPV 日报</a>
+<nav><a href="../" class="">今日速览</a><a href="../matrix/" class="">兼容矩阵</a><a href="../archive/" class="">日报归档</a><a href="../summary/" class="current">阶段总结</a></nav>
+<div class="external"><a aria-label="RSS 订阅" title="RSS 订阅" href="../feed.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.3" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg></a>
+<a href="https://github.com/cyrilluce/dji-fpv-daily" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.8-1-2.3 4.8-.6 6.8-2.6 6.8-6.4 0-1.6-.6-2.7-1.6-3.7.3-1 .4-2.5-.2-3.6-1.4.1-2.8.7-4 1.6a14 14 0 0 0-6 0C8 2.8 6.4 2 5 2c-.5 1.2-.5 2.6-.1 3.6C3.8 6.7 3.3 8 3.3 9.4c0 3.6 1.8 5.6 6.6 6.3-.6.5-.9 1.2-.9 2.5"/></svg>GitHub</a></div></div></header>
+<main class="wrap"><article class="paper long"><h1 id="dji-眼镜与开放-fpv-进展总结">DJI 眼镜与开放 FPV 进展总结</h1>
+<p>更新至 2026-12-31 14:35（北京时间）　·　<a href="../">最新速览</a>　·　<a href="../archive/">全部日报</a>　·　<a href="../daily/2026-12-31/">本期证据</a></p>
+<h2 id="按用途选择接收方案">按用途选择接收方案</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>哪些组合已有证据</th>
+<th>还缺什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用 N3 飞模拟或练模拟器</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0" target="_blank" rel="noopener noreferrer">0900 与 1500 都有模拟包</a>。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/17" target="_blank" rel="noopener noreferrer">PC Display</a> 和 <a href="https://github.com/tinkerglass-org/tinkerglass-mod-screencast/pull/13" target="_blank" rel="noopener noreferrer">Screencast</a> 对应 1500</td>
+<td>新版弱信号表现和同场延迟对照</td>
+</tr>
+<tr>
+<td>用 DJI 眼镜收 HDZero</td>
+<td><a href="https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4" target="_blank" rel="noopener noreferrer">OpenOFDM 0.2.4</a> 有 G3 1600 和 N3 0900 实验包</td>
+<td>未见 N3 1500 对应包。丢图重锁和长时间使用仍需复测</td>
+</tr>
+<tr>
+<td>用 DJI 眼镜收 fpvOS</td>
+<td><a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md" target="_blank" rel="noopener noreferrer">G3 + P1 AIO</a> 有短飞记录。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md" target="_blank" rel="noopener noreferrer">N3 + P1</a> 有台架画面</td>
+<td>N3 实测未注明具体 P1 板型。不能推定原厂机载固件兼容</td>
+</tr>
+<tr>
+<td>用 G3 收 Walksnail</td>
+<td><a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">open-avatar + Moonlight</a> 近距离台架最长 19 分钟</td>
+<td>需要独立实飞与其他天空端复现</td>
+</tr>
+<tr>
+<td>用网卡替代专用接收器</td>
+<td><a href="https://github.com/Auburn/fpvDROID" target="_blank" rel="noopener noreferrer">RTL8812BU + fpvDROID</a> 有模拟与 HDZero 发布版</td>
+<td><a href="https://github.com/Auburn/fpvDROID/pull/220" target="_blank" rel="noopener noreferrer">网卡直收 fpvOS</a> 仍处提案阶段，未证实具体 AIO</td>
+</tr>
+<tr>
+<td>复用老眼镜</td>
+<td><a href="https://github.com/neonlightzz/tinkerv2" target="_blank" rel="noopener noreferrer">FPV Goggles V2</a> 单机已收模拟</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass/pull/382" target="_blank" rel="noopener noreferrer">Goggles 2 的 TinkerGlass 移植</a> 还没出图，两者是不同机型</td>
+</tr>
+<tr>
+<td>第三方遥控器控制 DJI</td>
+<td><a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md" target="_blank" rel="noopener noreferrer">RC Bridge 0.3.3</a> 作者报告 G3 配 Avata 2、O4 标准版和 Pro</td>
+<td>N3 适配、失联保护、原厂遥控恢复和独立复现仍需跟进</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="哪些结果值得优先复测">哪些结果值得优先复测</h2>
+<ol type="1">
+<li><strong>弱信号下的恢复能力。</strong> <a href="https://github.com/apoorv1in/tinkerglass-mod-fpvos/pull/2#issuecomment-8183820832" target="_blank" rel="noopener noreferrer">N3 旧移植版配 Ascent Lite+</a> 出现过丢图和花屏。后续比较要保留双方版本、带宽、机载型号、断链时长与复现次数。</li>
+<li><strong>多协议切换。</strong> <a href="https://github.com/Rockthecasbahh/open-avatar/compare/v0.9.0...v0.9.1" target="_blank" rel="noopener noreferrer">两个插件可以共装</a>，仍共用一套射频。重点看切换失败、原链路恢复和重启后的配对状态。</li>
+<li><strong>真实延迟。</strong> <a href="https://github.com/Auburn/fpvDROID/pull/240" target="_blank" rel="noopener noreferrer">fpvDROID 的分条绘制</a>、眼镜内部计时、<a href="https://www.reddit.com/r/fpv/comments/1ys3k06/dji_goggles_n3_analog_with_openn3display_v063_mod/" target="_blank" rel="noopener noreferrer">高速相机同场对比</a>测量范围不同，不能直接排名。</li>
+</ol>
+<h2 id="阅读说明">阅读说明</h2>
+<p>这里按用途维护当前判断。固件尾号 0900、1500、1600 分别指 01.00.0900、01.00.1500、01.00.1600。跨设备比较时同时核对机型、固件和插件版本。发布包只能证明有对应构建，台架出图也无法保证实飞可靠。</p>
+<p><a href="https://github.com/cyrilluce/dji-fpv-daily/blob/main/skills/dji-fpv-daily/references/sources.md">追踪清单与项目入口</a></p>
+</article></main>
+<footer class="wrap"><span>FPV 日报　/　独立社区资料汇编</span><span><a href="https://github.com/cyrilluce/dji-fpv-daily/blob/main/skills/dji-fpv-daily/references/sources.md">信息源</a>　<a href="../feed.xml">RSS</a>　<a href="https://github.com/cyrilluce/dji-fpv-daily/issues">提交反馈 ↗</a></span></footer>
+<div id="notice" role="status"></div></body></html>

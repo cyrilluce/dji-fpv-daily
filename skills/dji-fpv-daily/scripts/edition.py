@@ -7,6 +7,8 @@ from urllib.parse import unquote, urlparse
 
 
 def build(root, repo, check):
+    owner, project = repo.split("/")
+    site = f"https://{owner}.github.io/{project}/"
     folder = root / "daily"
     dates = sorted((d.name for d in folder.iterdir() if d.is_dir() and
                     re.fullmatch(r"\d{4}-\d{2}-\d{2}", d.name)), reverse=True)
@@ -19,7 +21,7 @@ def build(root, repo, check):
         p = folder / day
         brief = (p / "brief.txt").read_text(encoding="utf-8").strip()
         link = f"https://github.com/{repo}/tree/main/daily/{day}"
-        if not brief.endswith(link) or day.replace("-", ".") not in brief.splitlines()[0]:
+        if not brief.endswith((link, f"{site}daily/{day}/")) or day.replace("-", ".") not in brief.splitlines()[0]:
             raise ValueError(f"{day}: check date and final URL in brief.txt")
         if day == dates[0]:
             latest = brief.rsplit("\n", 1)[0].rstrip()
@@ -44,7 +46,9 @@ def build(root, repo, check):
 
 关注 DJI 眼镜、模拟与数字图传、网卡接收、开放硬件和遥控联动。每期区分软件发布、台架测试与实飞记录。
 
-**[阅读 {day} 详报](daily/{day}/README.md)**　·　[复制群聊速览](daily/{day}/brief.txt)　·　[每日事件与来源](daily/{day}/sources.md)
+**[打开日报网站]({site})　·　[在线兼容矩阵]({site}matrix/)　·　[订阅 RSS]({site}feed.xml)**
+
+[阅读 {day} 详报](daily/{day}/README.md)**　·　[复制群聊速览](daily/{day}/brief.txt)　·　[每日事件与来源](daily/{day}/sources.md)
 
 [阶段总结](summary.md)　·　[历期日报](daily/README.md)　·　[追踪清单](skills/dji-fpv-daily/references/sources.md)
 
@@ -56,6 +60,7 @@ def build(root, repo, check):
 
 ## 如何使用
 
+- [网站与数据维护说明](tools/README.md) · [兼容矩阵数据](docs/compatibility.json)
 - 分享本页，读者始终看到最近一期。分享日期目录，读者会打开指定日期的内容。
 - [阶段总结](summary.md)按用途整理当前结论。历史日报保留当期的版本范围和证据，后续更正注明日期。
 - [日报 Skill](skills/dji-fpv-daily/SKILL.md) 包含检索、核对与编排流程。可在本仓库中让 Codex 读取该文件，或把整个 [dji-fpv-daily](skills/dji-fpv-daily/) 目录放到本地技能目录。安装技能本身不会创建定时任务或授权推送。
