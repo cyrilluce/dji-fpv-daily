@@ -75,9 +75,9 @@ async function check(browser) {
   await page.reload();
   await page.waitForSelector('.cross');
   assert.deepEqual(await ids(), expected);
-  const colors = () => page.locator('.cross button[data-status]').evaluateAll(cells => cells.map(c => getComputedStyle(c).backgroundColor));
+  const colors = () => page.locator('.cross [data-status]:not([data-status=""])').evaluateAll(cells => cells.map(c => getComputedStyle(c).backgroundColor));
   const light = await colors();
-  assert.equal(light.length, expected.length);
+  assert.equal(light.length, new Set(expected.map(i=>data[i].hardware+'|'+data[i].air)).size);
   await page.emulateMedia({ colorScheme: 'dark' });
   assert.notDeepEqual(await colors(), light);
   await page.click('[type="reset"]');
@@ -92,27 +92,19 @@ async function check(browser) {
     'DJI Goggles Integra','DJI FPV Goggles V2','DJI FPV Goggles V1']);
   const stock = ['O4 Air Unit Pro','O4 Air Unit','O3 Air Unit','DJI FPV Air Unit（初代）','Avata 2','Neo'];
   assert.deepEqual(cols.slice(-stock.length), stock);
-  const key = r => JSON.stringify([r.hardware,r.software,r.mod,r.air,r.feature,r.reception]);
+  const key = r => JSON.stringify([r.hardware,r.air]);
   const options = await page.locator('.cross button').evaluateAll(buttons => buttons.map(b =>
     [(b.dataset.ids || b.dataset.id).split(',').map(Number), b.closest('tr').sectionRowIndex,
-     b.closest('td').cellIndex, b.innerText, b.dataset.status, b.querySelector('strong span')?.textContent || '']));
+     b.closest('td').cellIndex, b.innerText,b.dataset.status,b.childElementCount]));
   assert.equal(options.length, new Set(data.map(key)).size);
-  for (const [records, row, col, text, status, tag] of options) {
+  for (const [records,row,col,text,status,children] of options) {
     const r = data[records[0]];
-    const mixed = data.some(v => v.hardware===r.hardware && v.air===r.air && v.feature!==r.feature);
-    assert.equal(tag.includes('图传'), mixed && r.feature==='图传');
-    assert.equal(tag.includes('遥控'), r.feature==='遥控');
-    const states = records.map(i => data[i].status);
-    assert(states.includes(status));
-    if (states.includes('实飞记录')) assert.equal(status, '实飞记录');
-    else if (states.includes('实机验证') && !states.includes('官方支持')) assert.equal(status, '实机验证');
-    assert(records.every(i => key(data[i]) === key(r)));
-    assert.deepEqual([rows[row], cols[col]], [r.hardware, r.air]);
-    const detail = r.stability === '多方试飞' ? '多方实飞' : r.stability;
-    assert(text.includes(r.status) || (detail && text.includes(detail)));
-    for (const value of [r.software,r.firmware,r.mod,r.build]) {
-      if (value && value !== '未注明') assert(text.includes(value), value + ' missing in ' + text);
-    }
+    assert.equal(children,0);
+    assert(text.length<=18 && !text.includes('\\n'));
+    assert(records.every(i=>key(data[i])===key(r)));
+    assert.deepEqual([rows[row],cols[col]],[r.hardware,r.air]);
+    if(records.some(i=>data[i].feature!==r.feature))assert.equal(text,'图传与遥控分看');
+    if(status)assert.equal(status,r.maturity);
   }
   for (const card of await page.locator('.cross button[data-ids]').all()) {
     const members = (await card.getAttribute('data-ids')).split(',').map(Number);
@@ -123,8 +115,13 @@ async function check(browser) {
       const r = data[id];
       const detail = page.locator('[data-version="'+id+'"]');
       const text = await detail.textContent();
-      for (const value of [r.note,r.status,r.build,r.softwareVersion,r.latency?.result,r.latency?.test]) {
+      for (const value of [r.software,r.mod,r.feature,r.reception,r.note,r.status,r.issue?.text,r.verification,r.versionType,r.build,r.softwareVersion,r.latency?.result,r.latency?.test]) {
         if (value) assert(text.includes(value),value);
+      }
+      for(const f of r.flights||[]) {
+        const flight=detail.locator('.flight').filter({hasText:f.scope});
+        assert((await flight.textContent()).includes(f.detail));
+        assert.equal(await flight.locator('a').getAttribute('href'), f.source);
       }
       const urls = await detail.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href')));
       for(const url of [r.source,r.fixSource,...(r.reports||[]).map(x=>x.source)].filter(Boolean)) assert(urls.includes(url));
@@ -157,7 +154,7 @@ async function check(browser) {
   }
   await page.click('[data-feature="图传"]');
   assert.deepEqual(await ids(),matching(r=>r.feature==='图传'));
-  assert.equal(await page.locator('.cross strong span').filter({hasText:'图传'}).count(),0);
+  assert(!(await page.locator('.cross').innerText()).includes('图传与遥控分看'));
   await page.click('[data-field="reception"] summary');
   for(const method of ['独立接收器','网卡接收'])await page.check('input[value="'+method+'"]');
   await page.keyboard.press('Escape');
@@ -180,11 +177,10 @@ async function check(browser) {
   const release = data.findIndex(r => r.software === 'Visor' && r.highlight === '插件稳定版');
   assert(visor >= 0 && release >= 0);
   const cell = page.locator('.cross button[data-ids]').first();
-  const stockText = await cell.innerText();
-  assert.equal(await cell.getAttribute('data-status'), '实飞记录');
+  await cell.click();
+  const stockText=await page.locator('[data-version="'+release+'"]').textContent();
   assert(stockText.includes('DJI 固件 ' + data[release].firmware));
   assert(!stockText.includes('Visor Core ' + data[release].firmware));
-  await cell.click();
   const compared = page.locator('[data-version="'+visor+'"]');
   await compared.locator('summary').click();
   const record = await compared.innerText();
@@ -197,14 +193,16 @@ async function check(browser) {
   await page.goto(base + 'matrix/?hardware=DJI+Goggles+3&software=TinkerGlass&mod=Analog+FPV');
   await page.waitForSelector('.cross');
   assert.equal(await page.locator('.cross button').count(), 1);
-  assert.equal(await cell.getAttribute('data-status'), '实飞记录');
-  assert((await cell.innerText()).includes('多方实飞'));
-  const latest = data.find(r => r.hardware === 'DJI Goggles 3' && r.mod === 'Analog FPV' && r.highlight === '最新发布');
-  assert((await cell.innerText()).includes('最新发布 ' + latest.build));
+  assert.equal(await cell.innerText(),'正式版 · 待验证');
+  await cell.click();
+  const latest=data.find(r=>r.hardware==='DJI Goggles 3'&&r.mod==='Analog FPV'&&r.highlight==='最新发布');
+  assert((await page.locator('.variant[open] summary').innerText()).includes('最新发布 '+latest.build));
+  assert((await page.locator('dialog').textContent()).includes('多方实飞'));
+  await page.keyboard.press('Escape');
   await page.click('[data-field="status"] summary');
   await page.check('input[value="实机验证"]');
   await page.keyboard.press('Escape');
-  assert.equal(await page.locator('.cross button').first().getAttribute('data-status'), '实机验证');
+  assert.deepEqual(await ids(),matching(r=>r.hardware==='DJI Goggles 3'&&r.software==='TinkerGlass'&&r.mod==='Analog FPV'&&r.status==='实机验证'));
   assert(!(await page.locator('.cross').innerText()).includes('多方实飞'));
   await page.click('[data-field="status"] summary');
   await page.click('[data-field="status"] button');
@@ -237,7 +235,7 @@ async function check(browser) {
   assert.deepEqual(legacy.getAll('stability').sort(), ['暂无实飞','连续运行'].sort());
   assert.deepEqual(await ids(), data.flatMap((r,i) =>
     r.status === '实机验证' && (!r.stability || r.stability === '连续运行') ? [i] : []));
-  assert(!(await page.locator('#matrix').innerText()).includes('台架'));
+  assert(!(await page.locator('#matrix').innerText()).includes('仅台架'));
   await page.goto(base + 'matrix/?stability=实飞稳定');
   await page.waitForSelector('#clear, .cross');
   assert.deepEqual(await ids(), data.flatMap((r,i) => r.stability === '实飞稳定' ? [i] : []));
@@ -248,49 +246,105 @@ async function check(browser) {
   assert.deepEqual((await quick('air')).slice(1), cols.slice(1));
 
   // Separating functions and reception methods must survive version grouping.
-  const video = {...latest, status:'实机验证', stability:undefined};
+  const video = {...latest, status:'实机验证', maturity:'实验阶段', verification:'地面测试', stability:undefined};
   await page.route('**/compatibility.json', route => route.fulfill({json: [
-    {...video, feature:'遥控', reception:null, status:'待验证'},
+    {...video, feature:'遥控', reception:null, status:'待验证',maturity:'待验证'},
     video, {...video, build:'older', highlight:undefined},
-    {...video, reception:'独立接收器', status:'项目支持'}
+    {...video, reception:'独立接收器', status:'项目支持',maturity:'待验证'}
   ]}));
   await page.goto(base+'matrix/');
   await page.waitForSelector('.cross');
-  assert.deepEqual(await page.locator('.cross button').evaluateAll(cards=>cards.map(c=>c.dataset.status)),
-    ['实机验证','项目支持','待验证']);
-  assert.deepEqual(await page.locator('.cross strong span').allTextContents(),
-    ['图传 · 眼镜直收 · 2 条 ›','图传 · 独立接收器','遥控']);
+  assert.equal(await cell.innerText(),'图传与遥控分看');
+  await cell.click();
+  assert.equal(await page.locator('.variant').count(),4);
+  assert.equal(await page.locator('.variant[open]').count(),0);
+  await page.keyboard.press('Escape');
   await page.unroute('**/compatibility.json');
 
-  // Only the matching fix retires an alert. Keep the old incident searchable.
-  const repair = {...latest, build: '0.7.1', firmware: 'paired', highlight: '修复版', status: '实机验证', stability: '修复待复测'};
-  const incident = {...repair, build: '0.7.0', highlight: undefined, status: '实测异常', stability: undefined,
-    source: 'https://example.org/issue', fixSource: repair.source};
-  const other = {...incident, build: '0.7.2', firmware: 'other', source: 'https://example.org/other', fixSource: undefined};
-  await page.route('**/compatibility.json', route => route.fulfill({json: [incident,repair,other]}));
-  await page.goto(base + 'matrix/');
-  assert.equal(await cell.getAttribute('data-status'), '实机验证');
-  assert.equal(await cell.locator('[data-status="实测异常"]').innerText(), '0.7.2 · 实测异常');
-  await page.fill('input[name="q"]','0.7.0');
-  assert.equal(await page.locator('.cross button').first().getAttribute('data-status'), '实测异常');
-  await page.fill('input[name="q"]','paired');
-  assert(!(await cell.innerText()).includes('实测异常'));
-  assert((await cell.innerText()).includes('修复待复测'));
-  assert.match(await cell.getAttribute('title'), /0\.7\.0.*实测异常/);
-  await page.unroute('**/compatibility.json');
-
-  // A new failure must remain visible even when an older build was stable.
-  await page.route('**/compatibility.json', route => route.fulfill({json: [
-    {...latest, build: 'older', highlight: undefined, status: '实飞记录', stability: '实飞稳定'},
-    {...latest, build: 'newer-rc', highlight: undefined, status: '实机验证', stability: undefined},
-    {...latest, build: 'newer', status: '实测异常', stability: undefined}
+  // A historical flight, failed package and repair all retain their own verdicts.
+  const repair = {...video, build:'patch', highlight:'修复版',stability:'修复待复测'};
+  const incident = {...video,versionType:'测试版',build:'broken', maturity:'无法正常使用', status:'实测异常',
+    source:'https://example.org/issue', fixSource:repair.source};
+  await page.route('**/compatibility.json',route=>route.fulfill({json:[
+    {...latest,build:'older',highlight:undefined,status:'实飞记录',verification:'长期实飞',maturity:'稳定可用'},
+    incident, repair, {...latest,build:'fresh'}
   ]}));
-  await page.goto(base + 'matrix/');
-  assert.equal(await cell.getAttribute('data-status'), '实飞记录');
-  assert((await cell.innerText()).includes('实飞稳定 · older'));
-  assert.equal(await cell.locator('[data-status="实测异常"]').innerText(), '最新发布 newer · 实测异常');
-  await page.fill('input[name="q"]', 'newer');
-  assert.equal(await cell.getAttribute('data-status'), '实机验证');
-  assert(!(await cell.innerText()).includes('实飞稳定'));
+  await page.goto(base+'matrix/');
+  assert.equal(await cell.innerText(),'正式版 · 待验证');
+  await cell.click();
+  assert((await page.locator('.variant[open] summary').innerText()).includes('fresh'));
+  assert.equal(await page.locator('.variant').count(),4);
+  await page.keyboard.press('Escape');
+  // Compare the actual PNG text colors to the page, without writing to the system clipboard.
+  await page.evaluate(()=>{
+    const draw=CanvasRenderingContext2D.prototype.fillText;
+    window.ink={};
+    CanvasRenderingContext2D.prototype.fillText=function(text,...args) {
+      window.ink[text]=this.fillStyle;
+      draw.call(this,text,...args);
+    };
+    Object.defineProperty(navigator,'clipboard',{value:{async write([item]) {
+      window.exported=(await item.getType('image/png')).size;
+    }}});
+  });
+  await page.click('#copy-matrix');
+  await page.waitForFunction(()=>window.exported);
+  assert(await page.locator('.cross button').evaluateAll(labels=>{
+    const ctx=document.createElement('canvas').getContext('2d');
+    return labels.every(el=>{
+      ctx.fillStyle=getComputedStyle(el).color;
+      return window.ink[el.textContent]===ctx.fillStyle;
+    });
+  }));
+  assert(!(await page.evaluate(()=>Object.keys(window.ink))).some(s=>s.includes('older')||s.includes('broken')));
+  await page.fill('input[name="q"]','broken');
+  assert.equal(await page.locator('.cross button').getAttribute('data-status'),'无法正常使用');
+  await page.unroute('**/compatibility.json');
+
+  await page.setViewportSize({width:375,height:812});
+  await page.goto(base+'matrix/?hardware=DJI+Goggles+N3&air=P1+AIO');
+  await page.waitForSelector('.cross');
+  const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+  assert(await fits());
+  assert.equal(await cell.innerText(),'自编译版 · 实验阶段');
+  await cell.click();
+  assert.equal(await page.locator('.variant').count(),4);
+  assert.equal(await page.locator('.variant summary [data-status="实验阶段"]').count(),2);
+  assert((await page.locator('.variant[open] summary').innerText()).includes('c382a9a9'));
+  assert((await page.locator('.variant[open]').innerText()).includes('936.6 ms'));
+  assert((await page.locator('dialog').textContent()).includes('0.2.0-beta.1'));
+  assert(await page.locator('dialog').evaluate(el=>el.scrollWidth<=el.clientWidth));
+  await page.keyboard.press('Escape');
+  assert(!(await page.locator('#criteria').evaluate(el=>el.open)));
+  await page.click('#criteria > summary');
+  for(const [field,value] of [['maturity','实验阶段'],['verification','个人实飞'],['versionType','自编译版'],['build','c382a9a9（本地构建）']]) {
+    await page.click('[data-field="'+field+'"] summary');
+    await page.check('input[name="'+field+'"][value="'+value+'"]');
+    await page.keyboard.press('Escape');
+  }
+  await page.reload();
+  await page.waitForSelector('.cross');
+  assert.deepEqual(await ids(),matching(r=>r.hardware===hardware[0]&&r.air==='P1 AIO'&&r.build?.startsWith('c382a9a9')));
+  await page.click('[data-view="list"]');
+  assert(await fits());
+  assert((await page.locator('.list tbody').innerText()).includes('936.6 ms'));
+  await page.goto(base+'matrix/?hardware=DJI+Goggles+N3&air=P1+AIO&build=0.2.0-beta.1');
+  assert.equal(await page.locator('.cross button').innerText(),'测试版 · 待验证');
+  await page.click('[type="reset"]');
+  await page.waitForFunction(()=>!location.search);
+  assert.deepEqual(await ids(),data.map((_,i)=>i));
+  await page.goto(base+'matrix/?performance=表现未说明&performance=有明显问题');
+  await page.waitForSelector('.cross');
+  assert.deepEqual(await ids(),matching(r=>r.flights?.some(f=>['表现未说明','有明显问题'].includes(f.performance))));
+  await page.goto(base+'matrix/?performance=暂无实飞');
+  await page.waitForSelector('.cross');
+  assert.deepEqual(await ids(),matching(r=>!r.flights?.length));
+  await page.goto(base+'matrix/?maturity=稳定可用');
+  await page.waitForSelector('#clear, .cross');
+  assert.deepEqual(await ids(),matching(r=>r.maturity==='稳定可用'));
+  await page.goto(base+'matrix/?status=已移除');
+  assert((await page.locator('.cross').innerText()).includes('已移除 · 不适用'));
+  await page.goto(base+'matrix/?q=无对应包');
+  assert((await page.locator('.cross').innerText()).includes('无对应包 · 待验证'));
 }
 chromium.launch({ channel: 'chrome' }).then(browser => check(browser).finally(() => browser.close()));

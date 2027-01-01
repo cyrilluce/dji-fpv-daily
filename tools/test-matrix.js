@@ -4,57 +4,68 @@ import { prepareMatrix, summarize } from '../docs/assets/matrix.js';
 
 const rules={
   scheme:['hardware','software','mod','air','feature','reception'],
-  features:['图传','遥控'],highlights:['最新发布','修复版','同场对照'],
-  statuses:['实飞记录','实机验证','待验证','实测异常']
+  features:['图传','遥控'],highlights:['最新发布','近期实测','修复版','同场对照'],
+  grades:['稳定可用','初步可用','实验阶段','无法正常使用','待验证']
 };
 const sample={
   hardware:'DJI Goggles 3',software:'Platform',mod:'Analog',air:'5.8G 模拟',feature:'图传',reception:'眼镜直收',
-  firmware:'未注明',airFirmware:'未注明',release:'发布包',checked:'2026-12-31',status:'实机验证'
+  maturity:'实验阶段',versionType:'开发版',verification:'地面测试',firmware:'未注明',airFirmware:'未注明',release:'发布包',checked:'2026-12-31',status:'实机验证'
 };
 
-test('历史实飞决定底色，发布版和同场延迟各自带版号',()=>{
-  const records=[
-    {...sample,build:'old',status:'实飞记录',stability:'多方试飞',highlight:'同场对照',
-      latency:{type:'首像素',result:'12 ms'}},
-    {...sample,build:'new',highlight:'最新发布'}
-  ];
-  const matrix=prepareMatrix(records,rules);
-  const {rows}=summarize(matrix).grid;
-  const [card]=rows[0].cells[0];
-  assert.deepEqual(card.ids,[1,0]);
-  assert.equal(card.status,'实飞记录');
-  assert.equal(card.tag,'2 条');
-  assert.deepEqual(card.lines.map(l=>l.text),['多方实飞 · old','最新发布 new · 实机验证','old · 首像素 · 12 ms']);
-  const filtered=summarize(matrix,[matrix.data[1]],{filtered:true}).grid;
-  assert.deepEqual(filtered.legend.map(l=>l.status),['实机验证']);
-  assert.equal(filtered.rows[0].cells[0][0].tag,'');
-  assert(!JSON.stringify(filtered).includes('12 ms'));
-  assert.deepEqual(summarize(matrix).grid.rows,rows);
+const cell=(matrix,rows)=>summarize(matrix,rows).grid.rows[0].cells[0];
+
+test('同格只显示当前正式版，乱序、筛选和导出不改变评级',()=>{
+  const stable={...sample,versionType:'正式版',build:'1.0',verification:'长期实飞',maturity:'稳定可用'};
+  const beta={...sample,versionType:'测试版',build:'1.1-beta',verification:'个人实飞',maturity:'无法正常使用',
+    flights:[{scope:'第一飞',performance:'本次未见异常'},{scope:'重连',performance:'有明显问题'}]};
+  const next={...sample,versionType:'正式版',build:'1.1',highlight:'最新发布',verification:'理论支持',maturity:'待验证'};
+  for(const input of [[beta,stable,next],[next,beta,stable],[stable,next,beta]]) {
+    const matrix=prepareMatrix(input,rules);
+    assert.equal(cell(matrix).name,'正式版 · 待验证');
+    assert.deepEqual(cell(matrix).ids.map(i=>matrix.data[i].build),['1.1','1.0','1.1-beta']);
+    assert.deepEqual(summarize(matrix).grid.legend.map(l=>l.status),['待验证']);
+    assert.equal(cell(matrix,matrix.data.filter(r=>r.build!=='1.1')).name,'正式版 · 稳定可用');
+    const matched=matrix.data.filter(r=>r.performance.includes('本次未见异常'));
+    assert.equal(cell(matrix,matched).name,'测试版 · 无法正常使用');
+    assert.deepEqual(matched[0].flightLines,['第一飞｜本次未见异常','重连｜有明显问题']);
+  }
 });
 
-test('修复版只收起对应故障，筛选掉修复版后恢复原告警',()=>{
-  const failure={...sample,build:'old',status:'实测异常',fixSource:'fix'};
-  const matrix=prepareMatrix([failure,{...sample,build:'patch',highlight:'修复版',source:'fix',stability:'修复待复测'},
-    {...sample,build:'later',status:'实测异常'}],rules);
-  const {rows,legend}=summarize(matrix).grid;
-  const [card]=rows[0].cells[0];
-  assert.deepEqual(legend.map(l=>l.status),['实机验证','实测异常']);
-  assert.deepEqual(card.lines.filter(l=>l.warning),[{text:'later · 实测异常',warning:'实测异常'}]);
-  assert(card.title.includes('old · 实测异常'));
-  const old=summarize(matrix,[matrix.data[0]],{filtered:true}).grid;
-  assert.equal(old.rows[0].cells[0][0].status,'实测异常');
+test('未标明当前版本且结论有分歧时保留中性入口，修复不抹除旧故障',()=>{
+  const failure={...sample,build:'old',status:'实测异常',maturity:'无法正常使用',fixSource:'fix'};
+  const patch={...sample,build:'patch',highlight:'修复版',source:'fix',stability:'修复待复测'};
+  for(const pair of [[failure,patch],[patch,failure]]) {
+    const matrix=prepareMatrix(pair,rules);
+    assert.equal(cell(matrix).name,'分版本查看');
+    assert.equal(cell(matrix).status,null);
+    assert(!cell(matrix).expand);
+    assert.equal(cell(matrix,matrix.data.filter(r=>r.fixSource)).status,'无法正常使用');
+  }
 });
 
-test('同格的图传和遥控互不借用状态，空格和纯图传不添加角标',()=>{
-  const matrix=prepareMatrix([{...sample,feature:'遥控',reception:null,status:'待验证'},sample,
-    {...sample,hardware:'DJI Goggles N3',air:'HDZero',note:'<原始证据>'}],rules);
+test('近期实测先于未测预发布，所有构建在同一弹窗且不向其他板型借色',()=>{
+  const recent={...sample,air:'P1 AIO',versionType:'自编译版',build:'local',highlight:'近期实测'};
+  const beta={...recent,versionType:'测试版',build:'beta',highlight:'最新发布',verification:'证据不足',maturity:'待验证'};
+  for(const rows of [[recent,beta],[beta,recent]]) {
+    const matrix=prepareMatrix([...rows,{...beta,air:'P1（未分型）'}],rules);
+    assert.equal(cell(matrix).name,'自编译版 · 实验阶段');
+    assert(cell(matrix).expand);
+    assert.deepEqual(cell(matrix).ids.map(i=>matrix.data[i].build),['local','beta']);
+    assert.equal(summarize(matrix).grid.rows[0].cells[1].name,'测试版 · 待验证');
+    assert.equal(cell(matrix,matrix.data.filter(r=>r.build==='beta')).status,'待验证');
+  }
+});
+
+test('图传和遥控共用入口但互不背书，空格不等于待验证',()=>{
+  const matrix=prepareMatrix([{...sample,feature:'遥控',reception:null,maturity:'待验证'},sample,
+    {...sample,hardware:'DJI Goggles N3',air:'HDZero'}],rules);
   const {columns,rows,legend}=summarize(matrix).grid;
   assert.deepEqual(columns,['地面硬件','5.8G 模拟','HDZero']);
-  assert.deepEqual(rows[0].cells[0].map(c=>[c.tag,c.status]),[['图传','实机验证'],['遥控','待验证']]);
-  assert.deepEqual(rows[0].cells[1],[]);
-  assert.equal(rows[1].cells[1][0].tag,'');
-  assert.equal(rows[1].cells[1][0].title,'<原始证据>');
-  assert.deepEqual(legend.map(l=>l.status),['实机验证','待验证',null]);
+  assert.equal(rows[0].cells[0].name,'图传与遥控分看');
+  assert.equal(rows[0].cells[0].ids.length,2);
+  assert.equal(rows[0].cells[1],null);
+  assert.equal(cell(matrix,[matrix.data[0]]).name,'遥控 · 开发版 · 待验证');
+  assert.deepEqual(legend.map(l=>l.status),['实验阶段',null]);
 });
 
 test('列表和空结果只统计方案与记录，不生成交叉表',()=>{

@@ -11,6 +11,10 @@
     "reception": "眼镜直收",
     "release": "发布包",
     "status": "项目支持",
+    "versionType": "正式版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "适配 0900，改进弱信号恢复、PAL 锁定与录像慢放。旧版的实飞结果不能直接套用。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.10.0",
     "checked": "2026-12-31"
@@ -26,11 +30,21 @@
     "feature": "图传",
     "reception": "眼镜直收",
     "release": "发布包",
-    "status": "实机验证",
-    "note": "1500 适配分支用 NTSC 相机在真机上验证了画面接收、搜台、录像和切回 O4。这次未测 PAL 或实飞。",
-    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93",
+    "status": "项目支持",
+    "versionType": "正式版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "N3 1500 需配合开发版 TinkerGlass。真机测试来自 PR #93，未确认下载包复测。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0",
     "checked": "2026-12-31",
-    "highlight": "最新发布"
+    "highlight": "最新发布",
+    "reports": [
+      {
+        "title": "适配分支地面测试",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles 3",
@@ -43,15 +57,19 @@
     "feature": "图传",
     "reception": "眼镜直收",
     "release": "发布包 · 项目标为稳定",
-    "status": "实机验证",
-    "note": "项目将 G3 1600 标为稳定。0.11.0 的发布说明明确 G3 没有新增变化。这次用 NTSC 相机在真机上复测了画面接收、搜台、录像和切回 O4，未测这版的端到端延迟。其他版本的实飞另列。",
-    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93",
+    "status": "项目支持",
+    "versionType": "正式版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "项目将 G3 1600 标为稳定，发布说明称本版 G3 无新增变化。真机测试来自 PR #93，未确认下载包复测。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0",
     "checked": "2026-12-31",
     "highlight": "最新发布",
     "reports": [
       {
-        "title": "0.11.0 发布说明",
-        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0"
+        "title": "适配分支地面测试",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93"
       },
       {
         "title": "G3 与 N3 分机型状态",
@@ -71,10 +89,29 @@
     "reception": "眼镜直收",
     "release": "历史版本",
     "status": "实飞记录",
-    "note": "12 月 19 日，一副 N3 以 10 MHz 连续接收 23 分钟，20 MHz 另飞数分钟，未见射频重启或采样丢失。项目次日转述其他飞手也试飞过，缺同构建独立日志。",
+    "versionType": "未知",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": null,
+    "note": "12 月 19 日，一副 N3 以 10 MHz 连续接收 23 分钟，20 MHz 另飞数分钟，未见射频重启或采样丢失。项目次日转述其他飞手试飞后未报告问题，含 PAL，缺同构建独立日志。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md",
     "checked": "2026-12-31",
-    "stability": "多方试飞"
+    "flights": [
+      {
+        "pilot": "项目测试者",
+        "scope": "12 月 19 日 · 10 MHz",
+        "performance": "表现未说明",
+        "detail": "NTSC 连续接收 23 分钟，无射频重启和采样丢失。弱信号下飞手偏好 10 MHz，未说明整体异常情况。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md"
+      },
+      {
+        "pilot": "项目测试者",
+        "scope": "同日 · 20 MHz",
+        "performance": "表现未说明",
+        "detail": "另飞数分钟，颜色较好，未重启或丢样。次日转述其他飞手的反馈未锁定同一构建和制式。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles 3",
@@ -88,7 +125,14 @@
     "reception": "眼镜直收",
     "release": "历史实测",
     "status": "实飞记录",
-    "note": "Joshua Bardwell 在两副 G3 上同场对照。使用 20 MHz 和四天线。穿过树木和建筑遮挡时有画面破碎。评测未注明原厂固件号和连续运行时长。版本仅对应此次试飞。",
+    "versionType": "开发版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "树木和建筑遮挡下出现画面破碎。"
+    },
+    "note": "Joshua Bardwell 在两副 G3 上同场对照。使用 20 MHz 和四天线。穿过树木和建筑遮挡时有画面破碎。评测未注明原厂固件号和连续运行时长。版本仅对应此次试飞。开发版指 TinkerGlass 平台，插件发行通道未核。",
     "source": "https://www.fpvknowitall.com/visor-vs-tinkerglass-dji-goggles-3/",
     "checked": "2026-12-31",
     "softwareVersion": "0.5.0 dev",
@@ -98,7 +142,16 @@
       "result": "平均 12.67 ms",
       "test": "评测者用微控制器测到首个像素出现，未列明计时起点、样本数和最差值。仅用于本次同场对照，不能与光源到屏幕的整链路结果直接比较。"
     },
-    "highlight": "同场对照"
+    "highlight": "同场对照",
+    "flights": [
+      {
+        "pilot": "Joshua Bardwell",
+        "scope": "同场对照 · 20 MHz",
+        "performance": "有轻微问题",
+        "detail": "四天线，树木和建筑遮挡下有画面破碎。评测者认为总体表现良好。与 Visor 同一次对照。",
+        "source": "https://www.fpvknowitall.com/visor-vs-tinkerglass-dji-goggles-3/"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles 3",
@@ -112,14 +165,25 @@
     "reception": "眼镜直收",
     "release": "历史版本",
     "status": "实飞记录",
+    "versionType": "未知",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": {
+      "impact": "风险提示",
+      "text": "同文提示 20 MHz 回退增益路径可能导致重启断图数秒，本次未触发回退。"
+    },
     "note": "早期四天线 20 MHz 实飞约 9 分钟，没有射频重启，10 秒内采样丢失最多 0.04%。与延迟测试分开记录，未核到两次测试的构建号。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md",
     "checked": "2026-12-31",
-    "latency": {
-      "type": "端到端",
-      "result": "约 27 ms",
-      "test": "项目在 12 月 18 日前用 240 fps 高速相机拍摄 NTSC 镜头到目镜的延迟。同相机比 Skyzone 04X Pro 约多 6 ms。未给样本数、最差值或精确构建号。"
-    }
+    "flights": [
+      {
+        "pilot": "项目测试者",
+        "scope": "20 MHz · 约 9 分钟",
+        "performance": "表现未说明",
+        "detail": "四天线，10 秒内采样损失最高 0.04%，无射频重启，未触发回退增益。未给整体画面评价。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles 3",
@@ -133,10 +197,23 @@
     "reception": "眼镜直收",
     "release": "历史版本",
     "status": "实飞记录",
-    "note": "作者报告了真机测试和几次短飞的结果，只测了一种天空端，未验证距离和长航时。",
+    "versionType": "测试版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": null,
+    "note": "作者报告真机出图并完成几次短飞，只测了一种天空端，未验证距离和长航时。项目称为早期 Alpha，文档提交不等于试飞构建号。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md",
     "checked": "2026-12-31",
-    "stability": "短飞验证"
+    "stability": "短飞验证",
+    "flights": [
+      {
+        "pilot": "项目作者",
+        "scope": "早期 Alpha · 数次短飞汇总",
+        "performance": "表现未说明",
+        "detail": "一块 BETAFPV P1 AIO 可配对出图，未列每次表现、距离或长时间接收结果。",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles N3",
@@ -150,7 +227,14 @@
     "reception": "眼镜直收",
     "release": "开发版实测",
     "status": "实飞记录",
-    "note": "cyrilluce 本人补飞明确为 P1 AIO。重连时仍有延迟尖峰，原因未定。未再现此前 80 秒低码率，但触发条件与固件有变，待独立复测。不能据此验证 Beta 1 下载包。",
+    "versionType": "自编译版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "5 MHz 重连恢复期间仍出现高延迟。"
+    },
+    "note": "cyrilluce 本人补飞明确为 P1 AIO。重连时仍有延迟尖峰，原因未定。未再现此前 80 秒低码率，但触发条件与固件有变，待独立复测。不能据此验证 Beta 1 下载包。板型为 BETAFPV P1 AIO（betafpv,p1-aio），接收日志中的 P1 Air 不能区分板型。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499",
     "checked": "2027-01-01",
     "reports": [
@@ -165,13 +249,27 @@
       {
         "title": "天空端积压与面板同步仍待处理",
         "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8263354760"
+      },
+      {
+        "title": "同一飞手的板型与接收日志对照",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32"
       }
     ],
     "latency": {
       "type": "机内计时",
-      "result": "延迟下界峰值 936.6 ms",
+      "result": "重连恢复时延迟下界峰值 936.6 ms",
       "test": "1080p60，low_power=0、strips=4，20 → 5 → 20 MHz 恢复阶段日志，非光学端到端。"
-    }
+    },
+    "flights": [
+      {
+        "pilot": "cyrilluce",
+        "scope": "补飞 · 1080p60",
+        "performance": "有明显问题",
+        "detail": "天空端 6954d4e3，low_power=0、strips=4。20 → 5 → 20 MHz 恢复阶段机内延迟下界峰值 936.6 ms。未重现 80 秒低码率不代表已修复。",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499"
+      }
+    ],
+    "highlight": "近期实测"
   },
   {
     "hardware": "DJI Goggles N3",
@@ -185,7 +283,14 @@
     "reception": "眼镜直收",
     "release": "开发版实测",
     "status": "实飞记录",
-    "note": "原帖补列板型 ID betafpv,p1-aio，据此更正此前未分型记录。cyrilluce 两段实飞，显示跳帧约 6.7%，20 MHz 下低码率持续 80 秒，固定功率请求异常。后续修正尚缺同条件实测。",
+    "versionType": "开发版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "画面卡顿，合计跳帧约 6.7%，重连高延迟，另有低码率滞留和功率异常。"
+    },
+    "note": "原帖补列板型 ID betafpv,p1-aio，据此更正此前未分型记录。cyrilluce 两段实飞，显示跳帧约 6.7%，20 MHz 下低码率持续 80 秒，固定功率请求异常。后续修正尚缺同条件实测。#30、#31、#32 同源，日志中的 P1 Air 不能区分板型。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31",
     "checked": "2027-01-01",
     "reports": [
@@ -204,10 +309,26 @@
     ],
     "latency": {
       "type": "机内计时",
-      "result": "延迟下界峰值 930.7 ms",
+      "result": "重连恢复时延迟下界峰值 930.7 ms",
       "test": "1080p60 CH15，5 MHz 重连恢复日志，非光学端到端。"
     },
-    "softwareVersion": "0.5.0-dev-138cd30"
+    "softwareVersion": "0.5.0-dev-138cd30",
+    "flights": [
+      {
+        "pilot": "cyrilluce",
+        "scope": "第 1 段 · CH15",
+        "performance": "有明显问题",
+        "detail": "1080p60，功率切换附近出现 162.6、213.2 和 394.7 ms 延迟尖峰，LEAD 失步 4 次。两段合计跳帧约 6.7%，未分段统计。",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31"
+      },
+      {
+        "pilot": "cyrilluce",
+        "scope": "第 2 段 · CH15",
+        "performance": "有明显问题",
+        "detail": "1080p60，上锁后回落 5 MHz，重连恢复阶段机内延迟下界峰值 930.7 ms，LEAD 失步 17 次。同段还出现 20 MHz 低码率滞留 80 秒，见补充来源。",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles N3",
@@ -221,6 +342,10 @@
     "reception": "眼镜直收",
     "release": "实验分支",
     "status": "待验证",
+    "versionType": "开发版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
     "note": "原移植版只提到 P1，板型未注明。后续本地构建的 AIO 实飞另列，Beta 1 下载包待复测。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md",
     "checked": "2026-12-31"
@@ -237,7 +362,11 @@
     "reception": "眼镜直收",
     "release": "实验分支",
     "status": "实机验证",
-    "note": "一副 N3 配对后实时出图，未注明 P1 板型。这轮未测过热停发，后续开发版的温控测试另列。",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
+    "note": "旧 fork 在一副 N3 上配对并实时出图，P1 板型未注明。主仓同机 HUD 测试另有记录，不能将出图归给 eeca131。此时温控停发仅电脑验证。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/eeca131c41504d483177d66078afa282aa2ef7df/docs/n3.md",
     "checked": "2026-12-31"
   },
@@ -253,23 +382,53 @@
     "reception": "眼镜直收",
     "release": "历史版本",
     "status": "实测异常",
-    "note": "旧移植版 1080p60 两次试飞，20 MHz 丢图，40 MHz 严重花屏。尚不能据此评价新主线。",
+    "versionType": "测试版",
+    "verification": "个人实飞",
+    "maturity": "无法正常使用",
+    "issue": {
+      "impact": "阻断使用",
+      "text": "20 MHz 丢图，40 MHz 严重花屏。"
+    },
+    "note": "旧移植版 1080p60 两次试飞，20 MHz 丢图，40 MHz 严重花屏。尚不能据此评价新主线。0900 是包目标，日志未单列固件。20 MHz 降至 0 FPS，40 MHz 花屏持续整段 19 秒。",
     "source": "https://github.com/apoorv1in/tinkerglass-mod-fpvos/pull/2#issuecomment-8183820832",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "flights": [
+      {
+        "pilot": "devil120442-creator",
+        "scope": "第 1 次 · 20 MHz",
+        "performance": "有明显问题",
+        "detail": "1080p60，片段 DJI_0054 约 25 秒出现色块，随后断图降至 0 FPS。",
+        "source": "https://github.com/apoorv1in/tinkerglass-mod-fpvos/pull/2#issuecomment-8183820832"
+      },
+      {
+        "pilot": "devil120442-creator",
+        "scope": "第 2 次 · 40 MHz",
+        "performance": "有明显问题",
+        "detail": "1080p60，片段 DJI_0058 的 19 秒内严重花屏，HUD 仍在更新。",
+        "source": "https://github.com/apoorv1in/tinkerglass-mod-fpvos/pull/2#issuecomment-8183820832"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles 3",
     "software": "TinkerGlass",
     "firmware": "01.00.1600",
     "mod": "open-avatar",
-    "build": "0.9.1",
+    "build": "测试构建未注明（0.9.1 文档）",
     "air": "Walksnail Moonlight",
     "airFirmware": "Walksnail Avatar",
     "feature": "图传",
     "reception": "眼镜直收",
     "release": "实验包",
     "status": "实机验证",
-    "note": "一副 G3 和两台 Moonlight 相距数米测试，未实飞。另一次 1080p、46 Mbps 干扰测试持续 19 分钟，自动换频 8 次，未断链。另测关闭自动换频时，强干扰下出现卡顿。可与 fpvOS 共装，不能同时启用。",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "关闭自动换频时强干扰下会卡顿。"
+    },
+    "note": "一副 G3 和两台 Moonlight 相距数米测试，未实飞。另一次 1080p、46 Mbps 干扰测试持续 19 分钟，自动换频 8 次，未断链。另测关闭自动换频时，强干扰下出现卡顿。可与 fpvOS 共装，不能同时启用。0.9.1 是文档版本，未列测试构建。另帖来自同一作者。",
     "source": "https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md",
     "checked": "2026-12-31",
     "stability": "连续运行",
@@ -296,10 +455,23 @@
     "feature": "图传",
     "reception": "眼镜直收",
     "release": "实验包",
-    "status": "实测异常",
-    "note": "有画面及早期试飞记录，作者明确提示可能冻结、无画面或需要重启。",
+    "status": "待验证",
+    "versionType": "正式版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "风险提示",
+      "text": "项目提示可能冻结、无画面或需重启。"
+    },
+    "note": "0.2.4 文档提到早期试飞及 0.2.3 无线程序的地面测试，未确认 0.2.4 下载包在 N3 上的实飞和故障。",
     "source": "https://github.com/OpenOFDM/openofdm/blob/v0.2.4/docs/N3.md",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "reports": [
+      {
+        "title": "0.2.4 发布说明（项目标实验）",
+        "source": "https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles N3",
@@ -313,6 +485,13 @@
     "reception": "眼镜直收",
     "release": "无对应包",
     "status": "待验证",
+    "versionType": "未知",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "没有针对 N3 1500 的对应包。"
+    },
     "note": "此版本的 N3 包指定 0900。1500 上能安装 TinkerGlass 不代表这个包兼容。",
     "source": "https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4",
     "checked": "2026-12-31"
@@ -329,6 +508,13 @@
     "reception": "眼镜直收",
     "release": "实验包",
     "status": "实机验证",
+    "versionType": "正式版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "只测了无线镜像与面板时钟，项目仍标为实验。"
+    },
     "note": "发布说明仅确认新版无线镜像与面板时钟做过真机测试，未进行本版实飞。",
     "source": "https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4",
     "checked": "2026-12-31"
@@ -338,30 +524,41 @@
     "software": "WTFOS",
     "firmware": "01.00.0607",
     "mod": "Tinker V2",
-    "build": "0.3.0",
+    "build": "测试构建未注明（原记录 0.3.0）",
     "air": "5.8G 模拟",
     "airFirmware": "NTSC / PAL",
     "feature": "图传",
     "reception": "眼镜直收",
     "release": "实验分支",
     "status": "实机验证",
-    "note": "单机实测，PAL 约 20–23 fps，NTSC 约 26–28 fps。仅测过 0607 原配无线固件。",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
+    "note": "单机实测，PAL 约 20–23 fps，NTSC 约 26–28 fps。仅测过 0607 原配无线固件。0.3.0 为历史记录所列版本，文档未明确本次测试的包版本。",
     "source": "https://github.com/neonlightzz/tinkerv2/blob/ce412f2165f22112d221c5f83512b9082b19fc9b/README.md",
     "checked": "2026-12-31"
   },
   {
     "hardware": "DJI Goggles 2",
     "software": "TinkerGlass",
-    "firmware": "未注明",
+    "firmware": "V01.15 · build 39158",
     "mod": "Analog FPV",
-    "build": "PR #382",
+    "build": "PR #382 初版",
     "air": "5.8G 模拟",
     "airFirmware": "未注明",
     "feature": "图传",
     "reception": "眼镜直收",
     "release": "实验分支",
     "status": "实测异常",
-    "note": "本提案初版报告近距离同步率为 0%。随后更新了设备启动和错误提示，仍缺持续接收画面的复测。",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "无法正常使用",
+    "issue": {
+      "impact": "阻断使用",
+      "text": "近距离同步率为 0%，无法正常出图。"
+    },
+    "note": "PR #382 初版编辑历史（2026-12-31 12:42，北京时间），近距离同步率 0%。结论限这次测试，后续修订另列。",
     "source": "https://github.com/tinkerglass-org/tinkerglass/pull/382",
     "checked": "2026-12-31"
   },
@@ -377,14 +574,22 @@
     "reception": "眼镜直收",
     "release": "访问码测试版",
     "status": "实飞记录",
-    "note": "Native Analog 使用眼镜内置射频。HaloOS 团队记录了 R5、R8、F2 频道下的 NTSC 真机测试和实飞结果。未注明实飞构建号，结果不外推到 PAL 或 Integra。",
+    "versionType": "测试版",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": null,
+    "note": "Native Analog 使用眼镜内置射频。HaloOS 团队记录了 R5、R8、F2 频道下的 NTSC 真机测试和实飞结果。未注明实飞构建号，结果不外推到 PAL 或 Integra。 行交接测量未注明制式，另列。",
     "source": "https://halo.racecopter.io/analog.html",
     "checked": "2026-12-31",
-    "latency": {
-      "type": "局部耗时",
-      "result": "行交接中位约 0.9 ms",
-      "test": "HaloOS 的 G2 与离线测试汇总，在 60 fps 下只计算图像行交给显示端的时间。未单列测试构建、制式、样本数或最差值，不能视作整条链路延迟或套用到 Integra。"
-    }
+    "flights": [
+      {
+        "pilot": "HaloOS 团队",
+        "scope": "NTSC · 团队汇总",
+        "performance": "表现未说明",
+        "detail": "R5、R8、F2 是地面和实飞测试合列的频道，未披露逐次表现、构建或飞手人数。",
+        "source": "https://halo.racecopter.io/analog.html"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles Integra",
@@ -398,6 +603,10 @@
     "reception": "眼镜直收",
     "release": "Integra 测试版",
     "status": "实机验证",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "待验证",
+    "issue": null,
     "note": "HaloOS 团队在 Integra 真机上用 Native Analog 接收两种制式并验证扫频。指南仍标为测试版，未确认该机型的实飞记录。",
     "source": "https://halo.racecopter.io/analog.html",
     "checked": "2026-12-31"
@@ -414,6 +623,10 @@
     "reception": "眼镜直收",
     "release": "内置 Wi-Fi 功能",
     "status": "项目支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "项目说明支持 Goggles 2 通过蓝牙和 Wi-Fi 连接 DJI Neo，显示实时画面与 OSD。此路径不适用于 Integra。",
     "source": "https://halo.racecopter.io/dji-neo.html",
     "checked": "2026-12-31"
@@ -430,7 +643,11 @@
     "reception": "眼镜直收",
     "release": "插件稳定版 · 社区记录",
     "status": "项目支持",
-    "note": "DJI 原厂 01.00.1600 是 Visor 官网列出的 G3 固件要求。12 月 28 日 IntoFPV 转述 Analog VRX 0.3.130 已转稳定版。未核到当前稳定通道的 Core 版本或这套组合的连续实飞记录。另有飞手报告该插件版本的室内外试飞，未披露固件与 Core，单独列出。",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "DJI 原厂 01.00.1600 是 Visor 官网列出的 G3 固件要求。12 月 28 日 IntoFPV 转述 Analog VRX 0.3.130 已转稳定版。未核到当前稳定通道的 Core 版本或这套组合的连续实飞记录。另有飞手报告该插件版本的室内外试飞，未披露固件与 Core，单独列出。本次未能重开 IntoFPV 原帖，保留此前核对记录。",
     "source": "https://intofpv.com/t-dji-goggles-3-on-analog?pid=248320#pid248320",
     "checked": "2026-12-31",
     "reports": [
@@ -453,6 +670,13 @@
     "reception": "眼镜直收",
     "release": "历史实测",
     "status": "实飞记录",
+    "versionType": "未知",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": {
+      "impact": "使用限制",
+      "text": "树木和建筑遮挡下出现画面破碎。"
+    },
     "note": "Joshua Bardwell 在两副 G3 上同场对照。使用四天线融合。穿过树木和建筑遮挡时有画面破碎。评测未注明原厂固件号和连续运行时长。版本仅对应此次试飞。",
     "source": "https://www.fpvknowitall.com/visor-vs-tinkerglass-dji-goggles-3/",
     "checked": "2026-12-31",
@@ -463,7 +687,16 @@
       "result": "平均 11.69 ms",
       "test": "评测者用微控制器测到首个像素出现，未列明计时起点、样本数和最差值。仅用于本次同场对照，不能与光源到屏幕的整链路结果直接比较。"
     },
-    "highlight": "同场对照"
+    "highlight": "同场对照",
+    "flights": [
+      {
+        "pilot": "Joshua Bardwell",
+        "scope": "同场对照 · 四天线融合",
+        "performance": "有轻微问题",
+        "detail": "与 TinkerGlass 同场。树木和建筑遮挡时画面破碎，评测者总体评价良好。",
+        "source": "https://www.fpvknowitall.com/visor-vs-tinkerglass-dji-goggles-3/"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles 3",
@@ -477,6 +710,13 @@
     "reception": "眼镜直收",
     "release": "付费插件 · 早期测试版",
     "status": "实飞记录",
+    "versionType": "测试版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "开启 Visor 录像时实时画面掉帧，使用 DJI 录像时回放卡顿。"
+    },
     "note": "Oscar Liang 试飞早期测试版。使用 DJI 录像时回放卡顿，目镜正常。开 Visor 录像时实时画面也有掉帧。评测未列出确切的 Core 和插件版本、测试时原厂固件号或连续飞行时长。",
     "source": "https://oscarliang.com/dji-goggles-3-visor-analog-review/",
     "checked": "2026-12-31",
@@ -485,7 +725,23 @@
       "type": "端到端",
       "result": "平均约 20 ms",
       "test": "独立评测用高速相机同拍光源与目镜，未列样本数及最差值。评测者在弱信号下感到延迟波动，未量化尖峰。仅适用于此次测试版。"
-    }
+    },
+    "flights": [
+      {
+        "pilot": "Oscar Liang",
+        "scope": "DJI 录像 · 场景汇总",
+        "performance": "有轻微问题",
+        "detail": "录像回放卡顿，但飞行时目镜未察觉相同卡顿。未提供逐架次记录。",
+        "source": "https://oscarliang.com/dji-goggles-3-visor-analog-review/"
+      },
+      {
+        "pilot": "Oscar Liang",
+        "scope": "Visor 录像 · 场景汇总",
+        "performance": "有明显问题",
+        "detail": "实时画面出现掉帧，评测者认为仍可飞行。弱信号时录像偶尔卡顿。",
+        "source": "https://oscarliang.com/dji-goggles-3-visor-analog-review/"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles N3",
@@ -499,6 +755,10 @@
     "reception": "眼镜直收",
     "release": "开发线索",
     "status": "待验证",
+    "versionType": "未知",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
     "note": "Oscar Liang 在 12 月 29 日的对照表中列为开发中。Visor 支持清单只列 G3，未核到 N3 公开包或实测。",
     "source": "https://oscarliang.com/dji-goggles-mods/",
     "checked": "2026-12-31"
@@ -515,6 +775,13 @@
     "reception": "眼镜直收",
     "release": "历史版本",
     "status": "实机验证",
+    "versionType": "正式版",
+    "verification": "地面测试",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "风险提示",
+      "text": "同场对照比 VR04 多 32.3 ms，不能直接当作端到端延迟。"
+    },
     "note": "独立飞手用同一视频信号对比了两副眼镜的画面。缺这一配置的连续实飞和弱信号恢复记录。",
     "source": "https://www.reddit.com/r/fpv/comments/1ys3k06/dji_goggles_n3_analog_with_openn3display_v063_mod/",
     "checked": "2026-12-31",
@@ -522,7 +789,13 @@
       "type": "相对差值",
       "result": "比 VR04 多 32.3 ms",
       "test": "两副眼镜接收同一模拟信号，240 fps 同拍，309 对亮暗变化。Hybrid 解码、双天线、关闭滤镜。50% 阈值下均值差 +32.3 ms，标准差 6.1 ms，最差值未列。仅反映相对 VR04 的接收与显示差异。"
-    }
+    },
+    "reports": [
+      {
+        "title": "对应发布页",
+        "source": "https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.6.3"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles N3",
@@ -536,6 +809,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
     "checked": "2026-12-31",
@@ -558,6 +835,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
     "checked": "2026-12-31",
@@ -580,6 +861,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
     "checked": "2026-12-31",
@@ -602,6 +887,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
     "checked": "2026-12-31",
@@ -624,12 +913,16 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
     "checked": "2026-12-31",
     "latency": {
       "type": "官方标称",
-      "result": "低于 35 ms",
+      "result": "低至 35 ms",
       "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     }
@@ -646,12 +939,16 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
     "checked": "2026-12-31",
     "latency": {
       "type": "官方标称",
-      "result": "低于 30 ms",
+      "result": "低至 30 ms",
       "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     }
@@ -668,12 +965,16 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
     "checked": "2026-12-31",
     "latency": {
       "type": "官方标称",
-      "result": "低于 35 ms",
+      "result": "低至 35 ms",
       "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     }
@@ -690,12 +991,16 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
     "checked": "2026-12-31",
     "latency": {
       "type": "官方标称",
-      "result": "低于 30 ms",
+      "result": "低至 30 ms",
       "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     }
@@ -712,6 +1017,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI FAQ 列出的机型。原厂视频接收兼容性与第三方遥控支持分开核对。",
     "source": "https://www.dji.com/goggles-3/faq",
     "checked": "2026-12-31"
@@ -728,6 +1037,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI FAQ 列出的机型。原厂视频接收兼容性与第三方遥控支持分开核对。",
     "source": "https://www.dji.com/goggles-3/faq",
     "checked": "2026-12-31"
@@ -744,6 +1057,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI FAQ 列出的机型。原厂视频接收兼容性与第三方遥控支持分开核对。",
     "source": "https://www.dji.com/goggles-3/faq",
     "checked": "2026-12-31"
@@ -760,6 +1077,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI FAQ 列出的机型。原厂视频接收兼容性与第三方遥控支持分开核对。",
     "source": "https://www.dji.com/goggles-n3/faq",
     "checked": "2026-12-31"
@@ -776,6 +1097,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "DJI FAQ 列出的机型。原厂视频接收兼容性与第三方遥控支持分开核对。",
     "source": "https://www.dji.com/goggles-n3/faq",
     "checked": "2026-12-31"
@@ -785,14 +1110,21 @@
     "software": "TinkerGlass",
     "firmware": "01.00.1600",
     "mod": "RC Bridge",
-    "build": "0.3.3",
+    "build": "未注明（0.3.3 文档）",
     "air": "Avata 2",
     "airFirmware": "原厂固件",
     "feature": "遥控",
     "reception": null,
     "release": "实验包",
     "status": "作者验证",
-    "note": "作者验证遥控输入，仍需独立复查失控保护和恢复流程。仅表示遥控桥接。",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "自定义无线固件下原厂遥控器无法连接，失控保护与完整恢复仍待复测。"
+    },
+    "note": "作者验证遥控输入，仍需独立复查失控保护和恢复流程。仅表示遥控桥接。0.3.3 为 Alpha 文档版本，未标明逐机测试构建或实飞。",
     "source": "https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md",
     "checked": "2026-12-31"
   },
@@ -801,14 +1133,21 @@
     "software": "TinkerGlass",
     "firmware": "01.00.1600",
     "mod": "RC Bridge",
-    "build": "0.3.3",
+    "build": "未注明（0.3.3 文档）",
     "air": "O4 Air Unit",
     "airFirmware": "原厂固件",
     "feature": "遥控",
     "reception": null,
     "release": "实验包",
     "status": "作者验证",
-    "note": "作者验证遥控输入，仍需独立复查失控保护和恢复流程。仅表示遥控桥接。",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "自定义无线固件下原厂遥控器无法连接，失控保护与完整恢复仍待复测。"
+    },
+    "note": "作者验证遥控输入，仍需独立复查失控保护和恢复流程。仅表示遥控桥接。0.3.3 为 Alpha 文档版本，未标明逐机测试构建或实飞。",
     "source": "https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md",
     "checked": "2026-12-31"
   },
@@ -817,14 +1156,21 @@
     "software": "TinkerGlass",
     "firmware": "01.00.1600",
     "mod": "RC Bridge",
-    "build": "0.3.3",
+    "build": "未注明（0.3.3 文档）",
     "air": "O4 Air Unit Pro",
     "airFirmware": "原厂固件",
     "feature": "遥控",
     "reception": null,
     "release": "实验包",
     "status": "作者验证",
-    "note": "作者验证遥控输入，仍需独立复查失控保护和恢复流程。仅表示遥控桥接。",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "自定义无线固件下原厂遥控器无法连接，失控保护与完整恢复仍待复测。"
+    },
+    "note": "作者验证遥控输入，仍需独立复查失控保护和恢复流程。仅表示遥控桥接。0.3.3 为 Alpha 文档版本，未标明逐机测试构建或实飞。",
     "source": "https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md",
     "checked": "2026-12-31"
   },
@@ -840,6 +1186,13 @@
     "reception": null,
     "release": "实验包",
     "status": "待验证",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "自定义无线固件下原厂遥控器无法连接，失控保护与完整恢复仍待复测。"
+    },
     "note": "作者明确未验证这款设备的第三方遥控桥接。",
     "source": "https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md",
     "checked": "2026-12-31"
@@ -856,6 +1209,13 @@
     "reception": null,
     "release": "实验包",
     "status": "待验证",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "自定义无线固件下原厂遥控器无法连接，失控保护与完整恢复仍待复测。"
+    },
     "note": "作者明确未验证这款设备的第三方遥控桥接。",
     "source": "https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md",
     "checked": "2026-12-31"
@@ -872,9 +1232,22 @@
     "reception": "网卡接收",
     "release": "发布包",
     "status": "项目支持",
-    "note": "项目提醒部分手机可能反复出现 USB 冻结，应用可尝试恢复。逐机核对网卡、USB 与主机，桌面端为早期版本。手机延迟示例未注明具体图传制式，暂不归入此组合。",
+    "versionType": "正式版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "风险提示",
+      "text": "项目提示部分手机可能反复出现 USB 冻结，未定位到该组合。"
+    },
+    "note": "项目提醒部分手机可能反复出现 USB 冻结，应用可尝试恢复。逐机核对网卡、USB 与主机，桌面端为早期版本。手机延迟示例未注明具体图传制式，暂不归入此组合。请核对 USB 3 链路。",
     "source": "https://github.com/Auburn/fpvDROID/blob/v1.4.0/README.md",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "reports": [
+      {
+        "title": "对应发布页",
+        "source": "https://github.com/Auburn/fpvDROID/releases/tag/v1.4.0"
+      }
+    ]
   },
   {
     "hardware": "RTL8812BU",
@@ -888,6 +1261,10 @@
     "reception": "网卡接收",
     "release": "实验包",
     "status": "项目支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "项目列出模拟与 HDZero。具体模式和系统要求以相应版本为准。",
     "source": "https://github.com/scerstt/PlayRX",
     "checked": "2026-12-31"
@@ -904,9 +1281,19 @@
     "reception": "网卡接收",
     "release": "发布包",
     "status": "项目支持",
+    "versionType": "正式版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "Android 应用支持模拟图传。按网卡硬件版本核对芯片。",
     "source": "https://github.com/gilankpam/kepyur",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "reports": [
+      {
+        "title": "对应发布页",
+        "source": "https://github.com/gilankpam/kepyur/releases/tag/v0.3.0"
+      }
+    ]
   },
   {
     "hardware": "RTL8812BU",
@@ -920,9 +1307,22 @@
     "reception": "网卡接收",
     "release": "发布包",
     "status": "项目支持",
-    "note": "项目提醒部分手机可能反复出现 USB 冻结，应用可尝试恢复。逐机核对网卡、USB 与主机，桌面端为早期版本。手机延迟示例未注明具体图传制式，暂不归入此组合。",
+    "versionType": "正式版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "风险提示",
+      "text": "项目提示部分手机可能反复出现 USB 冻结，未定位到该组合。"
+    },
+    "note": "项目提醒部分手机可能反复出现 USB 冻结，应用可尝试恢复。逐机核对网卡、USB 与主机，桌面端为早期版本。手机延迟示例未注明具体图传制式，暂不归入此组合。请核对 USB 3 链路。",
     "source": "https://github.com/Auburn/fpvDROID/blob/v1.4.0/README.md",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "reports": [
+      {
+        "title": "对应发布页",
+        "source": "https://github.com/Auburn/fpvDROID/releases/tag/v1.4.0"
+      }
+    ]
   },
   {
     "hardware": "RTL8812BU",
@@ -936,6 +1336,10 @@
     "reception": "网卡接收",
     "release": "实验包",
     "status": "项目支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "项目列出模拟与 HDZero。具体模式和系统要求以相应版本为准。",
     "source": "https://github.com/scerstt/PlayRX",
     "checked": "2026-12-31"
@@ -952,6 +1356,13 @@
     "reception": "网卡接收",
     "release": "发布包",
     "status": "已移除",
+    "versionType": "正式版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "从 0.1.0 起已移除 HDZero 支持。"
+    },
     "note": "0.1.0 明确移除 HDZero，早期测试不能代表当前版本。",
     "source": "https://github.com/gilankpam/kepyur/releases/tag/v0.1.0",
     "checked": "2026-12-31"
@@ -968,6 +1379,13 @@
     "reception": "网卡接收",
     "release": "历史版本",
     "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "Android 14 平板近距离测试曾持续褪色、偏色。"
+    },
     "note": "EDUP AX3000 在旧分支出图。PR 已关闭未合并，主项目支持另查。",
     "source": "https://github.com/Auburn/fpvDROID/pull/204",
     "checked": "2026-12-31"
@@ -984,7 +1402,14 @@
     "reception": "网卡接收",
     "release": "实验分支",
     "status": "实机验证",
-    "note": "作者报告真机配对和出图，未确认网卡或天空端具体型号，尚无 40 MHz 和录像。",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "未支持 40 MHz 和录像。"
+    },
+    "note": "作者报告真机配对和出图，未确认网卡或天空端具体型号，尚无 40 MHz 和录像。 出图测试在合入主线改动前完成。",
     "source": "https://github.com/Auburn/fpvDROID/pull/220",
     "checked": "2027-01-01",
     "reports": [
@@ -1006,6 +1431,10 @@
     "reception": "网卡接收",
     "release": "实验分支",
     "status": "待验证",
+    "versionType": "开发版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
     "note": "提案未点名这个天空端实测。不能据此确认该组合已连通。",
     "source": "https://github.com/Auburn/fpvDROID/pull/220",
     "checked": "2026-12-31"
@@ -1022,6 +1451,10 @@
     "reception": "网卡接收",
     "release": "实验分支",
     "status": "待验证",
+    "versionType": "开发版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
     "note": "提案未点名这个天空端实测。不能据此确认该组合已连通。",
     "source": "https://github.com/Auburn/fpvDROID/pull/220",
     "checked": "2026-12-31"
@@ -1033,12 +1466,16 @@
     "mod": null,
     "build": "未注明",
     "air": "5.8G 模拟",
-    "airFirmware": "未注明",
+    "airFirmware": "PAL",
     "feature": "图传",
     "reception": "网卡接收",
     "release": "实验分支",
-    "status": "项目支持",
-    "note": "项目列出 PAL / NTSC，HDZero 解码仍属实验。",
+    "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
+    "note": "Windows 项目表列出 MT7921AU 的 PAL 彩色真机画面，NTSC 仅见生成信号测试。未注明具体构建。",
     "source": "https://github.com/m8n6/SkyTune-FPV",
     "checked": "2026-12-31"
   },
@@ -1054,6 +1491,13 @@
     "reception": "网卡接收",
     "release": "实验分支",
     "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "在 5/14 增益下输入严重削波，实测使用 4/4。"
+    },
     "note": "项目报告 Freestyle 搭配 Micro V3 在 R5 收到 720p60 实时画面。其他模式仅模拟测试。",
     "source": "https://github.com/m8n6/SkyTune-FPV",
     "checked": "2026-12-31"
@@ -1070,6 +1514,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "正式版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "BETAFPV Matrix 1S AIO P1 HD 的出厂组合，先核对板型与版本。",
     "source": "https://betafpv.com/products/matrix-1s-brushless-flight-controller-aio-p1-hd-vtx",
     "checked": "2026-12-31"
@@ -1086,6 +1534,10 @@
     "reception": "独立接收器",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "正式版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "BETAFPV Matrix 1S AIO P1 HD 的出厂组合，先核对板型与版本。",
     "source": "https://betafpv.com/products/matrix-1s-brushless-flight-controller-aio-p1-hd-vtx",
     "checked": "2026-12-31"
@@ -1102,6 +1554,10 @@
     "reception": "独立接收器",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "正式版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "BETAFPV Matrix 1S AIO P1 HD 的出厂组合，先核对板型与版本。",
     "source": "https://betafpv.com/products/matrix-1s-brushless-flight-controller-aio-p1-hd-vtx",
     "checked": "2026-12-31"
@@ -1118,6 +1574,10 @@
     "reception": "眼镜直收",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1134,6 +1594,10 @@
     "reception": "眼镜直收",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1150,6 +1614,10 @@
     "reception": "眼镜直收",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1166,6 +1634,10 @@
     "reception": "眼镜直收",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1182,6 +1654,10 @@
     "reception": "眼镜直收",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1198,6 +1674,10 @@
     "reception": "眼镜直收",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1214,6 +1694,10 @@
     "reception": "眼镜直收",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1230,6 +1714,10 @@
     "reception": "眼镜直收",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1246,6 +1734,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1262,6 +1754,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1278,6 +1774,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1294,6 +1794,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1310,6 +1814,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1326,6 +1834,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1342,6 +1854,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1358,6 +1874,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1374,6 +1894,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1390,6 +1914,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1406,6 +1934,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1422,6 +1954,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1438,6 +1974,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1454,6 +1994,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1470,6 +2014,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1486,6 +2034,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1502,6 +2054,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1518,6 +2074,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1534,6 +2094,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1550,6 +2114,10 @@
     "reception": "独立接收器",
     "release": "测试版",
     "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
@@ -1565,8 +2133,12 @@
     "feature": "图传",
     "reception": "独立接收器",
     "release": "实验包",
-    "status": "项目支持",
-    "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。Draco 属实验板型。",
+    "status": "待验证",
+    "versionType": "测试版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "Draco 为实验移植，未列入通用功能表。只见 B07 配 Ascent Lite+ 的移植测试，不能确认本组合的 beta1 下载包。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
   },
@@ -1581,8 +2153,12 @@
     "feature": "图传",
     "reception": "独立接收器",
     "release": "实验包",
-    "status": "项目支持",
-    "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。Draco 属实验板型。",
+    "status": "待验证",
+    "versionType": "测试版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "Draco 为实验移植，未列入通用功能表。只见 B07 配 Ascent Lite+ 的移植测试，不能确认本组合的 beta1 下载包。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
   },
@@ -1597,8 +2173,12 @@
     "feature": "图传",
     "reception": "独立接收器",
     "release": "实验包",
-    "status": "项目支持",
-    "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。Draco 属实验板型。",
+    "status": "待验证",
+    "versionType": "测试版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "Draco 为实验移植，未列入通用功能表。只见 B07 配 Ascent Lite+ 的移植测试，不能确认本组合的 beta1 下载包。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
   },
@@ -1613,8 +2193,12 @@
     "feature": "图传",
     "reception": "独立接收器",
     "release": "实验包",
-    "status": "实机验证",
-    "note": "移植作者在 B07 上验证 HDMI、按键、配对和实时画面。",
+    "status": "待验证",
+    "versionType": "测试版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "Draco 为实验移植，未列入通用功能表。只见 B07 配 Ascent Lite+ 的移植测试，不能确认本组合的 beta1 下载包。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31"
   },
@@ -1630,6 +2214,13 @@
     "reception": "独立接收器",
     "release": "历史版本",
     "status": "实机验证",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "SPLIT + FREE 模式可能撕裂。"
+    },
     "note": "项目仅测了这一套 120 Hz HDMI 头显与 Ascent Lite+。不同传感器、刷新率或新版固件需重测。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md",
     "checked": "2026-12-31",
@@ -1650,8 +2241,12 @@
     "feature": "图传",
     "reception": "独立接收器",
     "release": "代码合入",
-    "status": "实机验证",
-    "note": "P1 Air 切到 720p60 后，1080p HDMI 显示竖条的问题已在这台 Nano 上复测修复。",
+    "status": "待验证",
+    "versionType": "自编译版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "原帖称 P1 Air，但未给板型 ID，不能确认独立板。Nano 的竖条及分支修复复测见 P1（未分型）。",
     "source": "https://github.com/gehee/fpvOS/pull/77",
     "checked": "2026-12-31"
   },
@@ -1667,6 +2262,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "2019 年初代 DJI FPV 飞行眼镜，V1 为便于区分的通称。大疆首发套装包含初代 FPV 天空端。",
     "source": "https://www.dji.com/media-center/announcements/take-drone-racing-to-the-next-level-with-the-dji-digital-fpv-ecosystem",
     "checked": "2026-12-31"
@@ -1683,6 +2282,10 @@
     "reception": "眼镜直收",
     "release": "原厂配套",
     "status": "官方支持",
+    "versionType": "未知",
+    "verification": "理论支持",
+    "maturity": "待验证",
+    "issue": null,
     "note": "大疆 DJI FPV 用户手册第 31 页列出初代 DJI FPV 天空端，受当地 5.8 GHz 频段可用性限制。",
     "source": "https://dl.djicdn.com/downloads/DJI_FPV/20210615/DJI_FPV_User_Manual_CHS.pdf#page=31",
     "checked": "2026-12-31"
@@ -1690,7 +2293,7 @@
   {
     "hardware": "DJI Goggles N3",
     "software": "OpenN3Display",
-    "firmware": "01.00.0900",
+    "firmware": "未注明",
     "mod": null,
     "build": "0.7.1",
     "air": "5.8G 模拟",
@@ -1699,7 +2302,11 @@
     "reception": "眼镜直收",
     "release": "修复版",
     "status": "实机验证",
-    "note": "项目在真机压力测试中连续触发 3 次限流，未冻结。人为中断后约 2 秒恢复画面。发布说明仍缺 5 分钟以上运行、PAL 和自然实飞负载复测。恢复时间与画面延迟分别看。",
+    "versionType": "正式版",
+    "verification": "地面测试",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "项目在真机压力测试中连续触发 3 次限流，未冻结。人为中断后约 2 秒恢复画面。发布说明仍缺 5 分钟以上运行、PAL 和自然实飞负载复测。恢复时间与画面延迟分别看。发布说明未单列实测固件，0900 沿用原故障环境，不能确认同机复测。",
     "source": "https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1",
     "checked": "2026-12-31",
     "stability": "修复待复测",
@@ -1717,10 +2324,32 @@
     "reception": "眼镜直收",
     "release": "历史版本",
     "status": "实测异常",
-    "note": "12 月 28 日，一名飞手使用 20 MHz、四天线，报告飞行中画面冻结，菜单仍可响应。此为单例，无法据此估计故障率。后续修复单列。",
+    "versionType": "正式版",
+    "verification": "个人实飞",
+    "maturity": "无法正常使用",
+    "issue": {
+      "impact": "阻断使用",
+      "text": "实飞时画面冻结，菜单仍可响应。"
+    },
+    "note": "12 月 28 日，一名飞手使用 20 MHz、四天线，报告飞行中画面冻结，菜单仍可响应。此为单例，无法据此估计故障率。后续修复单列。报告另提录像提示保存但缺少文件。",
     "source": "https://github.com/nitinbngowda/OpenN3Display/issues/81",
     "fixSource": "https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1",
-    "checked": "2026-12-31"
+    "checked": "2026-12-31",
+    "reports": [
+      {
+        "title": "对应发布页",
+        "source": "https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.0"
+      }
+    ],
+    "flights": [
+      {
+        "pilot": "Damci116",
+        "scope": "12 月 28 日 · R3",
+        "performance": "有明显问题",
+        "detail": "NTSC、20 MHz、四天线，录像中断图，帧率读数降到约 7.88 FPS 后停滞，菜单仍响应。",
+        "source": "https://github.com/nitinbngowda/OpenN3Display/issues/81"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles N3",
@@ -1734,6 +2363,10 @@
     "reception": "眼镜直收",
     "release": "0.7.0 前测试构建",
     "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
     "note": "0.7.0 发布说明引用这次测量。实际拍摄用的是较早构建，未与 0.6.3 同场对照，结果不沿用到 0.7.1。",
     "source": "https://github.com/nitinbngowda/OpenN3Display/blob/v0.7.0/docs/ANALOG_LCD_TIMING.md#glass-to-glass",
     "checked": "2026-12-31",
@@ -1755,6 +2388,10 @@
     "reception": "网卡接收",
     "release": "未合并提案",
     "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
     "note": "项目在 Pixel 9a 上比较不同分条尺寸。测试期间未见丢块、断图或热降频，短测不能代替连续实飞。没有给出网卡具体型号。",
     "source": "https://github.com/Auburn/fpvDROID/pull/240",
     "checked": "2026-12-31",
@@ -1777,9 +2414,23 @@
     "airFirmware": "未注明",
     "release": "历史实测",
     "status": "实飞记录",
+    "versionType": "未知",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": null,
     "stability": "独立试飞",
     "note": "Reddit 飞手在同一次飞行中比较 G3 与 Steadyview 3.3 的接收表现。视频可确认实飞，作者提醒录像画质和流畅度与目镜有差异，未量化延迟。",
-    "source": "https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/"
+    "source": "https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/",
+    "flights": [
+      {
+        "pilot": "SiaKPinGVerY",
+        "scope": "同场对照 · 飞行手感",
+        "performance": "本次未见异常",
+        "detail": "飞手明确表示手感与平时无异。仅限本次与 Steadyview 3.3 的信号对照，录像不能证明目镜流畅度。",
+        "source": "https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/",
+        "basis": "作者明确反馈"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles 3",
@@ -1794,16 +2445,35 @@
     "airFirmware": "未注明",
     "release": "社区实飞 · 版号未注明",
     "status": "实飞记录",
+    "versionType": "未知",
+    "verification": "多方实飞",
+    "maturity": "初步可用",
+    "issue": {
+      "impact": "风险提示",
+      "text": "首次模拟飞行有曝光偏亮反馈，原因未定。"
+    },
     "stability": "多方试飞",
-    "note": "多位飞手在 Reddit 展示了 G3 模拟实飞，包括夜飞、花式动作和首次模拟飞行。帖子没有给出可核的统一插件版本。DVR 和手感只证明这些场景下有实飞，不作为某个发布包的稳定性或延迟测量。",
+    "note": "moikeyan 的夜飞和 pertreyu 的首次模拟飞行均未标明版号。两人分别实飞，无法确认同一构建，不能代表任一发布包。花式飞行另列。",
     "source": "https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/",
     "reports": [
       {
-        "title": "TinyWhoop 花式飞行及延迟体感",
-        "source": "https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/"
+        "title": "r/fpv 实飞与曝光反馈",
+        "source": "https://www.reddit.com/r/fpv/comments/1ytpjpl/first_analog_flight/"
+      }
+    ],
+    "flights": [
+      {
+        "pilot": "moikeyan",
+        "scope": "夜飞 DVR",
+        "performance": "表现未说明",
+        "detail": "有实飞录像，飞手肯定屏幕观感，未交代异常或恢复情况。",
+        "source": "https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/"
       },
       {
-        "title": "r/fpv 实飞与曝光反馈",
+        "pilot": "pertreyu",
+        "scope": "首次模拟飞行",
+        "performance": "有轻微问题",
+        "detail": "Air 75 2，操控响应获好评，但飞手反馈曝光偏亮，原因未定。",
         "source": "https://www.reddit.com/r/fpv/comments/1ytpjpl/first_analog_flight/"
       }
     ]
@@ -1821,8 +2491,22 @@
     "airFirmware": "NTSC",
     "release": "历史实测",
     "status": "实飞记录",
-    "note": "12 月 18 日，作者用 G3、20 MHz、四天线飞了四包电，未见采样丢失或射频重启。与 #14 和 #30 的早期实现一起测试，丢图恢复后的画面修正只做了离线核对。",
-    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27"
+    "versionType": "开发版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": null,
+    "note": "MacieGx 报告。12 月 18 日，作者用 G3、20 MHz、四天线飞了四包电，未见采样丢失或射频重启。与 #14 和 #30 的早期实现一起测试，丢图恢复后的画面修正只做了离线核对。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27",
+    "flights": [
+      {
+        "pilot": "MacieGx",
+        "scope": "12 月 18 日 · 四包电汇总",
+        "performance": "本次未见异常",
+        "detail": "NTSC、20 MHz、四天线。报告明确说飞手对画面满意、未见退步，且无采样丢失或射频重启。恢复修正仅离线验证。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27",
+        "basis": "作者明确反馈"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles 3",
@@ -1833,21 +2517,32 @@
     "reception": "眼镜直收",
     "checked": "2026-12-31",
     "firmware": "未注明",
-    "build": "PR #30 测试构建",
+    "build": "PR #30 测试构建 8ddaf5aa",
     "airFirmware": "NTSC",
     "release": "历史实测",
     "status": "实飞记录",
-    "note": "项目用 8ddaf5aa 在 G3 上飞两次，接收进程持续 2 小时 53 分钟，其中只有前 32 分钟有图像。未见射频重启或丢样，恢复画面时有一段行显示延后。延迟数据来自另一次非飞行测试。",
-    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30",
-    "latency": {
-      "type": "局部耗时",
-      "result": "天线到面板约 1.35 ms",
-      "test": "项目用探针在 G3 上测得，20 MHz、四天线，原为约 3.3 ms。测量只覆盖眼镜接收与显示，未列样本数和最大值。最后一次调整后未重测均值，不能从旧版首像素或端到端结果中直接减去差额。"
+    "versionType": "开发版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "恢复画面时短暂出现行显示延后。"
     },
+    "note": "MacieGx 报告。项目用 8ddaf5aa 在 G3 上飞两次，接收进程持续 2 小时 53 分钟，其中只有前 32 分钟有图像。未见射频重启或丢样，恢复画面时有一段行显示延后。延迟数据来自另一次非飞行测试。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30",
     "reports": [
       {
         "title": "0.7.0 收录该优化",
         "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.7.0"
+      }
+    ],
+    "flights": [
+      {
+        "pilot": "MacieGx",
+        "scope": "8ddaf5aa · 两次汇总",
+        "performance": "有轻微问题",
+        "detail": "20 MHz、四天线，运行 2 小时 53 分钟，仅前 32 分钟有画面。一次恢复时 215 场中有 114 场行显示延后，最多 1.8 ms。未说明是哪一飞。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30"
       }
     ]
   },
@@ -1864,13 +2559,36 @@
     "airFirmware": "NTSC · R6",
     "release": "历史实测",
     "status": "实飞记录",
+    "versionType": "开发版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "弱信号下清晰场比例一次下降、一次上升。"
+    },
     "stability": "短飞验证",
-    "note": "12 月 23 日，G3 与 N3 同时接收三次短飞的信号。前两次在 G3 启用新恢复模式，第三次在 N3 启用。G3 两次的弱信号噪点减少，清晰场比例一次下降、一次上升。两副眼镜的天线和位置不同。",
+    "note": "MacieGx 报告。12 月 23 日，G3 与 N3 同时接收三次短飞的信号。前两次在 G3 启用新恢复模式，第三次在 N3 启用，G3 仅作主线对照。G3 两次的弱信号噪点减少，清晰场比例一次下降、一次上升。两副眼镜的天线和位置不同。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49",
     "reports": [
       {
         "title": "0.10.0 默认开启弱信号恢复",
         "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/101"
+      }
+    ],
+    "flights": [
+      {
+        "pilot": "MacieGx",
+        "scope": "第 1 次 · G3 开启恢复",
+        "performance": "有轻微问题",
+        "detail": "12 月 23 日 R6 弱信号段，噪点 1.2% → 0.8%，清晰场 82% → 77%。与 N3 位置、天线不同，不能归因为算法。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49"
+      },
+      {
+        "pilot": "MacieGx",
+        "scope": "第 2 次 · G3 开启恢复",
+        "performance": "表现未说明",
+        "detail": "同日 R6 弱信号段，噪点 1.4% → 0.5%，清晰场 84% → 90%。仅为同场指标，未说明整体表现。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49"
       }
     ]
   },
@@ -1885,8 +2603,15 @@
     "feature": "图传",
     "reception": "眼镜直收",
     "release": "上游预发布",
-    "status": "项目支持",
-    "note": "预发布包要求 TinkerGlass 高于 0.4.0。包内版本仍显示 0.1.0。下载包本身待实机复测，40 MHz 可能短暂断图。未确认 P1 板型。",
+    "status": "待验证",
+    "versionType": "测试版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "风险提示",
+      "text": "发布说明警告 40 MHz 可能短暂断图，启用 Strips 曾引发重启。"
+    },
+    "note": "预发布包要求 TinkerGlass 高于 0.4.0。包内版本仍显示 0.1.0。下载包本身待实机复测，40 MHz 可能短暂断图。未确认 P1 板型。发布包源于 9180540。N3 的地面测试与 PR #25 同源，未提供 G3 配 P1 的本包测试。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1",
     "checked": "2026-12-31",
     "highlight": "最新发布",
@@ -1908,8 +2633,15 @@
     "feature": "图传",
     "reception": "眼镜直收",
     "release": "上游预发布",
-    "status": "项目支持",
-    "note": "预发布包要求 TinkerGlass 高于 0.4.0。包内版本仍显示 0.1.0。下载包本身待实机复测，40 MHz 可能短暂断图。未确认 P1 板型。作者称旧版 0.1.0 的过热停发功能失效，0.2.0 Beta 已修复。",
+    "status": "待验证",
+    "versionType": "测试版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "风险提示",
+      "text": "发布说明警告 40 MHz 可能短暂断图，启用 Strips 曾引发重启。"
+    },
+    "note": "预发布包要求 TinkerGlass 高于 0.4.0。包内版本仍显示 0.1.0。下载包本身待实机复测，40 MHz 可能短暂断图。未确认 P1 板型。作者称旧版 0.1.0 的过热停发功能失效，0.2.0 Beta 已修复。发布包源于 9180540。N3 的地面测试与 PR #25 同源，未提供 G3 配 P1 的本包测试。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1",
     "checked": "2026-12-31",
     "highlight": "最新发布",
@@ -1936,7 +2668,14 @@
     "reception": "眼镜直收",
     "release": "开发版实测",
     "status": "实机验证",
-    "note": "一副 N3 配 P1，板型未知。在 2–3 米内移动天空端，59 秒切换天线 7 次，未漏应答。另一轮 59 秒，最高 78 °C，3,582 帧中报告 3 次解码错误。另测降低保护阈值后停止发射，未触及原设阈值。没有实飞记录。",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "一轮 59 秒测试中出现 3 次解码错误。"
+    },
+    "note": "一副 N3 配 P1，板型未知。在 2–3 米内移动天空端，59 秒切换天线 7 次，未漏应答。另一轮 59 秒，最高 78 °C，3,582 帧中报告 3 次解码错误。另测降低保护阈值后停止发射，未触及原设阈值。没有实飞记录。天线测试使用固定功率，未验证自动功率联动。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25",
     "checked": "2026-12-31",
     "reports": [
@@ -1944,7 +2683,8 @@
         "title": "温控与天线测试分轮记录",
         "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/docs/n3.md#L19-L39"
       }
-    ]
+    ],
+    "highlight": "近期实测"
   },
   {
     "hardware": "DJI Goggles 3",
@@ -1958,10 +2698,15 @@
     "reception": "眼镜直收",
     "release": "自编译",
     "status": "实机验证",
+    "versionType": "自编译版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
     "note": "原报告人复测，温度读数恢复正常，Air65 II HD P1 恢复出图。没有明确板卡修订、连续时长和实飞数据。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414",
     "checked": "2026-12-31",
-    "softwareVersion": "0.5.0-dev-225afd69-6fc60d58"
+    "softwareVersion": "0.5.0-dev-225afd69-6fc60d58",
+    "highlight": "近期实测"
   },
   {
     "hardware": "DJI Goggles 3",
@@ -1975,7 +2720,14 @@
     "reception": "眼镜直收",
     "release": "自编译",
     "status": "实测异常",
-    "note": "一位用户报告下行信号满格，但配对未完成且无视频。未核实新包是否复现，不外推到 Ascent GT Pro。",
+    "versionType": "自编译版",
+    "verification": "地面测试",
+    "maturity": "无法正常使用",
+    "issue": {
+      "impact": "阻断使用",
+      "text": "无法配对，无视频。"
+    },
+    "note": "一位用户报告下行信号满格，但配对未完成且无视频。未核实新包是否复现，不外推到 Ascent GT Pro。Nexus X5 板号 4722，直接登录也无视频。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26",
     "checked": "2026-12-31",
     "softwareVersion": "0.5.0-dev-225afd6"
@@ -1992,10 +2744,26 @@
     "reception": "眼镜直收",
     "release": "飞手自报版本",
     "status": "实飞记录",
-    "note": "12 月 28 日 IntoFPV #82。Fusion 模式室内和室外试飞，部分位置仍有多径干扰。Core、原厂固件、连续时长和延迟未披露。",
+    "versionType": "未知",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": {
+      "impact": "使用限制",
+      "text": "部分位置仍有多径干扰。"
+    },
+    "note": "12 月 28 日 IntoFPV #82，Fusion 模式室外试飞，局部有多径干扰。Core、原厂固件、时长和延迟未披露。原记录另有室内试飞，本次仅核到同线程室外试飞索引，直链不可访问。",
     "source": "https://intofpv.com/t-dji-goggles-3-on-analog?pid=248321#pid248321",
     "checked": "2026-12-31",
-    "stability": "独立试飞"
+    "stability": "独立试飞",
+    "flights": [
+      {
+        "pilot": "IntoFPV #82 飞手",
+        "scope": "Fusion · 试飞反馈汇总",
+        "performance": "有轻微问题",
+        "detail": "部分位置仍有多径干扰。仅凭此前核对记录及室外试飞索引，未能重开原帖，未分列室内外表现。",
+        "source": "https://intofpv.com/t-dji-goggles-3-on-analog?pid=248321#pid248321"
+      }
+    ]
   },
   {
     "hardware": "RTL8812BU",
@@ -2009,6 +2777,13 @@
     "reception": "网卡接收",
     "release": "评测版本未注明",
     "status": "实飞记录",
+    "versionType": "未知",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": {
+      "impact": "使用限制",
+      "text": "评测者在飞行中偶见画面撕裂。"
+    },
     "note": "Oscar Liang 12 月 19 日发表的评测。TP-Link Archer T3U Plus 经 USB 3 OTG 连接安卓手机，室内实飞。没有连续时长与掉帧统计。",
     "source": "https://oscarliang.com/analog-android-phone-fpvdroid/",
     "checked": "2026-12-31",
@@ -2017,7 +2792,16 @@
       "type": "端到端",
       "result": "90 Hz 12–20 ms，60 Hz 16–28 ms",
       "test": "同一台手机分别以 90 Hz 和 60 Hz 测量镜头至屏幕的延迟。未给出应用版本、样本数或 P95。"
-    }
+    },
+    "flights": [
+      {
+        "pilot": "Oscar Liang",
+        "scope": "手机室内飞行",
+        "performance": "有轻微问题",
+        "detail": "OnePlus 7 Pro、USB 3 OTG、Archer T3U Plus。评测者提到飞行中偶见画面撕裂，影响不大。",
+        "source": "https://oscarliang.com/analog-android-phone-fpvdroid/"
+      }
+    ]
   },
   {
     "hardware": "DJI Goggles N3",
@@ -2030,9 +2814,16 @@
     "airFirmware": "未注明",
     "feature": "图传",
     "reception": "眼镜直收",
-    "release": "开发版实测",
+    "release": "平台开发版实测 · 界面启动",
     "status": "实测异常",
-    "note": "HighTechNL 更新至 62f73b60 后界面启动失败，b824d5ee 清装仍失败，手动可启动服务。旧版 e409c304 下 0.9.0 和 0.10.0 均能启动。根因未定。",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "无法正常使用",
+    "issue": {
+      "impact": "阻断使用",
+      "text": "更新后从界面启动失败，清装仍失败，手动可启动服务。"
+    },
+    "note": "HighTechNL 更新至 62f73b60 后界面启动失败，b824d5ee 清装仍失败，手动可启动服务。旧版 e409c304 下 0.9.0 和 0.10.0 均能启动。根因未定。故障限界面入口，手动启动服务未证实出图。",
     "source": "https://github.com/tinkerglass-org/tinkerglass/issues/398",
     "checked": "2027-01-01",
     "reports": [
@@ -2057,9 +2848,16 @@
     "airFirmware": "未注明",
     "feature": "图传",
     "reception": "眼镜直收",
-    "release": "开发版实测",
+    "release": "平台开发版实测 · 界面启动",
     "status": "实测异常",
-    "note": "devil120442-creator 点击 FPVOS 无响应。本地修改路径后能启动 fpvos_view，尚未验证整套服务和出图。未注明所用插件构建，不能归因于 Beta 1。",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "无法正常使用",
+    "issue": {
+      "impact": "阻断使用",
+      "text": "点击 FPVOS 无响应，修改后的完整链路未验证。"
+    },
+    "note": "devil120442-creator 点击 FPVOS 无响应。本地修改路径后能启动 fpvos_view，尚未验证整套服务和出图。未注明所用插件构建，不能归因于 Beta 1。故障限原界面入口，PR #38 完整分支及 1500 均缺上机验证。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38",
     "checked": "2027-01-01",
     "reports": [
@@ -2081,6 +2879,13 @@
     "reception": null,
     "release": "开发分支",
     "status": "待验证",
+    "versionType": "开发版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "自定义无线固件安装仍禁用，原厂遥控测试不能验证桥接。"
+    },
     "note": "N3 原厂无线固件 48.00.07.47 同版本回写后，原厂 Motion Controller 可操作 Neo 1。自定义固件安装仍禁用，尚未验证第三方遥控接管、失控保护或实飞。",
     "source": "https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2",
     "checked": "2027-01-01"
@@ -2097,6 +2902,13 @@
     "reception": "独立接收器",
     "release": "开发分支",
     "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "无风地面测试达 77 ℃，最长停顿 24 ms，暂无录像回放。100 MHz SDIO 超出规格，打开菜单丢帧增加。"
+    },
     "stability": "连续运行",
     "note": "henkwiedig 用内置射频在 R1 约 30 dB 下接收，每秒 60 场。20 分钟，每 10 秒约 36000 个无线帧平均丢 14 个，最长停顿 24 ms，无风台架达 77 ℃。模拟模式无录像回放，未测 PAL 和实飞。",
     "source": "https://github.com/gehee/kestrel-gnd/pull/64",
@@ -2124,6 +2936,13 @@
     "reception": "眼镜直收",
     "release": "开发分支",
     "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "使用限制",
+      "text": "模拟模式暂无录像回放。100 MHz SDIO 超出规格，打开菜单丢帧增加。"
+    },
     "stability": "连续运行",
     "note": "henkwiedig 用内置射频在 R1 约 30 dB 下接收，每秒 60 场。5 分钟，每 10 秒约 36000 个无线帧平均丢 11 个。另在加入新版 HUD 前做过地下室弱信号步行测试。模拟模式无录像回放，未测 PAL 和实飞。",
     "source": "https://github.com/gehee/kestrel-gnd/pull/64",
@@ -2136,6 +2955,325 @@
       {
         "title": "模拟解码与实机范围",
         "source": "https://github.com/abdukir/AnalogAscention/pull/25"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.1500",
+    "mod": "Analog FPV",
+    "build": "PR #93",
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "适配分支",
+    "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
+    "note": "MacieGx 在适配分支上用 NTSC 相机验证了画面接收、搜台、录像和切回 O4。未测 PAL 或实飞。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93",
+    "checked": "2027-01-01"
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.1600",
+    "mod": "Analog FPV",
+    "build": "PR #93",
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "适配分支",
+    "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
+    "note": "MacieGx 在适配分支上用 NTSC 相机验证了画面接收、搜台、录像和切回 O4。未测 PAL 或实飞。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93",
+    "checked": "2027-01-01"
+  },
+  {
+    "hardware": "DJI Goggles 2",
+    "software": "TinkerGlass",
+    "firmware": "未注明",
+    "mod": "Analog FPV",
+    "build": "PR #382 后续修订",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "实验分支",
+    "status": "待验证",
+    "versionType": "开发版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": null,
+    "note": "初版故障见提案编辑历史。后续更新启动和错误提示，尚未核到持续出图复测。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass/pull/382",
+    "checked": "2027-01-01"
+  },
+  {
+    "hardware": "HGLRC Draco VRX",
+    "software": "fpvOS",
+    "firmware": "B07 移植测试（构建未注明）",
+    "mod": null,
+    "build": null,
+    "air": "Ascent Lite+",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "独立接收器",
+    "release": "移植测试",
+    "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
+    "note": "移植作者在 B07 上验证 HDMI、按键、配对和实时画面。",
+    "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
+    "checked": "2027-01-01",
+    "highlight": "近期实测"
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "mod": "Analog FPV",
+    "air": "5.8G 模拟",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "checked": "2027-01-01",
+    "firmware": "未注明",
+    "build": "开发站构建（版号未注明）",
+    "airFirmware": "未注明",
+    "release": "开发站实飞",
+    "status": "实飞记录",
+    "versionType": "开发版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": null,
+    "stability": "独立试飞",
+    "note": "moikeyan 的室内花式飞行与延迟体感，原帖注明开发站。与夜飞同一飞手，不能算独立复现。",
+    "source": "https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/",
+    "flights": [
+      {
+        "pilot": "moikeyan",
+        "scope": "室内花式飞行",
+        "performance": "表现未说明",
+        "detail": "开发站插件，作者肯定延迟体感，未逐项说明有无异常。与夜飞来自同一飞手。",
+        "source": "https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "mod": "fpvOS",
+    "build": "0.2.0-beta.1",
+    "air": "P1 AIO",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "上游预发布",
+    "status": "待验证",
+    "versionType": "测试版",
+    "verification": "证据不足",
+    "maturity": "待验证",
+    "issue": {
+      "impact": "风险提示",
+      "text": "发布说明警告 40 MHz 可能短暂断图，启用 Strips 曾引发重启。"
+    },
+    "note": "0.2.0 Beta 1（9180540）发布说明只写 BETAFPV P1 地面测试，板型未明，下载包本身待测。不能沿用 cyrilluce 的开发版或本地构建实飞。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1",
+    "checked": "2027-01-01",
+    "highlight": "最新发布",
+    "reports": [
+      {
+        "title": "版本标注修订晚于本次发包",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/29"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "mod": "OpenOFDM",
+    "build": "0.2.3 无线程序（测试构建）",
+    "air": "HDZero",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "历史实验",
+    "status": "实机验证",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "项目报告间歇噪条，并警告可能冻结、无图或需重启。"
+    },
+    "note": "N3 文档列出 DSP 引擎地面出图及 0.2.3 无线程序地面测试，未确认早期实飞的确切构建。",
+    "source": "https://github.com/OpenOFDM/openofdm/blob/v0.2.4/docs/N3.md",
+    "checked": "2027-01-01"
+  },
+  {
+    "hardware": "P1 HD VRX Nano",
+    "software": "fpvOS",
+    "firmware": "PR #77",
+    "mod": null,
+    "build": null,
+    "air": "P1（未分型）",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "独立接收器",
+    "release": "自编译 · 代码合入",
+    "status": "实机验证",
+    "versionType": "自编译版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": null,
+    "note": "作者称天空端为 P1 Air，未给板型 ID。PR #77 分支自编译镜像用 Nano 的 1080p60 HDMI 屏，切换到 720p60 后及重启后均无竖条。未测其他接收器。",
+    "source": "https://github.com/gehee/fpvOS/pull/77",
+    "checked": "2027-01-01",
+    "highlight": "近期实测"
+  },
+  {
+    "hardware": "P1 HD VRX Nano",
+    "software": "fpvOS",
+    "firmware": "2026.12.beta2",
+    "mod": null,
+    "build": null,
+    "air": "P1（未分型）",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "独立接收器",
+    "release": "测试版实测",
+    "status": "实测异常",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "1080p 屏显示 720p60 时出现黑色竖条。"
+    },
+    "note": "原帖称 P1 Air，未给板型 ID。同台 Nano 用测试模块临时消除竖条，分支自编译复测另列。",
+    "source": "https://github.com/gehee/fpvOS/pull/77",
+    "checked": "2027-01-01"
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.1600",
+    "mod": "Analog FPV",
+    "build": "早期延迟测试（构建未注明）",
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "历史版本",
+    "status": "实机验证",
+    "versionType": "未知",
+    "verification": "地面测试",
+    "maturity": "待验证",
+    "note": "12 月 18 日前 NTSC 相机同场对照。测试构建不详，与 9 分钟实飞分开。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md",
+    "checked": "2027-01-01",
+    "latency": {
+      "type": "端到端",
+      "result": "约 27 ms",
+      "test": "项目在 12 月 18 日前用 240 fps 高速相机拍摄 NTSC 镜头到目镜的延迟。同相机比 Skyzone 04X Pro 约多 6 ms。未给样本数、最差值或精确构建号。"
+    },
+    "issue": null
+  },
+  {
+    "hardware": "DJI Goggles 2",
+    "software": "HaloOS",
+    "firmware": "未注明",
+    "mod": null,
+    "build": "0.9 系列（行交接测量）",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "指南测量",
+    "status": "实机验证",
+    "versionType": "未知",
+    "verification": "地面测试",
+    "maturity": "待验证",
+    "note": "指南仅列 G2 局部耗时，测量版号和制式未注明，不能推算实飞延迟。",
+    "source": "https://halo.racecopter.io/analog.html",
+    "checked": "2027-01-01",
+    "latency": {
+      "type": "局部耗时",
+      "result": "行交接中位约 0.9 ms",
+      "test": "HaloOS 的 G2 与离线测试汇总，在 60 fps 下只计算图像行交给显示端的时间。未单列测试构建、制式、样本数或最差值，不能视作整条链路延迟或套用到 Integra。"
+    },
+    "issue": null
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "mod": "Analog FPV",
+    "air": "5.8G 模拟",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "checked": "2027-01-01",
+    "firmware": "未注明",
+    "build": "PR #30 探针测量",
+    "airFirmware": "NTSC",
+    "release": "历史实测",
+    "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "实验阶段",
+    "note": "20 MHz 四天线地面测量，未锁定与 8ddaf5aa 实飞为同一构建。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30",
+    "latency": {
+      "type": "局部耗时",
+      "result": "天线到面板约 1.35 ms",
+      "test": "项目用探针在 G3 上测得，20 MHz、四天线，原为约 3.3 ms。测量只覆盖眼镜接收与显示，未列样本数和最大值。最后一次调整后未重测均值，不能从旧版首像素或端到端结果中直接减去差额。"
+    },
+    "issue": null
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "mod": "Analog FPV",
+    "air": "5.8G 模拟",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "checked": "2027-01-01",
+    "firmware": "未注明",
+    "build": "PR #49 弱信号测试版",
+    "airFirmware": "NTSC · R6",
+    "release": "历史实测",
+    "status": "实飞记录",
+    "versionType": "开发版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": null,
+    "stability": "短飞验证",
+    "note": "与 G3 同场，第 3 次短飞在 N3 开启弱信号恢复。未列原厂固件，不能当作 0900 或 1500 发布包实飞。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49",
+    "reports": [
+      {
+        "title": "0.10.0 默认开启弱信号恢复",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/101"
+      }
+    ],
+    "flights": [
+      {
+        "pilot": "MacieGx",
+        "scope": "第 3 次 · N3 开启恢复",
+        "performance": "表现未说明",
+        "detail": "12 月 23 日 R6 弱信号段，对照 G3 主线，噪点 1.8% → 0.7%，清晰场 77% → 89%。位置、天线不同，未给整体评价。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49"
       }
     ]
   }

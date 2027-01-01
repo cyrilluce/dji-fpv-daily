@@ -12,7 +12,7 @@
 | 用 DJI 眼镜收 fpvOS | [0.2.0 Beta 1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1) 已提供 N3 0900 和 G3 1600 包。[G3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md) 早期有短飞，[N3 + P1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25) 有真机测试，[N3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499) 有作者本人实飞记录 | 两个下载包待复测，N3 的本地构建仍有重连延迟尖峰，缺独立复测。[G3 配 Nexus X5](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26) 有黑屏反馈 |
 | 用 G3 收 Walksnail | [open-avatar + Moonlight](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md) 近距离测试最长 19 分钟 | 需要独立实飞与其他天空端复现 |
 | 用网卡替代专用接收器 | [RTL8812BU + fpvDROID](https://github.com/Auburn/fpvDROID) 有模拟与 HDZero 发布版 | [网卡直收 fpvOS](https://github.com/Auburn/fpvDROID/pull/220) 仍处提案阶段，未证实具体 AIO |
-| 复用老眼镜 | [FPV Goggles V2](https://github.com/neonlightzz/tinkerv2) 单机已收模拟。另一款眼镜 Goggles 2 有 [HaloOS 实飞记录](https://halo.racecopter.io/analog.html) | Goggles 2 的 [TinkerGlass 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) 尚未出图 |
+| 复用老眼镜 | [FPV Goggles V2](https://github.com/neonlightzz/tinkerv2) 单机已收模拟。另一款眼镜 Goggles 2 有 [HaloOS 实飞记录](https://halo.racecopter.io/analog.html) | Goggles 2 的 [TinkerGlass 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) 初版同步率为 0%，后续修订待复测 |
 | 第三方遥控器控制 DJI | [RC Bridge 0.3.3](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md) 作者报告 G3 配 Avata 2、O4 标准版和 Pro | [N3 0900](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2) 仅验证同版本原厂无线固件回写后，体感遥控器能操作 Neo 1。第三方接管与失控保护待测 |
 
 **N3 0900 开发版。** [Analog 0.10.0 清装后仍无法启动](https://github.com/tinkerglass-org/tinkerglass/issues/398)，同机使用旧版 [e409c304 可启动](https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8265758472)。另有 [fpvOS 点击无响应](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38)，本地修改仅验证了部分启动路径。两份报告不能证明根因相同。[N3 1500 的 fpvOS 提案](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/37)仍缺真机验证。
@@ -27,11 +27,11 @@
 
 [看实飞记录](https://cyrilluce.github.io/dji-fpv-daily/matrix/?status=实飞记录) · [看已知异常和修复](https://cyrilluce.github.io/dji-fpv-daily/matrix/?stability=已知异常&stability=修复待复测) · [只看端到端延迟](https://cyrilluce.github.io/dji-fpv-daily/matrix/?timing=端到端)
 
-本轮补查的社区方案里，还没有哪一组同时具备同版本多方反复实飞、连续运行和弱信号恢复的完整记录。**“实飞稳定”暂留空**。下面是此前的测试基线，按实际测试版本解读。
+本轮补查的社区方案里，还没有哪一组同时具备同版本多方反复实飞、连续运行和弱信号恢复的完整记录。**“稳定可用”暂留空**。矩阵按版本标注成熟度，每次实飞的表现另列。下面是此前的测试基线，按实际测试版本解读。
 
 | 组合 | 稳定性证据 | 延迟怎么看 |
 |---|---|---|
-| G3 / N3 · TinkerGlass 模拟 | [项目将 G3 1600 列为稳定](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md)，[0.11.0 这轮](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93)仅用 NTSC 相机做了真机测试，未实飞。N3 0900 的 23 分钟实飞不能代表 1500 | [早期 G3 构建](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md)用 240 fps 测得约 27 ms，缺新构建同场复测 |
+| G3 / N3 · TinkerGlass 模拟 | [项目将 G3 1600 列为稳定](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md)，[PR #93 适配分支](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93)仅用 NTSC 相机做了地面测试，不能替 0.11.0 下载包背书。N3 0900 的 23 分钟实飞不能代表 1500 | [早期 G3 构建](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md)用 240 fps 测得约 27 ms，缺新构建同场复测 |
 | N3 · OpenN3Display | [0.7.0 有飞行中冻结反馈](https://github.com/nitinbngowda/OpenN3Display/issues/81)。[0.7.1](https://github.com/nitinbngowda/OpenN3Display/releases/tag/v0.7.1)通过真机压力测试，仍缺自然飞行负载复测 | [4849ca3 测试构建](https://github.com/nitinbngowda/OpenN3Display/blob/v0.7.0/docs/ANALOG_LCD_TIMING.md#glass-to-glass)测 42 次闪光，端到端平均 29.6 ms，最慢 44.1 ms。0.7.1 人为中断后约 2 秒恢复，两个指标分开看 |
 | G3 · Visor 模拟 | [早期测试版有独立试飞](https://oscarliang.com/dji-goggles-3-visor-analog-review/)，开 Visor 录像会影响实时画面 | [光源到屏幕](https://oscarliang.com/fpv-system-latency/)平均约 20 ms。弱信号下有波动体感，未给最差值 |
 | G3 · open-avatar + Moonlight | [项目的真机测试记录](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md)最长 19 分钟未断链，未实飞 | 另一次 17 分钟测试中，1080p60 机内计时约 32 ms，最慢 77 ms，待外部拍摄核实 |
@@ -46,7 +46,7 @@
 
 ## G3 用 TinkerGlass 飞模拟，和 Visor 有多近？
 
-**已有多方实飞。** [看 G3 模拟方案与版本](https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&air=5.8G+模拟)。此前仅把 0.11.0 这一轮的实机验证放在显眼位置，容易低估整套方案的实飞积累。
+**已有多方实飞。** [看 G3 模拟方案与版本](https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&air=5.8G+模拟)。各次实飞涉及不同版本。[PR #93](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93) 的地面测试和 0.11.0 下载包已分列。
 
 - **飞手录像**　[0.3.2 与 Steadyview 3.3 同场](https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/)、[夜飞 DVR](https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/)、[花式动作](https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/)和[曝光反馈](https://www.reddit.com/r/fpv/comments/1ytpjpl/first_analog_flight/)提供了不同场景的证据。后三帖未能对应到确切发布包。录像不能量出目镜延迟。
 - **项目实飞**　[四包电联调](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27)未见射频重启。[另两次试飞](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30)的接收进程持续 2 小时 53 分钟，有图像的只有前 32 分钟。[弱信号模式对照](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49)有三次短飞，G3 在前两次启用新模式，清晰场比例一降一升。

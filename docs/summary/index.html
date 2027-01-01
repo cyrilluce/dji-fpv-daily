@@ -4,9 +4,9 @@
 <link rel="canonical" href="https://cyrilluce.github.io/dji-fpv-daily/summary/"><meta property="og:title" content="阶段总结 · FPV 日报">
 <meta property="og:description" content="按用途了解当前能用的设备组合、实测范围和限制。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/summary/">
 <link rel="icon" href="../assets/mark.svg">
-<link rel="stylesheet" href="../assets/theme.css?v=7282a26ae59d"><link rel="stylesheet" href="../assets/site.css?v=4f6a9e563674">
+<link rel="stylesheet" href="../assets/theme.css?v=6a5c1900c086"><link rel="stylesheet" href="../assets/site.css?v=792a64a43ce2">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="FPV 日报">
-<script defer src="../assets/site.js?v=6206f99b6018"></script></head>
+<script defer src="../assets/site.js?v=e634febb75c2"></script></head>
 <body data-base="../"><header><div class="wrap bar">
 <a class="brand" href="../"><img src="../assets/mark.svg" width="40" height="35" alt="">FPV 日报</a>
 <nav><a href="../" class="">今日速览</a><a href="../matrix/" class="">兼容矩阵</a><a href="../archive/" class="">日报归档</a><a href="../summary/" class="current">阶段总结</a></nav>
@@ -57,7 +57,7 @@
 <tr>
 <td>复用老眼镜</td>
 <td><a href="https://github.com/neonlightzz/tinkerv2" target="_blank" rel="noopener noreferrer">FPV Goggles V2</a> 单机已收模拟。另一款眼镜 Goggles 2 有 <a href="https://halo.racecopter.io/analog.html" target="_blank" rel="noopener noreferrer">HaloOS 实飞记录</a></td>
-<td>Goggles 2 的 <a href="https://github.com/tinkerglass-org/tinkerglass/pull/382" target="_blank" rel="noopener noreferrer">TinkerGlass 移植 #382</a> 尚未出图</td>
+<td>Goggles 2 的 <a href="https://github.com/tinkerglass-org/tinkerglass/pull/382" target="_blank" rel="noopener noreferrer">TinkerGlass 移植 #382</a> 初版同步率为 0%，后续修订待复测</td>
 </tr>
 <tr>
 <td>第三方遥控器控制 DJI</td>
@@ -72,7 +72,7 @@
 <p><strong>fpvOS 版本与温控。</strong> 12 月 31 日 16:47 上游首次发布 N3 包，取代第 001 期初版“等待上游打包”的判断。<a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298" target="_blank" rel="noopener noreferrer">作者说明</a>旧版 0.1.0 的温度读数不刷新，过热停发失效。作者称 Beta 已修复，但 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">Beta 1 页面也显示 0.1.0</a>，需核对包名。另有 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414" target="_blank" rel="noopener noreferrer">G3 自编译版恢复出图</a>与 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/docs/n3.md#L19-L39" target="_blank" rel="noopener noreferrer">N3 人为降低保护阈值后停发</a>的记录。尚缺长航时、真实过热及冷却恢复测试。</p>
 <h2 id="哪些方案飞过延迟测到了哪一步">哪些方案飞过，延迟测到了哪一步？</h2>
 <p><a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?status=实飞记录" target="_blank" rel="noopener noreferrer">看实飞记录</a> · <a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?stability=已知异常&amp;stability=修复待复测" target="_blank" rel="noopener noreferrer">看已知异常和修复</a> · <a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?timing=端到端" target="_blank" rel="noopener noreferrer">只看端到端延迟</a></p>
-<p>本轮补查的社区方案里，还没有哪一组同时具备同版本多方反复实飞、连续运行和弱信号恢复的完整记录。<strong>“实飞稳定”暂留空</strong>。下面是此前的测试基线，按实际测试版本解读。</p>
+<p>本轮补查的社区方案里，还没有哪一组同时具备同版本多方反复实飞、连续运行和弱信号恢复的完整记录。<strong>“稳定可用”暂留空</strong>。矩阵按版本标注成熟度，每次实飞的表现另列。下面是此前的测试基线，按实际测试版本解读。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -84,7 +84,7 @@
 <tbody>
 <tr>
 <td>G3 / N3 · TinkerGlass 模拟</td>
-<td><a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md" target="_blank" rel="noopener noreferrer">项目将 G3 1600 列为稳定</a>，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93" target="_blank" rel="noopener noreferrer">0.11.0 这轮</a>仅用 NTSC 相机做了真机测试，未实飞。N3 0900 的 23 分钟实飞不能代表 1500</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.11.0/README.md" target="_blank" rel="noopener noreferrer">项目将 G3 1600 列为稳定</a>，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93" target="_blank" rel="noopener noreferrer">PR #93 适配分支</a>仅用 NTSC 相机做了地面测试，不能替 0.11.0 下载包背书。N3 0900 的 23 分钟实飞不能代表 1500</td>
 <td><a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md" target="_blank" rel="noopener noreferrer">早期 G3 构建</a>用 240 fps 测得约 27 ms，缺新构建同场复测</td>
 </tr>
 <tr>
@@ -118,7 +118,7 @@
 <p><strong>网卡稳定性要看手机和 USB 连接。</strong> <a href="https://github.com/Auburn/fpvDROID/issues/225" target="_blank" rel="noopener noreferrer">同一飞手用同一网卡对比</a>，Galaxy S9+ 直连 OTG 在 40 MS/s 下 60 秒内每秒都有丢数，<a href="https://github.com/Auburn/fpvDROID/issues/225#issuecomment-8192688913" target="_blank" rel="noopener noreferrer">换 S23 Ultra</a>则反馈很少丢数。报告只验证 USB 传输，未标明天空端，暂不据此评价某种图传的实飞表现。</p>
 <p><a href="https://www.dji.com/o4-air-unit/specs" target="_blank" rel="noopener noreferrer">DJI O4 规格</a>给出开阔无干扰环境中的最低图传延迟，矩阵单列为「官方标称」。选设备时先看故障和恢复，再对照同一测法下的典型延迟与尖峰。</p>
 <h2 id="g3-用-tinkerglass-飞模拟和-visor-有多近">G3 用 TinkerGlass 飞模拟，和 Visor 有多近？</h2>
-<p><strong>已有多方实飞。</strong> <a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&amp;air=5.8G+模拟" target="_blank" rel="noopener noreferrer">看 G3 模拟方案与版本</a>。此前仅把 0.11.0 这一轮的实机验证放在显眼位置，容易低估整套方案的实飞积累。</p>
+<p><strong>已有多方实飞。</strong> <a href="https://cyrilluce.github.io/dji-fpv-daily/matrix/?hardware=DJI+Goggles+3&amp;air=5.8G+模拟" target="_blank" rel="noopener noreferrer">看 G3 模拟方案与版本</a>。各次实飞涉及不同版本。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/93" target="_blank" rel="noopener noreferrer">PR #93</a> 的地面测试和 0.11.0 下载包已分列。</p>
 <ul>
 <li><strong>飞手录像</strong>　<a href="https://www.reddit.com/r/fpv/comments/1yj763o/tinkerglass_analog_032_on_goggles_3_vs_steadyview/" target="_blank" rel="noopener noreferrer">0.3.2 与 Steadyview 3.3 同场</a>、<a href="https://www.reddit.com/r/TinyWhoop/comments/1yl0zov/night_whoopin_tinkerglass_analog_mod_on_dji/" target="_blank" rel="noopener noreferrer">夜飞 DVR</a>、<a href="https://www.reddit.com/r/TinyWhoop/comments/1yk7ds9/flying_analog_on_dji_goggles_3_is_so_good/" target="_blank" rel="noopener noreferrer">花式动作</a>和<a href="https://www.reddit.com/r/fpv/comments/1ytpjpl/first_analog_flight/" target="_blank" rel="noopener noreferrer">曝光反馈</a>提供了不同场景的证据。后三帖未能对应到确切发布包。录像不能量出目镜延迟。</li>
 <li><strong>项目实飞</strong>　<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/27" target="_blank" rel="noopener noreferrer">四包电联调</a>未见射频重启。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/30" target="_blank" rel="noopener noreferrer">另两次试飞</a>的接收进程持续 2 小时 53 分钟，有图像的只有前 32 分钟。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49" target="_blank" rel="noopener noreferrer">弱信号模式对照</a>有三次短飞，G3 在前两次启用新模式，清晰场比例一降一升。</li>

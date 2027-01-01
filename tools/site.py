@@ -21,11 +21,92 @@ STATUS = ('官方支持','实飞记录','实机验证','作者验证','项目支
 # The scheme and version keys are independent of display labels and release dates.
 SCHEME = ('hardware', 'software', 'mod', 'air', 'feature', 'reception')
 RECEPTIONS = {'图传': ('眼镜直收','独立接收器','网卡接收'), '遥控': (None,)}
-VERSION = ('firmware', 'softwareVersion', 'build', 'airFirmware')
-HIGHLIGHTS = ('最新发布','插件稳定版','修复版','同场对照')
+VERSION = ('firmware', 'softwareVersion', 'build', 'airFirmware', 'versionType')
+HIGHLIGHTS = ('最新发布','近期实测','插件稳定版','修复版','同场对照')
 STAGES = {'实机验证': ('连续运行','修复待复测'),
           '实飞记录': ('短飞验证','独立试飞','多方试飞','实飞稳定')}
 TIMINGS = ('端到端','首像素','相对差值','机内计时','局部耗时','官方标称')
+MATURITY = ('稳定可用','初步可用','实验阶段','无法正常使用','待验证')
+VERSION_TYPES = ('正式版','测试版','开发版','自编译版','未知')
+FLIGHTS = ('个人实飞','多方实飞','长期实飞')
+VERIFICATION = ('证据不足','理论支持','地面测试',*FLIGHTS)
+PERFORMANCES = ('本次未见异常','有轻微问题','有明显问题','表现未说明')
+
+
+def check_flights(r, sources):
+    stage = r['verification']
+    flights = r.get('flights', [])
+    if not isinstance(flights, list) or bool(flights) != (stage in FLIGHTS):
+        raise ValueError(f'Expected flight reports only for flights: {r}')
+    pilots, urls, scopes = set(), set(), set()
+    for f in flights:
+        if (not isinstance(f, dict) or set(f) - {'basis'} != {'pilot','scope','performance','detail','source'}
+                or not all(isinstance(v, str) and v.strip() for v in f.values())
+                or f['source'] not in sources or f['performance'] not in PERFORMANCES):
+            raise ValueError(f'Invalid flight evidence: {f}')
+        if f['performance'] == '本次未见异常':
+            if f.get('basis') not in ('作者明确反馈','实测数据'):
+                raise ValueError(f'Expected explicit flight assessment: {f}')
+        elif 'basis' in f:
+            raise ValueError(f'Unexpected basis: {f}')
+        if f['performance'] == '有明显问题' and (not r['issue'] or r['issue']['impact'] not in ('影响使用','阻断使用')):
+            raise ValueError(f'Review flight issue: {f}')
+        pilot = f['pilot'].strip().casefold()
+        key = (pilot, f['scope'].strip())
+        if key in scopes:
+            raise ValueError(f'Duplicate flight scope: {f}')
+        scopes.add(key)
+        if r['maturity'] != '稳定可用' or f['performance'] != '表现未说明':
+            pilots.add(pilot)
+            urls.add(f['source'])
+    multiple = stage == '多方实飞' or r.get('stability') in ('多方试飞','实飞稳定')
+    if (stage == '个人实飞' and len(pilots) != 1) or (multiple and min(len(pilots), len(urls)) < 2):
+        raise ValueError(f'Check independent pilots and sources: {r}')
+
+
+def check_maturity(r, sources):
+    grade, kind, stage = r['maturity'], r['versionType'], r['verification']
+    status, issue = r['status'], r['issue']
+    if grade not in MATURITY or kind not in VERSION_TYPES or stage not in VERIFICATION:
+        raise ValueError(f'Invalid maturity, version type or verification: {r}')
+    if issue is not None and (not isinstance(issue, dict) or set(issue) != {'impact','text'}
+            or issue['impact'] not in ('使用限制','风险提示','影响使用','阻断使用')
+            or not isinstance(issue['text'], str) or not issue['text'].strip()):
+        raise ValueError(f'Invalid issue: {r}')
+    impact = issue and issue['impact']
+    flown = stage in FLIGHTS
+    tested = stage == '地面测试' or flown
+    if (tested != (status in ('实机验证','作者验证','实飞记录','实测异常'))
+            or (flown and status not in ('实飞记录','实测异常'))
+            or (status == '实飞记录' and not flown)
+            or (status == '实测异常' and impact not in ('影响使用','阻断使用'))
+            or ((status == '已移除' or r['release'] == '无对应包') and stage != '证据不足')):
+        raise ValueError(f'Conflicting verification: {r}')
+    if ((not tested and grade != '待验证')
+            or (grade == '无法正常使用') != (impact == '阻断使用')
+            or (impact == '阻断使用' and status != '实测异常')
+            or (impact == '影响使用' and grade != '实验阶段')
+            or (grade == '待验证' and (flown or (tested and kind in ('开发版','自编译版'))))
+            or (grade in ('初步可用','稳定可用') and (not flown or kind in ('开发版','自编译版')))):
+        raise ValueError(f'Conflicting maturity: {r}')
+
+    check_flights(r, sources)
+    stable = grade == '稳定可用'
+    if stable != (r.get('stability') == '实飞稳定') or stable != ('stableProof' in r):
+        raise ValueError(f'Conflicting stable flight claim: {r}')
+    if stable:
+        proof = r['stableProof']
+        exact = [r['hardware'], r['firmware'], r['air'], r['airFirmware']]
+        if r['mod']:
+            exact.extend([r.get('softwareVersion'), r['build']])
+        elif r['build'] is not None:
+            exact.append(r['build'])
+        unconfirmed = r'未分型|未注明|未知|按机型匹配|早期构建|^原厂固件$|^fpvOS$|开发|自编译|本地构建|系列|\b(?:pr\b|dev|beta|alpha)'
+        if (kind != '正式版' or stage != '长期实飞'
+                or any(not v or re.search(unconfirmed, v, re.I) for v in exact)
+                or not isinstance(proof, dict) or set(proof) != {'sameSetup','repeated','continuous','recovery'}
+                or any(not isinstance(url, str) or url not in sources for url in proof.values())):
+            raise ValueError(f'Stable flight needs exact hardware, release and evidence: {r}')
 
 
 def check_source(url):
@@ -45,29 +126,31 @@ def check_reports(r):
             raise ValueError(f'Invalid or duplicate report: {report}')
         check_source(report['source'])
         urls.add(report['source'])
+    return urls
 
 
 def check_matrix(data):
-    keys = set(SCHEME + VERSION) | {'release','status','note','source','checked'}
+    keys = set(SCHEME + VERSION) | {'release','status','note','source','checked','verification','maturity','issue'}
     keys.remove('softwareVersion')
-    optional = {'stability','latency','softwareVersion','reports','highlight','fixSource'}
+    optional = {'stability','latency','softwareVersion','reports','highlight','fixSource','flights','stableProof'}
     marked = set()
     seen = set()
     for r in data:
         if set(r) - optional != keys:
             raise ValueError(f'Invalid fields: {r}')
-        for k in keys | (r.keys() & {'softwareVersion','highlight','fixSource'}):
+        for k in (keys - {'issue'}) | (r.keys() & {'softwareVersion','highlight','fixSource'}):
             if k in ('mod', 'build', 'reception') and r[k] is None:
                 continue
             if not isinstance(r[k],str) or not r[k].strip():
                 raise ValueError(f'Invalid {k} in {r}')
         check_source(r['source'])
-        check_reports(r)
+        sources = check_reports(r)
         scheme = tuple(r[k] for k in SCHEME)
         if 'fixSource' in r:
             fixes = [v for v in data if v.get('source') == r['fixSource'] and all(v.get(k) == r[k] for k in SCHEME)]
             if (r['status'] != '实测异常' or len(fixes) != 1
-                    or fixes[0].get('status') not in ('实机验证','实飞记录','作者验证')):
+                    or fixes[0].get('status') not in ('实机验证','实飞记录','作者验证')
+                    or fixes[0].get('maturity') == '无法正常使用'):
                 raise ValueError(f'Expected one tested fixSource in the same scheme: {r}')
         if 'highlight' in r:
             slot = (scheme, r['highlight'])
@@ -75,11 +158,12 @@ def check_matrix(data):
                 raise ValueError(f'Invalid or duplicate highlight: {slot}')
             if r['highlight']=='同场对照' and (not r['build'] or 'latency' not in r):
                 raise ValueError(f'Comparison needs a build and measurement: {r}')
+            if r['highlight']=='近期实测' and r['verification'] not in ('地面测试', *FLIGHTS):
+                raise ValueError(f'Recent test needs measured evidence: {r}')
             marked.add(slot)
         if 'stability' in r and r['stability'] not in STAGES.get(r['status'], ()):
             raise ValueError(f'Conflicting stability evidence: {r}')
-        if r.get('stability')=='实飞稳定' and not r.get('reports'):
-            raise ValueError(f'Stable flight requires independent reports: {r}')
+        check_maturity(r, sources)
         if 'latency' in r:
             m = r['latency']
             if (not isinstance(m, dict) or set(m) - {'source'} != {'type','result','test'}
@@ -228,21 +312,22 @@ def front(day, count):
 
 
 def matrix_view():
-    fields={'hardware':'硬件平台','reception':'接收方式','software':'软件平台','mod':'MOD','air':'天空端','status':'验证情况',
-            'stability':'实飞稳定性','timing':'延迟口径'}
+    fields={'hardware':'硬件平台','firmware':'固件 / 环境','reception':'接收方式','software':'软件平台','mod':'MOD','air':'天空端','build':'构建 / 版本',
+            'maturity':'使用成熟度','versionType':'版本类型','verification':'验证程度','performance':'实飞表现','status':'原始状态','stability':'测试细节','timing':'延迟口径'}
     features=''.join(f'<button data-feature="{name}">{name or "全部"}</button>' for name in ('', *RECEPTIONS))
     filters=''.join(f'<details name="filters" data-field="{k}"><summary>{title}<span>全部</span></summary>'
                     f'<div class="choices" role="group" aria-label="{title}"></div></details>' for k,title in fields.items())
     return f'''<section class="intro"><div class="stamp"><i></i><span id="checked">兼容性记录</span></div>
-<h1>兼容矩阵</h1><p>按方案看概况，点开比较版本、实飞和延迟。切到列表可逐条查看。</p></section>
-<section id="matrix" class="paper" data-statuses="{" ".join(STATUS)}" data-scheme="{" ".join(SCHEME)}" data-highlights="{" ".join(HIGHLIGHTS)}" data-timings="{" ".join(TIMINGS)}" data-receptions="{" ".join(RECEPTIONS['图传'])}"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
+<h1>兼容矩阵</h1><p>查图传和遥控的使用成熟度，切换列表可逐条比较。</p></section>
+<section id="matrix" class="paper" data-performances="{" ".join(PERFORMANCES)} 暂无实飞" data-grades="{" ".join(MATURITY)}" data-verification="{" ".join(VERIFICATION)}" data-types="{" ".join(VERSION_TYPES)}" data-scheme="{" ".join(SCHEME)}" data-highlights="{" ".join(HIGHLIGHTS)}" data-timings="{" ".join(TIMINGS)}" data-receptions="{" ".join(RECEPTIONS['图传'])}"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
 <button type="reset" class="text">重置筛选</button><button type="button" class="btn" id="share">复制筛选链接</button>
-<button type="button" class="btn primary" id="copy-matrix" hidden>复制矩阵图</button></div><div class="fields">{filters}</div></form>
+<button type="button" class="btn primary" id="copy-matrix" hidden>复制矩阵图</button></div>
+<details id="criteria" open><summary>筛选设备、版本与实测<span></span></summary><div class="fields">{filters}</div></details></form>
 <div class="switches"><div class="group" role="group" aria-label="功能">{features}</div>
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="grid">交叉表</button><button data-view="list">列表</button></div></div>
 <div class="legend" hidden></div>
 <div id="results">载入数据中…</div>
-<div class="guide">图传和遥控分别验证。图传的“实机验证”表示真机已收到画面，尚无该版本的实飞记录。“实飞稳定”需同版本多方反复实飞，且有连续运行和弱信号恢复记录。未评估表示证据不足。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></div></section>
+<details class="guide"><summary>如何理解颜色和实飞表现？</summary>图传和遥控分别验证。按实飞表现筛选时，任一次匹配就保留该版本的全部结果。“表现未说明”表示飞过，但缺少整体评价。稳定可用要求同一硬件组合与正式版经多方反复实飞、连续运行和弱信号恢复验证，且无明显遗留问题。初步可用表示已有实飞、验证有限。实验阶段包括开发构建试验或明显影响使用的问题。无法正常使用表示实测遇到阻断故障。待验证表示依据不足，可能仅有支持声明或地面测试。灰色中的“已移除”表示功能已撤下，“无对应包”表示没有匹配包。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></details></section>
 <dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>'''
 
 
@@ -281,7 +366,7 @@ def build(check):
     def page(path,title,active,content,desc):
         files[path+'index.html']=shell(path,title,active,content,desc)
     page('', 'DJI 眼镜与开放 FPV', '今日速览',front(day,len(days)),read(day)[3][0])
-    page('matrix/','兼容矩阵','兼容矩阵',matrix_view(),'眼镜与接收器 × 软件平台 × MOD × 天空端，按机型查版本、实飞稳定性、延迟与原始证据。')
+    page('matrix/','兼容矩阵','兼容矩阵',matrix_view(),'眼镜与接收器 × 软件平台 × MOD × 天空端，按机型查使用成熟度、版本、已知问题与原始证据。')
     summary=ROOT/'summary.md'
     page('summary/','阶段总结','阶段总结','<article class="paper long">'+markdown(summary,summary.read_text(),'../')+'</article>','按用途了解当前能用的设备组合、实测范围和限制。')
     archive='<section class="intro"><h1>日报归档</h1><p>按日期回看速览、详报和当期原始记录。</p></section><section class="paper archive"><input id="search" type="search" placeholder="搜索日期、标题或速览" aria-label="搜索归档">'

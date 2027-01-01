@@ -67,7 +67,10 @@ input::placeholder{color:var(--sub);opacity:1}
 .intro .stamp{margin-bottom:8px}
 .intro p{margin-top:7px;color:var(--sub)}
 #filters{padding:24px;display:grid;gap:18px}
-.fields{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(7,minmax(0,1fr));gap:12px}
+#criteria>summary,.guide>summary{display:list-item;color:var(--sub)}
+#criteria[open]>summary,.guide[open]>summary{margin-bottom:10px}
+#criteria>summary span{color:var(--accent)}
+.fields{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
 details,summary{position:relative}
 .fields summary::-webkit-details-marker{display:none}
 .fields summary span{line-height:40px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding-right:28px}
@@ -75,8 +78,8 @@ details,summary{position:relative}
 .fields details[open] summary:after{transform:rotate(225deg);bottom:15px}
 .fields details[open] summary span,.fields details:has(:checked) summary span{border-color:var(--accent);color:var(--accent)}
 .choices{position:absolute;z-index:4;top:calc(100% + 5px);width:max(100%,238px);max-height:min(320px,45vh);scroll-padding-bottom:44px;overflow:auto;overscroll-behavior:contain;padding:5px;background:var(--surface);border:1px solid var(--control);border-radius:10px;box-shadow:0 8px 24px var(--shadow)}
-details:nth-last-child(-n+2) .choices{right:0}
-.choices label{display:flex;align-items:center;gap:9px;padding:9px 8px;line-height:1.45;border-radius:6px;font-size:14px;font-weight:400;cursor:pointer}
+.fields details:nth-child(7n) .choices{right:0}
+.choices label{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere;padding:9px 8px;line-height:1.45;border-radius:6px;font-size:14px;font-weight:400;cursor:pointer}
 .choices label:hover{background:var(--muted)}
 .choices input{margin:0;width:16px;height:16px;flex:none;accent-color:var(--accent)}
 .choices button{position:sticky;bottom:-5px;width:100%;padding:8px;background:var(--surface);color:var(--accent);border-top:1px solid var(--line)}
@@ -105,19 +108,19 @@ td small,th small{font-size:12px;margin-top:3px;display:block;font-weight:400}
 .list tr[data-id]:hover td{background:var(--highlight)}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;line-height:1.7;border-radius:6px;padding:2px 8px;white-space:nowrap}
 .badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-[data-status="官方支持"],[data-status="实飞记录"]{background:var(--confirmed-bg);color:var(--confirmed)}
-[data-status="实机验证"],[data-status="作者验证"]{background:var(--tested-bg);color:var(--tested)}
-[data-status="项目支持"]{background:var(--declared-bg);color:var(--declared)}
-[data-status="待验证"]{background:var(--pending-bg);color:var(--pending)}
-[data-status="实测异常"],[data-status="已移除"]{background:var(--issue-bg);color:var(--issue)}
+[data-status="稳定可用"]{background:var(--confirmed-bg);color:var(--confirmed)}
+[data-status="初步可用"]{background:var(--initial-bg);color:var(--initial)}
+[data-status="实验阶段"]{background:var(--experimental-bg);color:var(--experimental)}
+[data-status="无法正常使用"]{background:var(--issue-bg);color:var(--issue)}
+[data-status="待验证"]{background:var(--declared-bg);color:var(--declared)}
 .legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 24px 10px;color:var(--sub);font-size:13px}
 .cross :is(th,td){text-align:center}
-.cross td{height:4rem;padding:0;border-right:1px solid var(--line);color:var(--faint)}
-.cross td>div{display:flex;flex-direction:column;height:100%}
-.cross button{flex:1 0 auto;min-width:174px;padding:7px 11px;font-size:12px;line-height:1.45;text-align:left;overflow-wrap:anywhere}
-.cross button strong{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;margin-bottom:2px}
-.cross button span{display:block;font-size:12px;font-weight:400}
-.cross button+button{border-top:2px solid var(--surface)}
+.cross td{padding:5px 7px;border-right:1px solid var(--line);color:var(--faint)}
+.flight{border-left:2px solid var(--control);padding-left:8px;overflow-wrap:anywhere}
+.flight .btn{padding:2px 6px;min-height:28px;font-size:12px}
+.list td:nth-child(5){min-width:154px;max-width:19em}
+.cross button{width:100%;padding:9px 12px;border-radius:7px;white-space:nowrap;font-size:13px;font-weight:600}
+.cross button[data-status=""]{background:var(--muted);color:var(--sub)}
 .cross button:hover,.cross button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .cross th:first-child{width:156px;min-width:156px;position:sticky;left:0;z-index:1;text-align:left;border-right:1px solid var(--line)}
 .cross thead th:first-child{z-index:3}
@@ -137,8 +140,8 @@ dialog:has(.variant){width:min(590px,94%)}
 .variant[open] summary,.variant summary:hover{color:var(--accent)}
 .variant .actions{margin:10px 0 18px;gap:6px}
 .variant .btn{padding:7px 10px;min-height:36px}
-.cross button strong span{white-space:nowrap}
-.cross button[data-ids]{min-width:228px}
+.list td:nth-child(6){max-width:22em}
+.variant summary,dialog dd{overflow-wrap:anywhere}
 dialog::backdrop{background:var(--scrim);backdrop-filter:blur(3px)}
 dialog form button{float:right;font-size:28px;line-height:1}
 dialog h2{margin:14px 0}dialog p{margin:15px 0 23px}
@@ -162,7 +165,8 @@ footer.wrap{justify-content:space-between;color:var(--sub);font-size:13px;margin
 #notice.show{opacity:1}
 @media(max-width:1130px){
 .fields{grid-template-columns:repeat(4,minmax(0,1fr))}
-.fields details:nth-child(4) .choices{right:0}
+.fields details:nth-child(7n) .choices{right:auto}
+.fields details:nth-child(4n) .choices{right:0}
 }
 @media(max-width:1050px){
 .bar{gap:33px}nav{gap:20px}.columns{grid-template-columns:minmax(0,1fr) 300px}
@@ -189,18 +193,20 @@ h1{font-size:27px}h2{font-size:19px}h3{font-size:16px}
 .intro{padding:9px 4px 18px}.fields{grid-template-columns:repeat(2,minmax(0,1fr));--gap:10px;gap:var(--gap)}
 #filters{padding:14px;gap:12px}.tools input{font-size:13px}.tools #share{margin-left:auto}
 .fields .choices{width:calc(200% + var(--gap))}
-details:nth-child(even) .choices{margin-left:calc(-100% - var(--gap))}
+.fields details:nth-child(even) .choices{margin-left:calc(-100% - var(--gap))}
 .legend{padding:0 12px 10px;gap:4px}
 .switches{padding:12px;gap:10px;flex-wrap:wrap}.group button{font-size:13px;padding:5px 9px}#total{order:3;width:100%;font-size:12px}.switches .group:last-child{margin-left:auto}
 .list,.list tbody{display:block}.list thead{display:none}.list tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:12px 14px;gap:10px}
 .list td,.list td:first-child{padding:0;border:none;min-width:0;overflow-wrap:anywhere}
-.list td:first-child{grid-area:1/1}.list td:nth-child(5){grid-area:1/2;text-align:right}
+.list td:first-child{grid-area:1/1}.list td:nth-child(5){min-width:0;grid-area:1/2;text-align:right}
 .list td:nth-child(4){grid-area:2/1/3/3;display:flex;align-items:baseline;gap:7px;font-weight:600}
 .list td:nth-child(4):before{content:"天空端";font-size:12px;color:var(--sub);font-weight:400}
 .list td:nth-child(2):before,.list td:nth-child(3):before{content:"软件平台";font-size:11px;color:var(--sub)}
 .list td:nth-child(3):before{content:"MOD"}
 .list td:nth-child(6){grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.list td:nth-child(7){grid-column:span 2}.list td:last-child{display:none}
-.cross th:first-child{width:106px;min-width:106px;overflow-wrap:anywhere;white-space:normal}.cross th{font-size:12px;padding:9px 8px}.cross button{padding:6px 8px}
+.cross th:first-child{width:106px;min-width:106px;overflow-wrap:anywhere;white-space:normal}.cross th{font-size:12px;padding:9px 8px}.cross button{padding:9px;font-size:12px}
+.fields details:nth-child(4n) .choices{right:auto}
+dialog{padding:18px}dialog dl{grid-template-columns:84px minmax(0,1fr)}
 .long,.archive{padding:17px;font-size:15px}.long .actions{gap:9px}.long h1{font-size:23px}.long h2{font-size:21px}.long h3{font-size:17px}
 .long ol,.long ul{padding-left:21px}.long table{min-width:540px}
 .archive>a{display:grid;gap:7px}.archive span{display:none}

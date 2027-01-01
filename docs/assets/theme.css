@@ -18,12 +18,12 @@
   --stamp: #81513c;
   --confirmed: #116344;
   --confirmed-bg: #d5f3e4;
-  --tested: #185496;
-  --tested-bg: #dcecff;
+  --initial: #675000;
+  --initial-bg: #fff3ac;
   --declared: #48596a;
   --declared-bg: #e6ebf1;
-  --pending: #815009;
-  --pending-bg: #ffedc8;
+  --experimental: #87360a;
+  --experimental-bg: #ffdfbd;
   --issue: #a92c20;
   --issue-bg: #ffdfda;
 }
@@ -48,12 +48,12 @@
     --stamp: #ffb88e;
     --confirmed: #8be6bb;
     --confirmed-bg: #154638;
-    --tested: #a5d1ff;
-    --tested-bg: #1d3c60;
+    --initial: #ffeb88;
+    --initial-bg: #514815;
     --declared: #d0d9e6;
     --declared-bg: #334554;
-    --pending: #ffce79;
-    --pending-bg: #533b19;
+    --experimental: #ffc68e;
+    --experimental-bg: #61371b;
     --issue: #ffb3a7;
     --issue-bg: #56292b;
   }
