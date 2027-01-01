@@ -1,6 +1,6 @@
 # DJI 眼镜与开放 FPV 进展总结
 
-更新至 2027-01-01 09:02（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2027-01-01/README.md)
+更新至 2027-01-01 14:46（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2027-01-01/README.md)
 
 ## 按用途选择接收方案
 
@@ -11,13 +11,19 @@
 | 用 DJI 眼镜收 HDZero | [OpenOFDM 0.2.4](https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4) 有 G3 1600 和 N3 0900 实验包 | 未见 N3 1500 对应包。丢图重锁和长时间使用仍需复测 |
 | 用 DJI 眼镜收 fpvOS | [0.2.0 Beta 1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1) 已提供 N3 0900 和 G3 1600 包。[G3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md) 早期有短飞，[N3 + P1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25) 有真机测试，[N3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499) 有作者本人实飞记录 | 两个下载包待复测，N3 的本地构建仍有重连延迟尖峰，缺独立复测。[G3 配 Nexus X5](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26) 有黑屏反馈 |
 | 用 G3 收 Walksnail | [open-avatar + Moonlight](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md) 近距离测试最长 19 分钟 | 需要独立实飞与其他天空端复现 |
+| 用 N3 内置接收器收 OpenIPC | [早期版本](https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md)在台架收到 WFB-ng 画面，短测有掉帧 | [0.4.20](https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.20) 仅供 0900 静态测试，勿飞。冷启动、恢复与切回 DJI 待验证 |
+| 用 Quest 2 收模拟 | [fpvDROID XR](https://github.com/Auburn/fpvDROID/pull/248) 有 NTSC、40 MS/s、120 Hz 实飞记录 | 网卡型号、时长和实际表现未明，未测 Quest 3、3S、PAL 或 HDZero |
 | 用网卡替代专用接收器 | [RTL8812BU + fpvDROID](https://github.com/Auburn/fpvDROID) 有模拟与 HDZero 发布版 | [网卡直收 fpvOS](https://github.com/Auburn/fpvDROID/pull/220) 仍处提案阶段，未证实具体 AIO |
 | 复用老眼镜 | [FPV Goggles V2](https://github.com/neonlightzz/tinkerv2) 单机已收模拟。另一款眼镜 Goggles 2 有 [HaloOS 实飞记录](https://halo.racecopter.io/analog.html) | Goggles 2 的 [TinkerGlass 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) 初版同步率为 0%，后续修订待复测 |
 | 第三方遥控器控制 DJI | [RC Bridge 0.3.3](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md) 作者报告 G3 配 Avata 2、O4 标准版和 Pro | [N3 0900](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2) 仅验证同版本原厂无线固件回写后，体感遥控器能操作 Neo 1。第三方接管与失控保护待测 |
 
-**N3 0900 开发版。** [Analog 0.10.0 清装后仍无法启动](https://github.com/tinkerglass-org/tinkerglass/issues/398)，同机使用旧版 [e409c304 可启动](https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8265758472)。另有 [fpvOS 点击无响应](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38)，本地修改仅验证了部分启动路径。两份报告不能证明根因相同。[N3 1500 的 fpvOS 提案](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/37)仍缺真机验证。
+**N3 0900 开发版。** [Analog 0.10.0 清装后仍无法启动](https://github.com/tinkerglass-org/tinkerglass/issues/398)，同机使用旧版 [e409c304 可启动](https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8265758472)。[另一台 N3](https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/107) 配 e3f042a0 也遇到启动失败，移入为 1500 调整路径的改动后暂时能启动。另有 [fpvOS 点击无响应](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38)，本地修改仅验证了部分启动路径。两种插件的故障是否同因尚未确定。fpvOS 的启动路径和[双固件适配](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/37)已合入，0900 原环境仍待复测。
 
-**N3 配 P1 AIO。** [早期实飞原帖](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31)已补列板型 ID `betafpv,p1-aio`，据此将矩阵中的 `dfc9c6e431` 从未分型更正为 P1 AIO。[接收日志中的 P1 Air](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32) 本身不能区分板型。 [同一飞手补测](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499)使用本地构建 `c382a9a9`、天空端 `6954d4e3`，1080p60，重连期间机内延迟下界达到 936.6 毫秒，不能当作常态端到端延迟。[低码率滞留未重现](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504)，触发条件与固件有变，尚不能确认修复。
+**N3 1500 配 fpvOS。** [开发版地面测试](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/46)在 40 MHz、11.7 Mbps 下接收 2,875 帧，切回 O4 成功。天空端未注明，不能归入 P1 AIO。Beta 1 不含这次适配，实飞和录卡仍待测。
+
+**N3 模拟图传的历史实飞。** [0900 早期构建](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md)有 10 MHz 连续接收 23 分钟和 20 MHz 数分钟的实飞记录。12 月 20 日其他飞手的反馈由项目转述。[白天和夜间的两段录像分析](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/40)与 [12 月 23 日双镜同场三次短飞](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49)分开看，后者与[测试文档](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.10.0/FOLLOW.md#in-flight)为同组。N3 的历史阶段为初步可用，不能据此判断 0.10.0 或 0.11.0 下载包的表现。
+
+**N3 配 P1 AIO。** [早期实飞原帖](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31)已补列板型 ID `betafpv,p1-aio`，据此将矩阵中的 `dfc9c6e431` 从未分型更正为 P1 AIO。[接收日志中的 P1 Air](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32) 本身不能区分板型。 [同一飞手补测](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499)使用本地构建 `c382a9a9`、天空端 `6954d4e3`，1080p60，重连期间机内延迟下界达到 936.6 毫秒，不能当作常态端到端延迟。[低码率滞留未重现](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504)，触发条件与固件有变，尚不能确认修复。[低延迟模式提案](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/45)只针对 20 MHz 下的低码率滞留，5 MHz 重连延迟仍待单独复测。
 
 1 月 1 日，[接收端重连清队列](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/36)和[固定功率修正](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/34)已合入，均晚于 Beta 1。[天空端积压、固定 60 Hz 面板跳帧](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8263354760)仍需处理，尚缺修改后的同条件实飞。
 
@@ -27,7 +33,7 @@
 
 [看实飞记录](https://cyrilluce.github.io/dji-fpv-daily/matrix/?status=实飞记录) · [看已知异常和修复](https://cyrilluce.github.io/dji-fpv-daily/matrix/?stability=已知异常&stability=修复待复测) · [只看端到端延迟](https://cyrilluce.github.io/dji-fpv-daily/matrix/?timing=端到端)
 
-本轮补查的社区方案里，还没有哪一组同时具备同版本多方反复实飞、连续运行和弱信号恢复的完整记录。**“稳定可用”暂留空**。矩阵按版本标注成熟度，每次实飞的表现另列。下面是此前的测试基线，按实际测试版本解读。
+矩阵按方案保留有证据支持的历史最高阶段，并单列各版本和每次实飞的表现。G3 1600 配 TinkerGlass 模拟图传按项目声明列为稳定可用，适用范围限该组合。
 
 | 组合 | 稳定性证据 | 延迟怎么看 |
 |---|---|---|
@@ -36,7 +42,7 @@
 | G3 · Visor 模拟 | [早期测试版有独立试飞](https://oscarliang.com/dji-goggles-3-visor-analog-review/)，开 Visor 录像会影响实时画面 | [光源到屏幕](https://oscarliang.com/fpv-system-latency/)平均约 20 ms。弱信号下有波动体感，未给最差值 |
 | G3 · open-avatar + Moonlight | [项目的真机测试记录](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md)最长 19 分钟未断链，未实飞 | 另一次 17 分钟测试中，1080p60 机内计时约 32 ms，最慢 77 ms，待外部拍摄核实 |
 | Ascent VRX Pro + Lite+ · fpvOS 2026.10.beta4 | [用光电二极管测量端到端延迟](https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md)，每档约 100 次 | 默认 864p120 端到端中位 29.8 ms。分屏模式的 24.6 ms 只看上半屏，下半屏再晚 8–10 ms |
-| 网卡 + fpvDROID · Pixel 9a | [#240](https://github.com/Auburn/fpvDROID/pull/240) 短测没有断图，提案尚未合入。另有[部分手机 USB 冻结提醒](https://github.com/Auburn/fpvDROID/blob/v1.4.0/README.md) | 8 行分条从采样到绘制中位 2.2 ms、最差 14.6 ms。缺镜头到手机屏幕的同配置复测 |
+| 网卡 + fpvDROID · Pixel 9a | [#240](https://github.com/Auburn/fpvDROID/pull/240) 短测没有断图，提案尚未合入。另有[部分手机 USB 冻结提醒](https://github.com/Auburn/fpvDROID/blob/v1.4.0/README.md) | 8 行分条从采样到绘制中位 2.2 ms、最差 14.6 ms。另一个[本地构建](https://github.com/Auburn/fpvDROID/pull/249)用摄像头拍屏，NTSC、关闭垂直同步，8 行三轮中位数为 18.5–19.0 ms，默认 32 行为 20.5–21.3 ms。部分读数异常偏低，不比较最小值 |
 
 **手机收模拟的端到端实测。** [Oscar Liang 12 月 19 日评测](https://oscarliang.com/analog-android-phone-fpvdroid/)用 Archer T3U Plus 配一加 7 Pro 实飞。90 Hz 显示时为 12–20 ms，60 Hz 为 16–28 ms，未注明应用版号。不能将结果直接套用到 Pixel 9a 或 fpvDROID 1.4.0。
 
@@ -76,7 +82,7 @@
 
 ## 哪些结果值得优先复测
 
-1. **画面中断与恢复。** [G3 12 月 29 日的一次试飞](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/dfc9c6e43106c15359064210f0d78ef0e6fe4cbb/docs/status.md#L185-L186)在 33 秒内出现 6 次画面中断，均发生于 40 MHz，每次 47–63 ms。缺同场 20 MHz 对照。 [N3 旧移植版配 Ascent Lite+](https://github.com/apoorv1in/tinkerglass-mod-fpvos/pull/2#issuecomment-8183820832) 出现过丢图和花屏。后续比较要保留双方版本、带宽、机载型号、断链时长与复现次数。
+1. **画面中断与恢复。** [G3 12 月 29 日的一次试飞](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/dfc9c6e43106c15359064210f0d78ef0e6fe4cbb/docs/status.md#L185-L186)在 33 秒内出现 6 次画面中断，均发生于 40 MHz，每次 47–63 ms。缺同场 20 MHz 对照。 [N3 旧移植版配 Ascent Lite+](https://github.com/apoorv1in/tinkerglass-mod-fpvos/pull/2#issuecomment-8183820832) 出现过丢图和花屏。[另一组自编版实飞](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47#issuecomment-8274589602)在修改后满功率切换 7 次未再卡住，改前同条件 27 次中卡住 4 次。仍属实验阶段。[G3 配 Lite+ 的 1,571 帧测试](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/39#issuecomment-8270562179)限地面。后续比较要保留双方版本、带宽、机载型号、断链时长与复现次数。
 2. **多协议切换。** [模拟直切 fpvOS](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/28)在 Beta 1 发包后才合入，仅验证 N3 配 Analog 0.9.0。 [两个插件可以共装](https://github.com/Rockthecasbahh/open-avatar/compare/v0.9.0...v0.9.1)，仍共用一套射频。重点看切换失败、原链路恢复和重启后的配对状态。
 3. **真实延迟。** [fpvDROID 的分条绘制](https://github.com/Auburn/fpvDROID/pull/240)、眼镜内部计时、[高速相机同场对比](https://www.reddit.com/r/fpv/comments/1ys3k06/dji_goggles_n3_analog_with_openn3display_v063_mod/)测量范围不同，不能直接排名。
 

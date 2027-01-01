@@ -109,9 +109,9 @@
     "verification": "个人实飞",
     "maturity": "初步可用",
     "issue": null,
-    "note": "12 月 19 日，一副 N3 以 10 MHz 连续接收 23 分钟，20 MHz 另飞数分钟，未见射频重启或采样丢失。项目次日转述其他飞手试飞后未报告问题，含 PAL，缺同构建独立日志。",
+    "note": "12 月 19 日，一副 N3 在 10 MHz 连续接收 23 分钟，20 MHz 另飞数分钟，未见射频重启或采样丢失。12 月 20 日项目转述其他飞手的试飞反馈，含 PAL，未报告问题。转述不计作同版独立实飞。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "flights": [
       {
         "pilot": "项目测试者",
@@ -128,7 +128,7 @@
         "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md"
       }
     ],
-    "reason": "早期构建实飞时连续接收 23 分钟，飞手比较了两种带宽的画面，项目另有其他飞手的正面反馈。尚缺同构建独立日志。",
+    "reason": "早期构建已有实飞及两种带宽下的画面对照，支持初步可用。长期表现和不同环境下的恢复能力仍待核实。",
     "config": "0900",
     "preferred": true
   },
@@ -334,6 +334,10 @@
       {
         "title": "固定功率修正已合入，待实测",
         "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/34"
+      },
+      {
+        "title": "20 MHz 低码率滞留提案，未合入，未验证 5 MHz 重连",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/45"
       }
     ],
     "latency": {
@@ -2828,6 +2832,10 @@
       {
         "title": "0.10.0 默认开启弱信号恢复",
         "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/101"
+      },
+      {
+        "title": "同场三次短飞的对照表",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.10.0/FOLLOW.md#in-flight"
       }
     ],
     "flights": [
@@ -3135,13 +3143,17 @@
       "impact": "阻断使用",
       "text": "点击 FPVOS 无响应，修改后的完整链路未验证。"
     },
-    "note": "devil120442-creator 点击 FPVOS 无响应。本地修改路径后能启动 fpvos_view，尚未验证整套服务和出图。未注明所用插件构建，不能归因于 Beta 1。故障限原界面入口，PR #38 完整分支及 1500 均缺上机验证。",
+    "note": "devil120442-creator 点击 FPVOS 无响应。本地修改路径后能启动 fpvos_view，尚未验证整套服务和出图。未注明所用插件构建，不能归因于 Beta 1。启动路径和双固件适配已合入，0900 原环境仍缺整套复测。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38",
     "checked": "2027-01-01",
     "reports": [
       {
-        "title": "1500 兼容提案，尚未上机",
+        "title": "双固件适配已合入",
         "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/37"
+      },
+      {
+        "title": "1500 另有真机验证",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/46"
       }
     ],
     "reason": "原界面启动失败，局部绕行未验证整条链路。",
@@ -3586,12 +3598,16 @@
     "maturity": "初步可用",
     "issue": null,
     "stability": "短飞验证",
-    "note": "与 G3 同场，第 3 次短飞在 N3 开启弱信号恢复。未列原厂固件，不能当作 0900 或 1500 发布包实飞。",
+    "note": "12 月 23 日与 G3 同场共三次短飞。前两次 N3 作旧版对照，第三次在 N3 启用弱信号恢复。FOLLOW 与 #49 是同一组记录，原厂固件未注明，不归到发布包。",
     "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49",
     "reports": [
       {
         "title": "0.10.0 默认开启弱信号恢复",
         "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/101"
+      },
+      {
+        "title": "同场三次短飞的对照表",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.10.0/FOLLOW.md#in-flight"
       }
     ],
     "flights": [
@@ -3605,5 +3621,386 @@
     ],
     "reason": "同场短飞确认弱信号下仍有可用画面数据，未给整体评价。",
     "config": "PR49"
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "softwareVersion": "0.5.0-dev-e3f042a0",
+    "mod": "Analog FPV",
+    "build": "0.10.0",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "平台开发版实测 · 界面启动",
+    "status": "实测异常",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "开发中",
+    "issue": {
+      "impact": "阻断使用",
+      "text": "N3 0900 持久安装后，射频服务无法保持运行。"
+    },
+    "note": "GaoZhenGit 移入针对 1500 分版本目录的 8a7731ab 后称暂时可用。没有出图和实飞记录，不能确认与其他开发版完全同因。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/107",
+    "checked": "2027-01-01",
+    "reports": [
+      {
+        "title": "原为 1500 调整启动路径",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/commit/8a7731abdab2776d1b1e30f587f58169c72f1438"
+      }
+    ],
+    "reason": "此核心构建下原包启动失败，本地调整后的反馈未验证公开包。",
+    "config": "0900·e3f042a0"
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "未注明",
+    "mod": "Analog FPV",
+    "build": "未注明（日夜录像）",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "历史实测",
+    "status": "实飞记录",
+    "versionType": "未知",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": {
+      "impact": "风险提示",
+      "text": "两段录像分析发现黑位偏高，未分航次量化。"
+    },
+    "note": "TamairNV 分析白天和夜间各一次飞行的录像，暗部偏亮。另在 N3 0900 上用 Air65 相机、20 MHz 采样，不将采样条件或调节版号套给两次飞行。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/40",
+    "checked": "2027-01-01",
+    "reason": "录像证明有飞行画面，整体流畅度和恢复情况未交代。",
+    "config": "日夜录像",
+    "flights": [
+      {
+        "pilot": "TamairNV",
+        "scope": "白天 · 录像分析",
+        "detail": "12 月 21 日发帖。记录用于分析画面亮度，未披露本次飞行日期、时长或整体表现。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/40",
+        "performance": "表现未说明"
+      },
+      {
+        "pilot": "TamairNV",
+        "scope": "夜间 · 录像分析",
+        "detail": "12 月 21 日发帖。记录用于分析画面亮度，未披露本次飞行日期、时长或整体表现。",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/40",
+        "performance": "表现未说明"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.1500",
+    "mod": "fpvOS",
+    "build": "PR #46",
+    "air": "fpvOS（未分型）",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "开发版实测",
+    "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": null,
+    "note": "apoorv1in 在 41539 上验证菜单、自检、OSD 与切回 O4。40 MHz、11.7 Mbps 接收 2,875 帧，错误与漏帧计数均为零。未注明天空端。Beta 1 不含此适配。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/46",
+    "checked": "2027-01-01",
+    "reason": "开发版已有真机收图，缺实飞与录卡验证。",
+    "config": "1500·PR46",
+    "softwareVersion": "0.5.0-dev-e3f042a0",
+    "highlight": "近期实测",
+    "reports": [
+      {
+        "title": "同组测试文档",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/ec48720f9b2822856f3db5be968ee31f1a654564/docs/n3.md"
+      },
+      {
+        "title": "分条画面下动态信息叠加另有复测",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/48"
+      }
+    ],
+    "received": true
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "未注明",
+    "mod": "fpvOS",
+    "build": "停止顺序调整前（构建未注明）",
+    "air": "Ascent Lite+",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "本地构建实飞",
+    "status": "实测异常",
+    "versionType": "自编译版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "空中切换带宽卡死，一次约 9 秒无画面。"
+    },
+    "note": "devil120442-creator 报告切换 20 与 40 MHz 时五次空中卡死。补充的满功率统计为 27 次切换中卡住 4 次，口径不同，不合计。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47",
+    "checked": "2027-01-01",
+    "reason": "空中切换带宽出现明显断图，需复测。",
+    "config": "切换调整前",
+    "reports": [
+      {
+        "title": "满功率条件与后续复测",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47#issuecomment-8274589602"
+      }
+    ],
+    "flights": [
+      {
+        "pilot": "devil120442-creator",
+        "scope": "切换带宽 · 五次卡死汇总",
+        "detail": "其中一次从 40 降至 20 MHz，约 9 秒无图。其余事件未按航次拆分。",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47",
+        "performance": "有明显问题"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "未注明",
+    "mod": "fpvOS",
+    "build": "合入 #47 改动的本地构建",
+    "air": "Ascent Lite+",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "本地构建实飞",
+    "status": "实飞记录",
+    "versionType": "自编译版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "此前切换带宽出现断图，修改后的有限复测尚不能排除再次卡死。"
+    },
+    "note": "devil120442-creator 在本地构建更改停止顺序，满功率下 7 次进出 40 MHz 未再卡住。没有给出原厂固件和构建号。切换次数不能当作架次。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47#issuecomment-8274589602",
+    "checked": "2027-01-01",
+    "reason": "有限复测未重现此前的空中卡死，作者认为不足以证明修复，仍保留实验阶段。",
+    "config": "本地版·PR47",
+    "highlight": "近期实测",
+    "preferred": true,
+    "reports": [
+      {
+        "title": "改动前的卡死记录与修正",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47"
+      }
+    ],
+    "flights": [
+      {
+        "pilot": "devil120442-creator",
+        "scope": "修改后 · 满功率 7 次切换汇总",
+        "detail": "7 次切入或切出 40 MHz 未卡住，未说明整体飞行表现，未在 G3 复测。",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47#issuecomment-8274589602",
+        "performance": "表现未说明"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles 3",
+    "software": "TinkerGlass",
+    "firmware": "未注明",
+    "mod": "fpvOS",
+    "build": "PR #39、#40、#41、#44 联调",
+    "air": "Ascent Lite+",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "开发版实测",
+    "status": "实机验证",
+    "versionType": "开发版",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": null,
+    "note": "earlynerd 从 5 切至 20、40 MHz，MCS 10、20.35 Mbps，1,571 帧全部解出。未解锁时 25 mW 读数从 19.5 降至 13.0 dBm，未用功率计复核。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/39#issuecomment-8270562179",
+    "checked": "2027-01-01",
+    "reason": "同批联合台架测试成功，不能推断空中切换可靠性。",
+    "config": "四项联调",
+    "highlight": "近期实测",
+    "reports": [
+      {
+        "title": "同组功率读数",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/40#issuecomment-8270562488"
+      },
+      {
+        "title": "同组解码统计",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/44#issuecomment-8270563066"
+      }
+    ],
+    "received": true
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "未注明",
+    "mod": "OpenIPC",
+    "build": "0.4.14",
+    "air": "OpenIPC",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "早期台架",
+    "status": "实机验证",
+    "versionType": "未知",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": {
+      "impact": "风险提示",
+      "text": "作者称早期短测有掉帧，未按版本拆分。"
+    },
+    "note": "N3 内置射频接收 WFB-ng。调节并恢复亮度时，视频持续显示。原文未逐版列明原厂固件、发射端型号或掉帧次数。",
+    "source": "https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md",
+    "checked": "2027-01-01",
+    "reason": "早期版本在台架收到画面，未验证飞行。",
+    "config": "0.4.14",
+    "received": true
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "未注明",
+    "mod": "OpenIPC",
+    "build": "0.4.18",
+    "air": "OpenIPC",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "早期台架",
+    "status": "实机验证",
+    "versionType": "未知",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": {
+      "impact": "风险提示",
+      "text": "作者称早期短测有掉帧，未按版本拆分。"
+    },
+    "note": "N3 内置射频接收 WFB-ng。两端同步从 20 切到 40 MHz 再切回，切换后均恢复画面。原文未逐版列明原厂固件、发射端型号或掉帧次数。",
+    "source": "https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md",
+    "checked": "2027-01-01",
+    "reason": "早期版本在台架收到画面，未验证飞行。",
+    "config": "0.4.18",
+    "highlight": "近期实测",
+    "preferred": true,
+    "received": true
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "mod": "OpenIPC",
+    "build": "0.4.20",
+    "air": "OpenIPC",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "Alpha 测试包",
+    "status": "待验证",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "开发中",
+    "issue": {
+      "impact": "使用限制",
+      "text": "作者仅允许地面静态测试，勿用于飞行。"
+    },
+    "note": "N3 0900（29024）内置接收器，WFB-ng，默认 20 MHz，40 MHz 为实验功能。已过自动检查，未确认目录上架，冷启动、恢复与切回 DJI 待真机验证。",
+    "source": "https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.20",
+    "checked": "2027-01-01",
+    "reason": "独立测试包尚未上机，旧版出图不代表此包可用。",
+    "config": "0900·0.4.20",
+    "highlight": "最新发布",
+    "reports": [
+      {
+        "title": "目录申请与适配范围",
+        "source": "https://github.com/tinkerglass-org/tinkerglass-mods/issues/82"
+      },
+      {
+        "title": "旧版与当前包的验证区别",
+        "source": "https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md"
+      }
+    ]
+  },
+  {
+    "hardware": "USB 网卡（未分型）",
+    "software": "fpvDROID XR",
+    "firmware": "Meta Quest 2",
+    "mod": null,
+    "build": "PR #248",
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "feature": "图传",
+    "reception": "网卡接收",
+    "release": "未合并提案",
+    "status": "实飞记录",
+    "versionType": "开发版",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": null,
+    "note": "0xz00n 在 Quest 2 上以 40 MS/s、120 Hz 实飞 NTSC，试过垂直同步和透视功能的四种开关组合。网卡型号和供电未注明。Quest 3、3S、PAL 与 HDZero 未做同组真机验证。",
+    "source": "https://github.com/Auburn/fpvDROID/pull/248",
+    "checked": "2027-01-01",
+    "reason": "已用模拟图传完成飞行，持续时间和稳定性尚不明确。",
+    "config": "Quest 2·NTSC",
+    "highlight": "近期实测",
+    "flights": [
+      {
+        "pilot": "0xz00n",
+        "scope": "Quest 2 · NTSC 飞行汇总",
+        "detail": "试用四种设置组合，未说明架次、时长及有无异常。",
+        "source": "https://github.com/Auburn/fpvDROID/pull/248",
+        "performance": "表现未说明"
+      }
+    ]
+  },
+  {
+    "hardware": "USB 网卡（未分型）",
+    "software": "fpvDROID",
+    "firmware": "Pixel 9a",
+    "mod": null,
+    "build": "PR #249 与 #240 本地联调",
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "feature": "图传",
+    "reception": "网卡接收",
+    "release": "本地联调",
+    "status": "实机验证",
+    "versionType": "自编译版",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": null,
+    "note": "supagu 用 Pixel 9a 和未注明型号的网卡接收模拟 NTSC，关闭垂直同步。未合入，不能代表滚动下载包。",
+    "source": "https://github.com/Auburn/fpvDROID/pull/249",
+    "checked": "2027-01-01",
+    "reason": "摄像头拍屏完成同机对照，未做跨设备比较。",
+    "config": "Pixel 9a·联调",
+    "highlight": "近期实测",
+    "reports": [
+      {
+        "title": "同组三轮测试",
+        "source": "https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8273119073"
+      }
+    ],
+    "latency": {
+      "type": "端到端",
+      "result": "8 行三轮中位数 18.5–19.0 ms",
+      "test": "相机拍手机黑白切换，计至接收画面首条显示变化，显示延迟计一次。预热 8 秒，测量 20 秒，每轮各档测两次。8 行三轮中位数 18.5、19.0、18.5 ms，默认 32 行为 21.3、20.5、20.9 ms。8 行某阶段约 1.4% 读数异常偏低，不取最小值。未列样本总数、P95 或最慢值。"
+    },
+    "received": true
   }
 ]
