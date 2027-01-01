@@ -164,11 +164,29 @@ def read(day):
     src = directory/'sources.md'
     brief = (directory/'brief.txt').read_text().strip()
     lines = [line.strip() for line in brief.splitlines() if line.strip()]
-    notes = [re.sub(r'^[①-⑳\d.、 ]+', '', s) for s in lines[1:-1]]
-    clock = re.search(r'\d\d:\d\d',lines[0])
+    groups = {}
+    if brief.startswith('本期速览｜'):
+        clock = re.fullmatch(r'截至北京时间 (\d\d:\d\d)', lines[1])
+        notes = []
+        entries = iter(lines[2:-2])
+        for line in entries:
+            if line.startswith(('🥽 ', '📡 ', '📺 ', '📱 ', '🎮 ')):
+                if len(notes)+1 in groups:
+                    raise ValueError(f'{day}: empty brief group')
+                groups[len(notes)+1] = line
+                continue
+            body = next(entries, '')
+            if not groups or not re.fullmatch(r'[^。｜]+｜[^。｜]+', line) or not body or '｜' in body or body[0] in '🥽📡📺📱🎮':
+                raise ValueError(f'{day}: invalid brief line: {line}')
+            notes.append(line + '。' + body)
+        if len(notes)+1 in groups:
+            raise ValueError(f'{day}: missing brief text')
+    else:
+        notes = [re.sub(r'^[①-⑳\d.、 ]+', '', s) for s in lines[1:-1]]
+        clock = re.search(r'(\d\d:\d\d)',lines[0])
     if not clock or not notes:
         raise ValueError('Expected cutoff time in brief title and at least one news item')
-    return detail,src,brief,notes,clock[0]
+    return detail,src,brief,notes,clock[1],groups
 
 
 def copy_button():
@@ -176,14 +194,20 @@ def copy_button():
 
 
 def front(day, count):
-    detail,src,brief,notes,clock=read(day)
+    _,src,brief,notes,clock,groups=read(day)
     href=f'daily/{day}/'
     items=''
     for i,line in enumerate(notes,1):
-        title,sep,body=line.partition('。')
+        if i in groups:
+            items+=f'<h3>{e(groups[i])}</h3>'
+        title,_,body=line.partition('。')
         if not body:
             title,body=line,''
         items+=f'<a class="news" href="{href}#item-{i}"><b>{i:02d}</b><div><h3>{e(title)}</h3><p>{e(body)}</p></div><span>↗</span></a>'
+    heading='今日看点'
+    if groups:
+        heading=e(brief.splitlines()[0])
+        items+=f'<p><a href="{href}#details">技术详报</a> · <a href="matrix/">兼容性矩阵</a></p>'
     events=[]
     for line in src.read_text().splitlines():
         cells=[c.strip() for c in line.strip('|').split('|')]
@@ -194,7 +218,7 @@ def front(day, count):
 <h1>DJI 眼镜与开放 FPV</h1><p>追踪图传、接收硬件与开源社区的每日进展</p>
 <div class="actions"><a class="btn primary" href="{href}">阅读完整日报 <span>→</span></a>{copy_button()}</div>
 <textarea hidden id="brief-text">{e(brief)}</textarea></section>
-<div class="columns"><section class="paper newsbox"><div class="head"><h2>今日看点</h2><a href="{href}#sources">事件与来源 ↗</a></div>{items}</section>
+<div class="columns"><section class="paper newsbox"><div class="head"><h2>{heading}</h2><a href="{href}#sources">事件与来源 ↗</a></div>{items}</section>
 <aside><section class="paper quick"><h2>兼容速查</h2><p>查找眼镜、接收器与天空端的组合</p>
 <form action="matrix/" id="quick"><label>地面硬件<select name="hardware"><option value="">全部硬件</option></select></label>
 <label>天空端<select name="air"><option value="">全部天空端</option></select></label>
@@ -223,15 +247,25 @@ def matrix_view():
 
 
 def report(day):
-    detail,src,brief,notes,clock=read(day)
+    detail,src,brief,notes,_,groups=read(day)
     lines=detail.read_text().splitlines()
     text='\n'.join(line for line in lines[1:] if not line.startswith('[群聊速览]'))
-    blurb=''.join(f'<li id="item-{i}">{e(line)}</li>' for i,line in enumerate(notes,1))
+    if groups:
+        blurb=f'<h2 id="brief">{e(brief.splitlines()[0])}</h2>'
+        for i,line in enumerate(notes,1):
+            if i in groups:
+                blurb+=f'<h3>{e(groups[i])}</h3>'
+            title,_,body=line.partition('。')
+            blurb+=f'<p id="item-{i}"><strong>{e(title)}</strong><br>{e(body)}</p>'
+        blurb+='<p><a href="#details">技术详报</a> · <a href="../../matrix/">兼容性矩阵</a></p><h2 id="details">技术详报</h2>'
+    else:
+        items=''.join(f'<li id="item-{i}">{e(line)}</li>' for i,line in enumerate(notes,1))
+        blurb=f'<h2 id="brief">本期速览</h2><ol>{items}</ol>'
     log='\n'.join(src.read_text().splitlines()[1:])
     return f'''<article class="paper long"><div class="stamp"><a href="../../archive/">← 日报归档</a>　 /　{day}</div>
 <h1>DJI 眼镜与开放 FPV 日报</h1><div class="actions">{copy_button()}<a class="btn primary" href="../../matrix/">查兼容矩阵 →</a><a href="#sources">查看来源 ↓</a></div>
 <textarea hidden id="brief-text">{e(brief)}</textarea>
-<h2 id="brief">本期速览</h2><ol>{blurb}</ol>
+{blurb}
 {markdown(detail,text,'../../')}
 <h2 id="sources">当期事件与证据</h2>
 {markdown(src,log,'../../')}
@@ -256,7 +290,7 @@ def build(check):
     for k,v in [('title','DJI 眼镜与开放 FPV 日报'),('link',URL),('description','社区进展、实测与兼容矩阵'),('language','zh-CN')]:
         ET.SubElement(channel,k).text=v
     for i,d in enumerate(days):
-        _,_,brief,notes,clock=read(d)
+        _,_,_,notes,clock,_=read(d)
         path='daily/'+d+'/'
         page(path,d+' 日报','日报归档',report(d),notes[0])
         title=notes[0].partition('。')[0]

@@ -21,12 +21,20 @@ def build(root, repo, check):
         p = folder / day
         brief = (p / "brief.txt").read_text(encoding="utf-8").strip()
         link = f"https://github.com/{repo}/tree/main/daily/{day}"
-        if not brief.endswith((link, f"{site}daily/{day}/")) or day.replace("-", ".") not in brief.splitlines()[0]:
+        grouped = brief.startswith("本期速览｜")
+        footer = f"技术详报 {site}daily/{day}/#details\n兼容性矩阵 {site}matrix/"
+        endings = (footer,) if grouped else (link, f"{site}daily/{day}/")
+        if not brief.endswith(endings) or day.replace("-", ".") not in brief.splitlines()[0]:
             raise ValueError(f"{day}: check date and final URL in brief.txt")
         if day == dates[0]:
-            latest = brief.rsplit("\n", 1)[0].rstrip()
+            latest = brief.rsplit("\n", 2 if grouped else 1)[0].rstrip()
             if "```" in latest:
                 raise ValueError("Brief must be plain text")
+            if grouped:
+                latest = re.sub(r"^(?!本期速览)(.+｜.+)$", r"**\1**<br>", latest, flags=re.M)
+                latest = re.sub(r"^([🥽📡📺📱🎮] .+)$", r"### \1", latest, flags=re.M)
+                latest = latest.replace("\n", "<br>\n", 1)
+                latest += f"\n\n[技术详报]({site}daily/{day}/#details) · [兼容性矩阵]({site}matrix/)"
         for name in ("README.md", "sources.md", "brief.txt"):
             doc = p / name
             if not doc.read_text(encoding="utf-8").strip():
