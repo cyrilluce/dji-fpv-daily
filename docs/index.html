@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DJI 眼镜与开放 FPV · FPV 日报</title><meta name="description" content="N3 配 P1 AIO 已有实飞。cyrilluce 用本地构建补飞，1080p60 重连时日志延迟下界达 936.6 毫秒。原因未定，仍缺独立复测。这个峰值不能代表常态端到端延迟。">
+<title>DJI 眼镜与开放 FPV · FPV 日报</title><meta name="description" content="N3 0900 启动异常。一台眼镜更新 TinkerGlass 开发版后，Analog 清装仍启动失败，手动能起。另有 FPVOS 点击无响应的报告，两者原因是否相同还不清楚。">
 <link rel="canonical" href="https://cyrilluce.github.io/dji-fpv-daily/"><meta property="og:title" content="DJI 眼镜与开放 FPV · FPV 日报">
-<meta property="og:description" content="N3 配 P1 AIO 已有实飞。cyrilluce 用本地构建补飞，1080p60 重连时日志延迟下界达 936.6 毫秒。原因未定，仍缺独立复测。这个峰值不能代表常态端到端延迟。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/">
+<meta property="og:description" content="N3 0900 启动异常。一台眼镜更新 TinkerGlass 开发版后，Analog 清装仍启动失败，手动能起。另有 FPVOS 点击无响应的报告，两者原因是否相同还不清楚。"><meta property="og:url" content="https://cyrilluce.github.io/dji-fpv-daily/">
 <link rel="icon" href="./assets/mark.svg">
 <link rel="stylesheet" href="./assets/theme.css?v=7282a26ae59d"><link rel="stylesheet" href="./assets/site.css?v=4f6a9e563674">
 <link rel="alternate" type="application/rss+xml" href="./feed.xml" title="FPV 日报">
@@ -12,30 +12,30 @@
 <nav><a href="./" class="current">今日速览</a><a href="./matrix/" class="">兼容矩阵</a><a href="./archive/" class="">日报归档</a><a href="./summary/" class="">阶段总结</a></nav>
 <div class="external"><a aria-label="RSS 订阅" title="RSS 订阅" href="./feed.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.3" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg></a>
 <a href="https://github.com/cyrilluce/dji-fpv-daily" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.8-1-2.3 4.8-.6 6.8-2.6 6.8-6.4 0-1.6-.6-2.7-1.6-3.7.3-1 .4-2.5-.2-3.6-1.4.1-2.8.7-4 1.6a14 14 0 0 0-6 0C8 2.8 6.4 2 5 2c-.5 1.2-.5 2.6-.1 3.6C3.8 6.7 3.3 8 3.3 9.4c0 3.6 1.8 5.6 6.6 6.3-.6.5-.9 1.2-.9 2.5"/></svg>GitHub</a></div></div></header>
-<main class="wrap"><section class="hero"><div class="stamp"><i></i>第 001 期　 /　2026.12.31　 23:53 北京时间</div>
+<main class="wrap"><section class="hero"><div class="stamp"><i></i>第 002 期　 /　2027.01.01　 09:02 北京时间</div>
 <h1>DJI 眼镜与开放 FPV</h1><p>追踪图传、接收硬件与开源社区的每日进展</p>
-<div class="actions"><a class="btn primary" href="daily/2026-12-31/">阅读完整日报 <span>→</span></a><button class="btn" data-copy="brief-text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>复制群聊速览</button></div>
-<textarea hidden id="brief-text">【DJI 眼镜与开放 FPV 速览】2026.12.31｜截至北京时间 23:53（23:50 后仅补核两条评论）
+<div class="actions"><a class="btn primary" href="daily/2027-01-01/">阅读完整日报 <span>→</span></a><button class="btn" data-copy="brief-text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>复制群聊速览</button></div>
+<textarea hidden id="brief-text">【DJI 眼镜与开放 FPV 速览】2027.01.01｜截至北京时间 09:02
 
-① N3 配 P1 AIO 已有实飞。cyrilluce 用本地构建补飞，1080p60 重连时日志延迟下界达 936.6 毫秒。原因未定，仍缺独立复测。这个峰值不能代表常态端到端延迟。
+① N3 0900 启动异常。一台眼镜更新 TinkerGlass 开发版后，Analog 清装仍启动失败，手动能起。另有 FPVOS 点击无响应的报告，两者原因是否相同还不清楚。
 
-② N3 早先两段实飞。显示端跳帧约 6.7%，20 MHz 下低码率持续 80 秒。补飞未重现低码率，条件有变，尚不能确认修复。
+② P1 AIO 重连。眼镜插件已合入清队列和过滤旧画面的改动。天空端仍可能积压，5 MHz 恢复延迟待实飞复测。昨天的 Beta 1 不含这些改动。
 
-③ fpvOS 0.2.0 Beta 1 已提供 N3 0900 和 G3 1600 包。包内仍显示 0.1.0。上述实飞用的是其他构建，下载包待复测。
+③ 固定功率与绑定。主分支已修正固定 200 mW 变为自动上限 150 mW、Bind 按钮变灰的问题，尚缺功率计和重新绑定实测。
 
-④ N3 1500 热更新后有一次相册卡死报告，重启恢复。另有用户开启 OTG 电脑模式后，MacBook Air M1 恢复识别。
+④ 内置射频收模拟。P1 HD VRX Nano 和 VR04 HD 分别连续跑了 20 和 5 分钟，NTSC 每秒 60 场。Nano 无风台架达 77 ℃，未实飞，改动还在评审。
 
-⑤ G3 自编译后 P1 恢复出图。另有用户反馈，G3 配 Nexus X5 满格却黑屏。
+⑤ PC Display 遮挡。N3 1500 修改核心后从等待页连机，5 次都出图。半透明界面还需要额外修改，目前只有一次成功记录。
 
-⑥ Draco 台架复测。原厂 B04 用 Companion 重装 fpvOS 耗时 26 秒，两个方向换槽安装都首次启动成功。
+⑥ 开放接收。Radxa Zero 3W 内置网卡以 20 MS/s 连续采样 21 分钟无缺口，PAL 解码在电脑完成。
 
-详报与兼容表 https://cyrilluce.github.io/dji-fpv-daily/daily/2026-12-31/</textarea></section>
-<div class="columns"><section class="paper newsbox"><div class="head"><h2>今日看点</h2><a href="daily/2026-12-31/#sources">事件与来源 ↗</a></div><a class="news" href="daily/2026-12-31/#item-1"><b>01</b><div><h3>N3 配 P1 AIO 已有实飞</h3><p>cyrilluce 用本地构建补飞，1080p60 重连时日志延迟下界达 936.6 毫秒。原因未定，仍缺独立复测。这个峰值不能代表常态端到端延迟。</p></div><span>↗</span></a><a class="news" href="daily/2026-12-31/#item-2"><b>02</b><div><h3>N3 早先两段实飞</h3><p>显示端跳帧约 6.7%，20 MHz 下低码率持续 80 秒。补飞未重现低码率，条件有变，尚不能确认修复。</p></div><span>↗</span></a><a class="news" href="daily/2026-12-31/#item-3"><b>03</b><div><h3>fpvOS 0.2.0 Beta 1 已提供 N3 0900 和 G3 1600 包</h3><p>包内仍显示 0.1.0。上述实飞用的是其他构建，下载包待复测。</p></div><span>↗</span></a><a class="news" href="daily/2026-12-31/#item-4"><b>04</b><div><h3>N3 1500 热更新后有一次相册卡死报告，重启恢复</h3><p>另有用户开启 OTG 电脑模式后，MacBook Air M1 恢复识别。</p></div><span>↗</span></a><a class="news" href="daily/2026-12-31/#item-5"><b>05</b><div><h3>G3 自编译后 P1 恢复出图</h3><p>另有用户反馈，G3 配 Nexus X5 满格却黑屏。</p></div><span>↗</span></a><a class="news" href="daily/2026-12-31/#item-6"><b>06</b><div><h3>Draco 台架复测</h3><p>原厂 B04 用 Companion 重装 fpvOS 耗时 26 秒，两个方向换槽安装都首次启动成功。</p></div><span>↗</span></a></section>
+详报与兼容表 https://cyrilluce.github.io/dji-fpv-daily/daily/2027-01-01/</textarea></section>
+<div class="columns"><section class="paper newsbox"><div class="head"><h2>今日看点</h2><a href="daily/2027-01-01/#sources">事件与来源 ↗</a></div><a class="news" href="daily/2027-01-01/#item-1"><b>01</b><div><h3>N3 0900 启动异常</h3><p>一台眼镜更新 TinkerGlass 开发版后，Analog 清装仍启动失败，手动能起。另有 FPVOS 点击无响应的报告，两者原因是否相同还不清楚。</p></div><span>↗</span></a><a class="news" href="daily/2027-01-01/#item-2"><b>02</b><div><h3>P1 AIO 重连</h3><p>眼镜插件已合入清队列和过滤旧画面的改动。天空端仍可能积压，5 MHz 恢复延迟待实飞复测。昨天的 Beta 1 不含这些改动。</p></div><span>↗</span></a><a class="news" href="daily/2027-01-01/#item-3"><b>03</b><div><h3>固定功率与绑定</h3><p>主分支已修正固定 200 mW 变为自动上限 150 mW、Bind 按钮变灰的问题，尚缺功率计和重新绑定实测。</p></div><span>↗</span></a><a class="news" href="daily/2027-01-01/#item-4"><b>04</b><div><h3>内置射频收模拟</h3><p>P1 HD VRX Nano 和 VR04 HD 分别连续跑了 20 和 5 分钟，NTSC 每秒 60 场。Nano 无风台架达 77 ℃，未实飞，改动还在评审。</p></div><span>↗</span></a><a class="news" href="daily/2027-01-01/#item-5"><b>05</b><div><h3>PC Display 遮挡</h3><p>N3 1500 修改核心后从等待页连机，5 次都出图。半透明界面还需要额外修改，目前只有一次成功记录。</p></div><span>↗</span></a><a class="news" href="daily/2027-01-01/#item-6"><b>06</b><div><h3>开放接收</h3><p>Radxa Zero 3W 内置网卡以 20 MS/s 连续采样 21 分钟无缺口，PAL 解码在电脑完成。</p></div><span>↗</span></a></section>
 <aside><section class="paper quick"><h2>兼容速查</h2><p>查找眼镜、接收器与天空端的组合</p>
 <form action="matrix/" id="quick"><label>地面硬件<select name="hardware"><option value="">全部硬件</option></select></label>
 <label>天空端<select name="air"><option value="">全部天空端</option></select></label>
 <button class="btn accent">查看兼容矩阵 <span>→</span></button></form>
 <small id="stats"></small></section>
-<section class="paper updates"><div class="head"><h2>最近动态</h2><a href="daily/2026-12-31/#sources">全部 →</a></div><a href="daily/2026-12-31/#sources"><time>23:53</time>同一作者补飞明确 N3 配 P1 AIO，延迟尖峰再现，低码率滞留未重现</a><a href="daily/2026-12-31/#sources"><time>22:31</time>Wallpaper Commander 0.2.1 Alpha 送审</a><a href="daily/2026-12-31/#sources"><time>22:25</time>cyrilluce 同组两段 N3 实飞，插件 dfc9c6e431</a><a href="daily/2026-12-31/#sources"><time>21:13</time>N3 1500 热更新后相册卡死一次，重启恢复</a><a href="daily/2026-12-31/#sources"><time>21:04</time>DVR Audio 0.5.3、Thermal Camera 0.4.6 送审</a></section></aside></div></main>
+<section class="paper updates"><div class="head"><h2>最近动态</h2><a href="daily/2027-01-01/#sources">全部 →</a></div><a href="daily/2027-01-01/#sources"><time>08:44</time>fpvDROID 合入自动亮度修正，滚动预发布指向 05a1d1d，含 Android、Linux、macOS 和 Windows 附件。</a><a href="daily/2027-01-01/#sources"><time>08:41</time>PC Display 默认全屏下立体模式连接前失败，修改在 G3 1600 测过，未测 N3。</a><a href="daily/2027-01-01/#sources"><time>07:43</time>waybeam-sdr 合入 Radxa Zero 3W 内置网卡接收。12 月 31 日单板采样，另在电脑离线解码 PAL。</a><a href="daily/2027-01-01/#sources"><time>07:15</time>OpenN3Display 作者编辑回复，外接 RTL8812AU 接收 OpenIPC 仍是旧分支提案。</a><a href="daily/2027-01-01/#sources"><time>07:04</time>TinkerGlass 跨 SDK 更新回滚处理合入，G3 1600 的问题来自日志，改动尚未上机。</a></section></aside></div></main>
 <footer class="wrap"><span>FPV 日报　/　独立社区资料汇编</span><span><a href="https://github.com/cyrilluce/dji-fpv-daily/blob/main/skills/dji-fpv-daily/references/sources.md">信息源</a>　<a href="./feed.xml">RSS</a>　<a href="https://github.com/cyrilluce/dji-fpv-daily/issues">提交反馈 ↗</a></span></footer>
 <div id="notice" role="status"></div></body></html>

@@ -1,22 +1,27 @@
 # DJI 眼镜与开放 FPV 进展总结
 
-更新至 2026-12-31 23:53（全面扫描至 23:50，随后补核两条评论）（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2026-12-31/README.md)
+更新至 2027-01-01 09:02（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2027-01-01/README.md)
 
 ## 按用途选择接收方案
 
 | 想做什么 | 哪些组合已有证据 | 还缺什么 |
 |---|---|---|
-| 用 N3 飞模拟或练模拟器 | [0900 与 1500 都有模拟包](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0)。[PC Display](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/17) 和 [Screencast](https://github.com/tinkerglass-org/tinkerglass-mod-screencast/pull/13) 对应 1500 | 新版弱信号表现和同场延迟对照 |
+| 用 N3 飞模拟或练模拟器 | [0900 与 1500 都有模拟包](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0)。[PC Display](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/17) 和 [Screencast](https://github.com/tinkerglass-org/tinkerglass-mod-screencast/pull/13) 对应 1500 | [0900 开发版有启动失败报告](https://github.com/tinkerglass-org/tinkerglass/issues/398)，1500 需留意 [PC Display 遮挡飞机画面](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/19) |
+| 用 P1 地面端收模拟 | [P1 HD VRX Nano 与 VR04 HD](https://github.com/gehee/kestrel-gnd/pull/64) 开发分支内置直收 NTSC，分别连续 20 和 5 分钟 | [Nano 无风台架达 77 ℃](https://github.com/gehee/fpvOS/pull/81)，未测 PAL 和实飞，不能外推至标准版和 Pro |
 | 用 DJI 眼镜收 HDZero | [OpenOFDM 0.2.4](https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4) 有 G3 1600 和 N3 0900 实验包 | 未见 N3 1500 对应包。丢图重锁和长时间使用仍需复测 |
 | 用 DJI 眼镜收 fpvOS | [0.2.0 Beta 1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1) 已提供 N3 0900 和 G3 1600 包。[G3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md) 早期有短飞，[N3 + P1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25) 有真机测试，[N3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499) 有作者本人实飞记录 | 两个下载包待复测，N3 的本地构建仍有重连延迟尖峰，缺独立复测。[G3 配 Nexus X5](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26) 有黑屏反馈 |
 | 用 G3 收 Walksnail | [open-avatar + Moonlight](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md) 近距离测试最长 19 分钟 | 需要独立实飞与其他天空端复现 |
 | 用网卡替代专用接收器 | [RTL8812BU + fpvDROID](https://github.com/Auburn/fpvDROID) 有模拟与 HDZero 发布版 | [网卡直收 fpvOS](https://github.com/Auburn/fpvDROID/pull/220) 仍处提案阶段，未证实具体 AIO |
 | 复用老眼镜 | [FPV Goggles V2](https://github.com/neonlightzz/tinkerv2) 单机已收模拟。另一款眼镜 Goggles 2 有 [HaloOS 实飞记录](https://halo.racecopter.io/analog.html) | Goggles 2 的 [TinkerGlass 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) 尚未出图 |
-| 第三方遥控器控制 DJI | [RC Bridge 0.3.3](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md) 作者报告 G3 配 Avata 2、O4 标准版和 Pro | N3 适配、失联保护、原厂遥控恢复和独立复现仍需跟进 |
+| 第三方遥控器控制 DJI | [RC Bridge 0.3.3](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md) 作者报告 G3 配 Avata 2、O4 标准版和 Pro | [N3 0900](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2) 仅验证同版本原厂无线固件回写后，体感遥控器能操作 Neo 1。第三方接管与失控保护待测 |
 
-**N3 配 P1 AIO。** [同一飞手补测](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499)使用本地构建 `c382a9a9`、天空端 `6954d4e3`，1080p60，重连期间机内延迟下界达到 936.6 毫秒，不能当作常态端到端延迟。[低码率滞留未重现](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504)，触发条件与固件有变，尚不能确认修复。
+**N3 0900 开发版。** [Analog 0.10.0 清装后仍无法启动](https://github.com/tinkerglass-org/tinkerglass/issues/398)，同机使用旧版 [e409c304 可启动](https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8265758472)。另有 [fpvOS 点击无响应](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38)，本地修改仅验证了部分启动路径。两份报告不能证明根因相同。[N3 1500 的 fpvOS 提案](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/37)仍缺真机验证。
 
-**fpvOS 版本与温控。** 12 月 31 日 16:47 上游首次发布 N3 包，取代本期初版“等待上游打包”的判断。[作者说明](https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298)旧版 0.1.0 的温度读数不刷新，过热停发失效。作者称 Beta 已修复，但 [Beta 1 页面也显示 0.1.0](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1)，需核对包名。另有 [G3 自编译版恢复出图](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414)与 [N3 人为降低保护阈值后停发](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/docs/n3.md#L19-L39)的记录。尚缺长航时、真实过热及冷却恢复测试。
+**N3 配 P1 AIO。** [早期实飞原帖](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31)已补列板型 ID `betafpv,p1-aio`，据此将矩阵中的 `dfc9c6e431` 从未分型更正为 P1 AIO。[接收日志中的 P1 Air](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32) 本身不能区分板型。 [同一飞手补测](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499)使用本地构建 `c382a9a9`、天空端 `6954d4e3`，1080p60，重连期间机内延迟下界达到 936.6 毫秒，不能当作常态端到端延迟。[低码率滞留未重现](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504)，触发条件与固件有变，尚不能确认修复。
+
+1 月 1 日，[接收端重连清队列](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/36)和[固定功率修正](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/34)已合入，均晚于 Beta 1。[天空端积压、固定 60 Hz 面板跳帧](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8263354760)仍需处理，尚缺修改后的同条件实飞。
+
+**fpvOS 版本与温控。** 12 月 31 日 16:47 上游首次发布 N3 包，取代第 001 期初版“等待上游打包”的判断。[作者说明](https://github.com/tinkerglass-org/tinkerglass-mods/issues/66#issuecomment-8250767298)旧版 0.1.0 的温度读数不刷新，过热停发失效。作者称 Beta 已修复，但 [Beta 1 页面也显示 0.1.0](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1)，需核对包名。另有 [G3 自编译版恢复出图](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/21#issuecomment-8250202414)与 [N3 人为降低保护阈值后停发](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/9180540a44be2fa0d74e73fea59119367f01e00b/docs/n3.md#L19-L39)的记录。尚缺长航时、真实过热及冷却恢复测试。
 
 ## 哪些方案飞过，延迟测到了哪一步？
 

@@ -152,11 +152,19 @@
     "status": "实飞记录",
     "note": "cyrilluce 本人补飞明确为 P1 AIO。重连时仍有延迟尖峰，原因未定。未再现此前 80 秒低码率，但触发条件与固件有变，待独立复测。不能据此验证 Beta 1 下载包。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "reports": [
       {
         "title": "同次补飞的码率记录",
         "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504"
+      },
+      {
+        "title": "接收端重连处理已合入",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/36"
+      },
+      {
+        "title": "天空端积压与面板同步仍待处理",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8263354760"
       }
     ],
     "latency": {
@@ -171,15 +179,15 @@
     "firmware": "01.00.0900",
     "mod": "fpvOS",
     "build": "dfc9c6e431",
-    "air": "P1（未分型）",
+    "air": "P1 AIO",
     "airFirmware": "fpvOS",
     "feature": "图传",
     "reception": "眼镜直收",
     "release": "开发版实测",
     "status": "实飞记录",
-    "note": "cyrilluce 两段实飞，TinkerGlass 0.5.0-dev-138cd30。上报名称 BETAFPV P1 Air 无法区分独立板和 AIO。显示跳帧约 6.7%，20 MHz 下低码率持续 80 秒，固定功率请求异常。",
+    "note": "原帖补列板型 ID betafpv,p1-aio，据此更正此前未分型记录。cyrilluce 两段实飞，显示跳帧约 6.7%，20 MHz 下低码率持续 80 秒，固定功率请求异常。后续修正尚缺同条件实测。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "reports": [
       {
         "title": "低码率滞留",
@@ -188,13 +196,18 @@
       {
         "title": "功率请求",
         "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32"
+      },
+      {
+        "title": "固定功率修正已合入，待实测",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/34"
       }
     ],
     "latency": {
       "type": "机内计时",
       "result": "延迟下界峰值 930.7 ms",
       "test": "1080p60 CH15，5 MHz 重连恢复日志，非光学端到端。"
-    }
+    },
+    "softwareVersion": "0.5.0-dev-138cd30"
   },
   {
     "hardware": "DJI Goggles N3",
@@ -973,7 +986,13 @@
     "status": "实机验证",
     "note": "作者报告真机配对和出图，未确认网卡或天空端具体型号，尚无 40 MHz 和录像。",
     "source": "https://github.com/Auburn/fpvDROID/pull/220",
-    "checked": "2026-12-31"
+    "checked": "2027-01-01",
+    "reports": [
+      {
+        "title": "评审提出误回应其他天空端和许可证风险，未实机复测",
+        "source": "https://github.com/Auburn/fpvDROID/pull/220#issuecomment-8257870044"
+      }
+    ]
   },
   {
     "hardware": "USB 网卡（未分型）",
@@ -1999,5 +2018,125 @@
       "result": "90 Hz 12–20 ms，60 Hz 16–28 ms",
       "test": "同一台手机分别以 90 Hz 和 60 Hz 测量镜头至屏幕的延迟。未给出应用版本、样本数或 P95。"
     }
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "softwareVersion": "0.5.0-dev-b824d5ee",
+    "mod": "Analog FPV",
+    "build": "0.10.0",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "开发版实测",
+    "status": "实测异常",
+    "note": "HighTechNL 更新至 62f73b60 后界面启动失败，b824d5ee 清装仍失败，手动可启动服务。旧版 e409c304 下 0.9.0 和 0.10.0 均能启动。根因未定。",
+    "source": "https://github.com/tinkerglass-org/tinkerglass/issues/398",
+    "checked": "2027-01-01",
+    "reports": [
+      {
+        "title": "同机旧版对照",
+        "source": "https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8265758472"
+      },
+      {
+        "title": "安装目录迁移记录",
+        "source": "https://github.com/tinkerglass-org/tinkerglass/pull/369"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "softwareVersion": "0.5.0-dev",
+    "mod": "fpvOS",
+    "build": "未注明",
+    "air": "fpvOS（未分型）",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "开发版实测",
+    "status": "实测异常",
+    "note": "devil120442-creator 点击 FPVOS 无响应。本地修改路径后能启动 fpvos_view，尚未验证整套服务和出图。未注明所用插件构建，不能归因于 Beta 1。",
+    "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38",
+    "checked": "2027-01-01",
+    "reports": [
+      {
+        "title": "1500 兼容提案，尚未上机",
+        "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/37"
+      }
+    ]
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "01.00.0900",
+    "mod": "RC Bridge",
+    "build": "PR #2",
+    "air": "Neo",
+    "airFirmware": "未注明",
+    "feature": "遥控",
+    "reception": null,
+    "release": "开发分支",
+    "status": "待验证",
+    "note": "N3 原厂无线固件 48.00.07.47 同版本回写后，原厂 Motion Controller 可操作 Neo 1。自定义固件安装仍禁用，尚未验证第三方遥控接管、失控保护或实飞。",
+    "source": "https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2",
+    "checked": "2027-01-01"
+  },
+  {
+    "hardware": "P1 HD VRX Nano",
+    "software": "fpvOS",
+    "firmware": "PR #81 + kestrel-gnd #64",
+    "mod": null,
+    "build": null,
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "feature": "图传",
+    "reception": "独立接收器",
+    "release": "开发分支",
+    "status": "实机验证",
+    "stability": "连续运行",
+    "note": "henkwiedig 用内置射频在 R1 约 30 dB 下接收，每秒 60 场。20 分钟，每 10 秒约 36000 个无线帧平均丢 14 个，最长停顿 24 ms，无风台架达 77 ℃。模拟模式无录像回放，未测 PAL 和实飞。",
+    "source": "https://github.com/gehee/kestrel-gnd/pull/64",
+    "checked": "2027-01-01",
+    "reports": [
+      {
+        "title": "板级支持、SDIO 限制与温度",
+        "source": "https://github.com/gehee/fpvOS/pull/81"
+      },
+      {
+        "title": "模拟解码与实机范围",
+        "source": "https://github.com/abdukir/AnalogAscention/pull/25"
+      }
+    ]
+  },
+  {
+    "hardware": "BETAFPV VR04 HD",
+    "software": "fpvOS",
+    "firmware": "PR #81 + kestrel-gnd #64",
+    "mod": null,
+    "build": null,
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "开发分支",
+    "status": "实机验证",
+    "stability": "连续运行",
+    "note": "henkwiedig 用内置射频在 R1 约 30 dB 下接收，每秒 60 场。5 分钟，每 10 秒约 36000 个无线帧平均丢 11 个。另在加入新版 HUD 前做过地下室弱信号步行测试。模拟模式无录像回放，未测 PAL 和实飞。",
+    "source": "https://github.com/gehee/kestrel-gnd/pull/64",
+    "checked": "2027-01-01",
+    "reports": [
+      {
+        "title": "板级支持、SDIO 限制与温度",
+        "source": "https://github.com/gehee/fpvOS/pull/81"
+      },
+      {
+        "title": "模拟解码与实机范围",
+        "source": "https://github.com/abdukir/AnalogAscention/pull/25"
+      }
+    ]
   }
 ]
