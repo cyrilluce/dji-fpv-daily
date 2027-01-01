@@ -1,6 +1,6 @@
 # DJI 眼镜与开放 FPV 日报 · 详报
 
-第 002 期 · 2027 年 1 月 1 日 · 北京时间 2026 年 12 月 31 日 23:50 至 1 月 1 日 14:46
+第 002 期 · 2027 年 1 月 1 日 · 北京时间 2026 年 12 月 31 日 23:50 至 1 月 1 日 21:02
 
 [群聊速览](brief.txt) · [今日事件与原始出处](sources.md) · [历期日报](../README.md) · [阶段总结](../../summary.md)
 
@@ -28,6 +28,18 @@ Windows x64 默认全屏下[立体模式在连接前失败](https://github.com/t
 
 [OpenN3Display](https://github.com/nitinbngowda/OpenN3Display/pull/94) 提出开机恢复上次模拟频道。作者在 12 月 31 日用一台 N3 测过早期分支，重启后约 30 秒出图，退出或按住返回键可回到 DJI。分支整理后尚未重测。另有一项 [G3 自动录像相关的修正](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/106)只在模拟器中复现了界面反复崩溃的现象，还没有真机结论。
 
+### Goggles 2 借助电脑连续收图 20 分钟
+
+LAP87 的 [Analog #109](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/109) 让 Goggles 2 的内置接收器收取模拟信号，启动仍需电脑上的 OpenDJI 工具辅助。眼镜固件为 01.15.0000（10.00.81.98），信号源为 ESP32-C5，5658 MHz、NTSC。60 秒和 1,200 秒两轮台架均通过，长测共 71,935 帧，约 59.94 fps，未报告画面错位或损坏。平均 15.09 ms 来自离线模型，尚无光学延迟实测。PAL、弱信号、录像和实飞也待测。
+
+[本地分支能打包](https://github.com/tinkerglass-org/tinkerglass/pull/382#issuecomment-8281268158)，但[自动构建使用的旧版工具不识别 G2](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/109#issuecomment-8281282940)。这项提案尚未合入，不能据此认为 0.11.0 发布包、脱离电脑的眼镜或 Integra 已可用。[核心 #266](https://github.com/tinkerglass-org/tinkerglass/pull/266#issuecomment-8280913811) 和[兼容检查 #284](https://github.com/tinkerglass-org/tinkerglass/pull/284#issuecomment-8281051458) 已关闭，相关工作转向 [#382](https://github.com/tinkerglass-org/tinkerglass/pull/382)。#382 初版同步率为 0%，后续修订仍缺独立出图复测。
+
+### N3 1500 有一例弱信号下更早破图的报告
+
+18:40，[helmos](https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/108) 报告从 0900 升到 1500，同时换用 12 月 31 日安装的开发版和 Analog 0.11.0。四天线合并（MRC）、20 MHz、A1（5865 MHz）下，距发射端约一米的读数从 −37 变为 −62 dB。近处仍能看清，发射端进入低功率 PIT 模式后却比以前更早破图。旧插件版本未明，多个条件同时改变，不能锁定原因或推算可飞距离。
+
+另一个项目 [OpenN3Display #59](https://github.com/nitinbngowda/OpenN3Display/issues/59#issuecomment-8279547535) 中，AndriiShramko 提到飞近时白屏可能与增益回落慢或卡死有关，仍需看日志。作者明确说自己没有用 N3 飞过，这条分析不能解释上述个案。
+
 ### N3 模拟图传的历史实飞补证
 
 12 月 21 日，TamairNV 在[画面调节讨论](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/40)中分析了白天和夜间各一次飞行的录像，发现暗部偏亮。文中还提到 N3 0900、Air65 相机和 20 MHz 下的实时画面采样。两次飞行的插件版号未明，不能据此判断新版调节功能的实飞效果。
@@ -36,13 +48,37 @@ Windows x64 默认全屏下[立体模式在连接前失败](https://github.com/t
 
 ### 遥控与安装
 
-[RC Bridge #2](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2) 的作者 j4sper-FPV 在 N3 0900 上回写同版本原厂无线固件 48.00.07.47，恢复后能用 Motion Controller 操作 Neo 1。提案尚未合入，自定义固件安装仍禁用，第三方遥控接管、失控保护和实飞均无新验证。
+[RC Bridge #2](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2) 的作者 j4sper-FPV 在 N3 0900 上回写同版本原厂无线固件 48.00.07.47，恢复后能用 Motion Controller 操作 Neo 1。#2 于 16:54 合入 next。[17:00 发布的 RC Bridge 0.4.0](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/releases/tag/v0.4.0) 提到 N3 备份和恢复，但[下载包](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/releases/download/v0.4.0/tinkerglass-mod.zip)内 release.json 和[插件目录](https://api.tinkerglass.org/repos)都只列 G3 1600，没有 N3 可安装包的依据。
+
+20:56，[尚未合入的 #3](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/3) 给出第三方遥控地测结果。[实验记录](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/25835d22f1f10c9a179f9555431cb75ec21f22e9/n3/CUSTOM.md)中，单台 N3 0900 使用 0.4.1-n3.1 和 RCBR/2.5-N3，通过 USB 接 RadioMaster TX15 控制 DJI Neo 1。解锁前眼镜休眠，遥控断联至重连间隔 **4.77 秒**。蓝牙未启动，0.4.1-n3.2 的防休眠改动尚未上机。没有实飞或失控保护验证。
+
+**自定义无线固件会停用原厂遥控器。如果无线模块无法通信，可能无法在应用内恢复。** 这台眼镜回退后，体感遥控器恢复工作。回退方式与是否重新对频未披露，其他设备能否恢复仍不确定。
+
+TinkerGlass 主线已合入[更新后清理旧版本](https://github.com/tinkerglass-org/tinkerglass/pull/378)和[栈耗尽时记录崩溃](https://github.com/tinkerglass-org/tinkerglass/pull/376)的改动。[状态查询干扰启动](https://github.com/tinkerglass-org/tinkerglass/pull/407)的修正仍在评审，尚不能认定它解决了 0900 插件启动问题。另有[多台眼镜同时连接 Linux 电脑的反馈](https://github.com/tinkerglass-org/tinkerglass/pull/405#issuecomment-8281378296)，设备序列号可能相同，识别时还可能漏掉 Goggles 2。
 
 TinkerGlass 已[将插件拆出主仓](https://github.com/tinkerglass-org/tinkerglass/pull/180)，G3 1600 的 Network 功能归入核心。[跨 SDK 更新回滚的改动](https://github.com/tinkerglass-org/tinkerglass/pull/317)也已合入，真机日志提供了故障线索，修复效果仍待真机复核。[OpenN3Display #93](https://github.com/nitinbngowda/OpenN3Display/pull/93) 在 N3 0900 做了部分检查，模拟图传的异步 USB 连续测试还缺发射端。
 
 ## 02　数字图传与地面站
 
-### N3 1500 运行 fpvOS 开发版，已在地面收到画面
+### N3 1500 配 Ascent Lite+ 已实飞，画面流畅度仍不清楚
+
+18:02，devil120442-creator 公布了 [20 MHz 对照](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/54)。飞手使用自己的 fpvOS 移植版，N3 01.00.1500 配 Caddx Ascent Lite+，1536×864、120 帧。只统计解锁时段，分开看每个无线突发的前后两半。下表列出各次记录，发帖时间不代表飞行时间。
+
+| 测试 | 前半丢失 | 后半丢失 | 条件 |
+|---|---|---|---|
+| 早期对照一 | 0.028% | 0.472% | 含 40 MHz 时段 |
+| 早期对照二 | 0.102% | 0.476% | 含 40 MHz 时段 |
+| 早期对照三 | 0.078% | 0.686% | 修改前 |
+| 20 MHz 改前 | 13 / 20,177（0.064%） | 113 / 20,177（0.560%） | 同日同地第一飞 |
+| 20 MHz 改后 | 71 / 24,575（0.289%） | 80 / 24,575（0.326%） | 第二飞信号更弱 |
+| 40 MHz 改前 | 0 / 4,686 | 9 / 4,686（0.192%） | 约 20 秒 |
+| 40 MHz 改后 | 1 / 16,567（0.006%） | 7 / 16,567（0.042%） | 全程约 69 秒 |
+
+20 MHz 下，同一飞行中后半与前半的丢失率之比从 8.7 倍缩至 1.1 倍。两飞信号不同，不能据此说总丢失率下降。作者在 [18:28 更正](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/54#issuecomment-8278940231)了对 40 MHz 的解释，主要问题是合并信号所用的权重更新太慢。加快更新并调整功率计算后，[19:32 补充的实飞对照](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/54#issuecomment-8280044763)显示，40 MHz 主要使用 MCS 8，空中未见处理超时。MCS 10 在空中和地面各试一次，均不足一秒就退出。
+
+40 MHz 改前时段可能与前面的飞行重合，不能把各行相加当作总架次。无线统计无法说明画面是否流畅。飞手的移植版仍属实验阶段，这组实飞不能用来证明 #54 或 [#55](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/55) 分支已通过实飞。公开 Beta 1 不支持 N3 1500，录卡仍待验证。
+
+### 另一台 N3 1500 在地面收到画面并切回 O4
 
 11:04 合入的 [适配记录](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/46) 和 [项目测试文档](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/ec48720f9b2822856f3db5be968ee31f1a654564/docs/n3.md) 记载了同一组测试。apoorv1in 用 N3 01.00.1500（41539）搭配 TinkerGlass 0.5.0-dev-e3f042a0，菜单和自检通过，40 MHz、11.7 Mbps 下收到 2,875 帧，错误和漏帧计数均为零。画面上能显示飞行信息，结束后能切回 O4。记录没写天空端型号，不能据此判断 P1 AIO 的表现。现有 Beta 1 下载包也没有这次适配。
 
@@ -58,11 +94,11 @@ TinkerGlass 已[将插件拆出主仓](https://github.com/tinkerglass-org/tinker
 
 03:02 合入的 [#34](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/34) 和 [#35](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/35) 还修正了固定 200 mW 被转为自动上限 150 mW、未连接或听到其他天空端时 Bind 按钮变灰的问题。主机单元检查通过，实际发射功率和重新绑定仍待测。12 月 31 日的 [v0.2.0-beta.1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1) 提供 G3 1600 和 N3 0900 两个包，均不含今晨这些修改。
 
-09:58 提交的[低延迟模式方案](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/45)针对另一项问题。此前在 20 MHz 下，即使信号已恢复，传输速率仍可能在低位停留 80 秒。新方案尝试在链路连续 5 秒状况良好后，缩短再次提速前的等待时间。它通过了主机测试和交叉编译，尚未合入。5 MHz 下重连的延迟尖峰仍缺实飞复测。
+09:58 提交的[低延迟模式方案](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/45)针对另一项问题。此前在 20 MHz 下，即使信号已恢复，传输速率仍可能在低位停留 80 秒。新方案尝试在链路连续 5 秒状况良好后，缩短再次提速前的等待时间。它通过了主机测试和交叉编译，15:02 已合入主线。5 MHz 下重连的延迟尖峰仍缺实飞复测。
 
 ### Nano 和 VR04 HD 用内置射频直收模拟视频
 
-[henkwiedig](https://github.com/gehee/kestrel-gnd/pull/64) 在 P1 HD VRX Nano 和 BETAFPV VR04 HD 上切换高清与模拟接收，无需外接模拟模块。[模拟解码](https://github.com/abdukir/AnalogAscention/pull/25)、[接收菜单](https://github.com/gehee/kestrel-gnd/pull/64)和 [fpvOS 底层支持](https://github.com/gehee/fpvOS/pull/81)三项改动仍在评审中。测试使用 NTSC、R1 频道，信号约 30 dB，两台设备均达到每秒 60 场。
+[henkwiedig](https://github.com/gehee/kestrel-gnd/pull/64) 在 P1 HD VRX Nano 和 BETAFPV VR04 HD 上切换高清与模拟接收，无需外接模拟模块。[模拟解码](https://github.com/abdukir/AnalogAscention/pull/25)、[接收菜单](https://github.com/gehee/kestrel-gnd/pull/64)和 [fpvOS 底层支持](https://github.com/gehee/fpvOS/pull/81)配套使用，后两项已于 16:02 合入 next。测试使用 NTSC、R1 频道，信号约 30 dB，两台设备均达到每秒 60 场。
 
 | 设备 | 连续运行 | 每 10 秒约 3.6 万个无线帧中平均丢失 |
 |---|---|---|
@@ -79,15 +115,35 @@ devil120442-creator 的 N3 配 Ascent Lite+ 本地版本在 1080p60 下，15 个
 
 ### N3 配 Ascent Lite+ 在空中切换带宽，修改后暂未再卡住
 
-devil120442-creator 报告过[五次空中卡死](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47)，都发生在 20 和 40 MHz 之间切换时。其中一次从 40 降到 20 MHz 后，约 9 秒没有画面。调整接收端停止工作的顺序后，改动于 14:06 合入。作者随后[补充自编译版实飞结果](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47#issuecomment-8274589602)，天空端满功率时，7 次切入或切出 40 MHz 都没有卡住，改动前同条件的记录为 27 次中卡住 4 次。这里统计的是切换次数。样本仍少，不能认定故障已解决，G3 也未做相同的实飞复测。
+devil120442-creator 报告过[五次空中卡死](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47)，都发生在 20 和 40 MHz 之间切换时。其中一次从 40 降到 20 MHz 后，约 9 秒没有画面。调整接收端停止工作的顺序后，改动于 14:06 合入。作者随后[补充自编译版实飞结果](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/47#issuecomment-8274589602)，天空端满功率时，7 次切入或切出 40 MHz 都没有卡住，改动前同条件的记录为 27 次中卡住 4 次。这里统计的是切换次数。样本仍少，不能认定故障已解决，G3 也未做相同的实飞复测。这两条切换报告均未注明眼镜固件，不归入 1500 的对照数据。
 
-### N3 0900 有了独立的 OpenIPC 测试包
+### G3 配 Nexus X5 复测功率，Lite+ 试用高速接收
+
+Jm9798 用 G3 和 Ascent Nexus X5 做了[七档固定功率台架测试](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/51)，每档 6 秒。另在户外实飞时，临时改用单路发射（1TX）绕开[原有黑屏问题](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26)，自动功率上限 200 mW。修改前 ef8b58d 在 200 mW 误报 28.0–32.2 dBm，反复出现功率不匹配和响应超时。修正后 22 dBm 档回报 22.00 dBm，这两种错误未再出现。17:55，#51 合入主线。画面表现未说明，旧黑屏仍需按原配置复测，不能外推 X5S。
+
+[earlynerd 的 #58](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/58) 在更新到最新主线之前，用 G3 配 Ascent Lite+ 在 5839 MHz 连做两轮各 85 秒的真机测试。40 MHz、MCS 10 连续维持了 20 秒和 44 秒，错误计数分别为 0 / 9,556、0 / 20,842。提案仍在评审，未见这一整套改动的实飞或发布包。
+
+[bkleiner 的 #55 草案](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/55)只有部分改动用 G3 飞过一次，六次升宽都没丢首个突发，天空端未注明。完整方案只用 G3 配 P1 做了强信号台架，板型不明，每轮 4 至 6 秒。20 升到 40 MHz 两次均未丢失，主线两次均有丢失。修订后的参数表、弱信号和 N3 待验证。
+
+18:36 合入的 [#53](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/53)调整接收启动、发送顺序和等待视频画面的处理。G3 短时台架未重现原问题，不能确认修好，N3 未测。20:06 合入的 [#57](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/57)统一 G3 与 N3 的发射校准等处理，通过主机测试和仿真，真机效果待核。
+
+### P1 Air 配 P1 VRX，两飞中一次在极弱信号下冻结
+
+[fpvOS #79](https://github.com/gehee/fpvOS/pull/79) 与 [kestrel-air #12](https://github.com/gehee/kestrel-air/pull/12) 分别于 16:03、16:10 合入 next。henkwiedig 搭配 [kestrel-air #11](https://github.com/gehee/kestrel-air/pull/11) 试飞，两个帖子记录的是同一组两次飞行。把刷新区域分散到画面各处后，两次都没再看到移动的模糊带，也未报告解码错误。其中一次在极弱信号下冻结，另一次整体表现未说明。原文只称 P1 Air 和 P1 VRX，细分型号未核，不能算作 P1 AIO 实飞。
+
+### N3 0900 的 OpenIPC 更新了断流回放
+
+**[18:42 发布的 0.4.22](https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.22) 仅供静止台架测试，禁止飞行。请先备份旧的“找飞机视频”。** 稳定出图两秒后，即使没有插卡、没有手动录像，原厂后台录像也可能覆盖旧片段。
+
+发布前构建用切换频道模拟断流，两次分别成功回放 28 秒和 20 秒片段，切回 DJI 正常。新包还调整了数据积压处理和部分停滞后的自动恢复。发射端断电与正式下载包的表现未测。
 
 13:24 发布的 [OpenIPC 0.4.20](https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.20) 面向 N3 0900，通过眼镜内置接收器接收 WFB-ng 图传，无需外接网卡。作者明确限定为地面静态测试，勿用于飞行。默认使用 20 MHz，40 MHz 仍属实验功能。[插件目录申请](https://github.com/tinkerglass-org/tinkerglass-mods/issues/82)已通过自动检查，截至截稿尚未确认上架。
 
 [此前的台架记录](https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md)显示，0.4.14 有画面，0.4.18 两端同步切换 20、40 MHz 后能恢复接收，短测中有掉帧。0.4.20 的冷启动、断线恢复及切回 DJI 仍待验证。这和 OpenN3Display 的外接网卡方案分开记录。
 
 [Draco Lite Air 的 fpvOS 移植](https://github.com/gehee/fpvOS/pull/82)也有台架进展。作者验证了切换固件、摄像头视频、绑定键和恢复原厂，未注明与哪款接收器配对，尚无实飞结果。[Ascent VRX Pro 的风扇控制](https://github.com/gehee/fpvOS/pull/84)做过真机测试，高功率下的散热仍待确认。
+
+[Ascent VRX Pro 的增强现实赛门原型](https://github.com/gehee/kestrel-gnd/pull/38)和[天空端配套提案](https://github.com/gehee/kestrel-air/pull/6)于 14:47 关闭，未合入。gehee 用 Ascent Lite、Betaflight 2026.6 和带罗盘的 M10 飞过早期原型，与录像参考相比，水平偏差约 0.8–1.0 米，高度偏差约 1.2–1.4 米。最终提交未飞。
 
 ## 03　网卡接收与实测
 
@@ -103,6 +159,10 @@ HDZero 720p60 双天线回放另有[一项提案](https://github.com/Auburn/fpvD
 
 [supagu 的 Pixel 9a 测试](https://github.com/Auburn/fpvDROID/pull/249)使用合并两项改动的本地版本，NTSC、关闭垂直同步。摄像头拍摄手机屏幕从黑到白的变化，计时到接收画面第一条显示出变化为止。每次显示 8 行时，三轮中位数为 18.5、19.0、18.5 ms，默认 32 行时为 21.3、20.5、20.9 ms。8 行设置的一个阶段约有 1.4% 的结果低得异常，未用最小值作比较。两项改动尚未合入，不能把这些数字套给早间下载包。[同组测试补充](https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8273119073)
 
+[旧三轮亮度约 60%](https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8275880960)。换成全亮度并[修正部分误检](https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8276634092)后，Pixel 9a 配 BETAFPV C03、NTSC、关闭垂直同步，每档测两次。8、16、32、64 行的中位数依次为 12.3、12.5、13.5、16.0 ms。2,929 次中仍有 1 次低于 4 ms，8 行档没有。8 行比默认 32 行早 1.2 ms。只测了一部手机，默认值未变。[屏幕亮度会影响相机曝光](https://github.com/Auburn/fpvDROID/pull/249#issuecomment-8276724416)，新旧数字的差距不能当作软件提速。
+
+[安卓简体中文界面](https://github.com/Auburn/fpvDROID/pull/251)仍是提案。[多张网卡同时收多个频道](https://github.com/Auburn/fpvDROID/issues/250)目前只有用户问询。
+
 ### Radxa 连续采样 21 分钟，解码在电脑上完成
 
 [waybeam-sdr #139](https://github.com/snokvist/waybeam-sdr/pull/139) 已合入。snokvist 用单台 Radxa Zero 3W 的内置 AIC8800D80 在 5843 MHz 只收，20 MS/s 连续 21 分钟无缺口。40 MS/s 满负荷时，两轮 10 秒测试分别无缺口和缺失 0.05%。另录的 PAL 信号送到电脑由 fpvDROID 解码，约 98% 的行成功同步。板上实时解码和实飞仍待验证。
@@ -111,6 +171,6 @@ OpenIPC 的[另一份报告](https://github.com/OpenIPC/devourer/issues/701)中�
 
 ### 下期优先核对
 
-跟进 N3 两个插件的启动路径、[P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8263354760) 在 5 MHz 恢复后的新日志，以及 [Nano](https://github.com/gehee/fpvOS/pull/81) 长时间发热和读取停顿。另查 N3 1500 的实飞与录卡、Lite+ 切换带宽时能否持续出图、OpenIPC 新包在静态台架上的启动与恢复，以及 Quest 2 的网卡型号和连续接收表现。同步核对新发布包包含的改动。
+跟进 N3 两个插件的启动路径、[P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8263354760) 在 5 MHz 恢复后的新日志，以及 [Nano](https://github.com/gehee/fpvOS/pull/81) 长时间发热和读取停顿。另查 N3 1500 的实飞画面与录卡、TX15 防休眠复测、G2 弱信号表现、Lite+ 切换带宽时能否持续出图、OpenIPC 新包在静态台架上的启动与恢复，以及 Quest 2 的网卡型号和连续接收表现。同步核对新发布包包含的改动。
 
-本期扫描 52 个 GitHub 仓库，14:46 更新时从上次截止时间向前回看一天，按原帖、版本和评论时间去重。Reddit、IntoFPV、BETAFPV 商品和支持页面部分受限，早间 AnalG3N 普通评论接口不可用。未覆盖私群、全部分支和附件。以上实测均来自所列报告者。[官网快照、跨日补遗和采集缺口](sources.md)另列。
+本期扫描 52 个 GitHub 仓库，21:02 更新时回看到 12 月 31 日 14:46，检出 399 条候选，14:46 后的 88 条含重复提交和讨论活动，按原帖、版本和评论时间去重。Reddit、IntoFPV、BETAFPV 商品和支持页面部分受限，晚间 AnalG3N 提案和普通评论接口不可用。未覆盖私群、全部分支和附件。以上实测均来自所列报告者。[官网快照、跨日补遗和采集缺口](sources.md)另列。
