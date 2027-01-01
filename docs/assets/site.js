@@ -53,7 +53,7 @@ function listView(data) {
   for(const r of data) {
     html+='<tr data-id="'+r.id+'"><td><button class="detail">'+safe(r.hardware)+'</button><small>'+safe(r.featureLabel)+'</small></td>'+
       '<td>'+splitCell(r.platform,r.firmwareText)+'</td><td>'+splitCell(r.mod,[r.modBuild,r.versionType].filter(Boolean).join(' · '))+'</td><td>'+splitCell(r.air,r.airFirmware)+'</td>'+
-      '<td>'+badge(r.peak.status,'方案 · '+r.peak.status)+'<small>本条 · '+safe(r.verdict)+' · '+safe(r.maturity)+'</small>'+r.flightLines.map(line=>'<small class="flight">'+safe(line)+'</small>').join('')+'</td>'+
+      '<td>'+badge(r.peak.status,'方案 · '+r.peak.label)+'<small>本条 · '+safe(r.verdict)+' · '+safe(r.stageLabel)+'</small>'+r.flightLines.map(line=>'<small class="flight">'+safe(line)+'</small>').join('')+'</td>'+
       '<td>'+splitCell(r.issueText,r.timingText)+'</td><td>'+safe(r.checked)+'</td><td>›</td></tr>';
   }
   return html+'</tbody></table></div>';
@@ -72,7 +72,7 @@ function gridView({columns,rows}) {
     html+='<tr><th scope="row"><span>'+safe(hardware)+'</span></th>';
     html+=cells.map(cellView).join('')+'</tr>';
   }
-  return '<p class="hint">每格显示筛选范围内走得最远的方案。点开看依据、各版问题与实飞。</p>'+html+'</tbody></table></div>';
+  return '<p class="hint">每格显示当前筛选下的历史最佳方案。点开查看各版本实测与问题。</p>'+html+'</tbody></table></div>';
 }
 function evidence(url,label) {
   return '<a class="btn" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+' ↗</a>';
@@ -80,7 +80,7 @@ function evidence(url,label) {
 function recordDetails(r,variant=false) {
   const pairs=[['软件平台',r.platform],['固件 / 环境',r.firmwareText||'未注明'],
     ['MOD / 版本',[r.mod,r.modBuild].filter(Boolean).join(' · ')],['天空端固件',r.airFirmware],
-    ['本条阶段',r.maturity],['判定理由',r.reason],['版本类型',r.versionType],['验证程度',r.verification],['已知问题',r.issueText],
+    ['本条阶段',r.stageLabel],['判定理由',r.reason],['版本类型',r.versionType],['验证程度',r.verification],['已知问题',r.issueText],
     ['原始状态',r.status],['测试细节',r.stability],['延迟',r.timingText]];
   return '<div class="stamp">'+safe(r.featureLabel)+'　 /　'+safe(r.checked)+' 核对</div>'+(variant?'':badge(r.maturity,r.verdict))+'　'+safe(r.release)+
     '<dl>'+pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+safe(v)+'</dd>').join('')+
@@ -94,8 +94,8 @@ function recordDetails(r,variant=false) {
     (r.latency?.source?evidence(r.latency.source,'延迟来源'):'')+'</div>';
 }
 function peakView(r) {
-  const {name,status,reason,proof,source}=r.peak;
-  return '<section class="peak">'+badge(status)+' <b>'+safe(name)+'</b>'+
+  const {name,status,label,reason,proof,source}=r.peak;
+  return '<section class="peak">'+badge(status,label)+' <b>'+safe(name)+'</b>'+
     '<small>'+safe(r.featureLabel)+' · 筛选范围内的历史最高阶段</small>'+
     '<p>'+safe(reason)+'</p><div class="actions">'+evidence(proof?proof.source:source,proof?proof.basis:'判定依据')+
     (proof?.community||[]).map((url,i)=>evidence(url,'实飞佐证 '+(i+1))).join('')+'</div></section>';
@@ -193,7 +193,7 @@ async function start(root) {
     return;
   }
   $('#checked').textContent=matrix.checkedText;
-  $('.legend').innerHTML=matrix.legend.map(({name,status})=>status?badge(status):'<span>'+safe(name)+'</span>').join('');
+  $('.legend').innerHTML=matrix.legend.map(({name,status})=>status?badge(status,name):'<span>'+safe(name)+'</span>').join('');
   const imageButton=$('#copy-matrix');
   const output=$('#results'), dialog=$('#evidence');
   const incoming=matrixParams(location.search);
@@ -201,6 +201,7 @@ async function start(root) {
   let view=incoming.get('view')==='list'?'list':'grid';
   form.elements.q.value=incoming.get('q')||'';
   const fields=all('[data-field]',form);
+  const optionLabel=(name,value)=>name==='maturity'?matrix.legend.find(x=>x.status===value)?.name||value:value;
   const criteria=$('#criteria');
   criteria.open=!matchMedia('(max-width:820px)').matches;
   for(const field of fields) {
@@ -208,7 +209,7 @@ async function start(root) {
     const selected=incoming.getAll(name).map(currentLabel);
     const choices=$('.choices',field);
     choices.innerHTML=options(name).map(value=>
-      '<label><input type="checkbox" name="'+name+'" value="'+safe(value)+'">'+safe(value)+'</label>'
+      '<label><input type="checkbox" name="'+name+'" value="'+safe(value)+'">'+safe(optionLabel(name,value))+'</label>'
     ).join('')+'<button type="button">清空本项</button>';
     const inputs=all('input',choices);
     for(const input of inputs) input.checked=selected.includes(input.value);
@@ -246,8 +247,8 @@ async function start(root) {
       const values=params.getAll(name);
       const label=$('summary span',field);
       const controlOnly=name==='reception' && feature==='遥控';
-      label.textContent=controlOnly?'不适用':values.length>1?'已选 '+values.length+' 项':values[0]||'全部';
-      label.title=controlOnly?'选择接收方式会切换到图传':values.join('、');
+      label.textContent=controlOnly?'不适用':values.length>1?'已选 '+values.length+' 项':optionLabel(name,values[0])||'全部';
+      label.title=controlOnly?'选择接收方式会切换到图传':values.map(v=>optionLabel(name,v)).join('、');
       if(values.length)filters.push([name,values]);
     }
     $('summary span',criteria).textContent=filters.length?' · 已选 '+filters.length+' 类':'';

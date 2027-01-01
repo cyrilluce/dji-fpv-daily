@@ -127,6 +127,24 @@ class MatrixTest(unittest.TestCase):
         self.assertEqual(versions[None],'开发中')
         self.assertEqual(versions['0.5.0-dev-b824d5ee'],'开发中')
 
+    def test_factory_ground_evidence(self):
+        rows=json.loads((OUT/'compatibility.json').read_text())
+        stock=[r for r in rows if r['status']=='官方支持' and r['verification']=='地面测试']
+        self.assertTrue(all(r['feature']=='图传' and r['maturity']=='地面验证'
+                            and r['received'] and not r.get('flights') for r in stock))
+        for model,limits in [('3',(20,15)),('N3',(24,19)),('2',(35,30)),('Integra',(35,30))]:
+            for suffix,ms in zip(('',' Pro'), limits):
+                r,=[v for v in stock if v['hardware']=='DJI Goggles '+model and v['air']=='O4 Air Unit'+suffix]
+                self.assertEqual(r['latency']['result'],f'低至 {ms} ms')
+                self.assertEqual(r['latency']['source'],'https://www.dji.com/o4-air-unit/specs')
+                self.assertEqual('合列' in r['reason'],model in ('2','Integra'))
+                self.assertEqual('竞速' in r['reason'],model in ('3','N3'))
+        n3,=[v for v in stock if v['hardware']=='DJI Goggles N3' and v['air']=='Avata 2']
+        self.assertIn('亮度 6',n3['reason'])
+        for changes in [dict(received=False),dict(feature='遥控',reception=None),dict(received='仅下行')]:
+            with self.assertRaises(ValueError):
+                check_matrix([dict(n3,**changes)])
+
     def test_p1_review(self):
         records = json.loads((OUT/'compatibility.json').read_text())
         check_matrix(records)

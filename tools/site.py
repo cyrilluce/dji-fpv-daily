@@ -75,14 +75,19 @@ def check_maturity(r, sources):
     impact = issue and issue['impact']
     flown = stage in FLIGHTS
     tested = stage == '地面测试' or flown
-    if (tested != (status in ('实机验证','作者验证','实飞记录','实测异常'))
+    factory_test = (status == '官方支持' and stage == '地面测试'
+                    and r['software'] == '原厂固件' and r['feature'] == '图传')
+    if (tested != (factory_test or status in ('实机验证','作者验证','实飞记录','实测异常'))
             or (flown and status not in ('实飞记录','实测异常'))
             or (status == '实飞记录' and not flown)
             or (status == '实测异常' and impact not in ('影响使用','阻断使用'))
             or ((status == '已移除' or r['release'] == '无对应包') and stage != '证据不足')):
         raise ValueError(f'Conflicting verification: {r}')
-    ran = flown or r.get('received') is True
-    if ('received' in r and (r['received'] is not True or stage != '地面测试')
+    received = r.get('received')
+    downlink_only = received == '仅下行' and r['feature'] == '图传' and impact == '阻断使用'
+    ran = flown or received is True or downlink_only
+    if ('received' in r and ((received is not True and not downlink_only) or stage != '地面测试')
+            or (factory_test and (grade != '地面验证' or received is not True))
             or ('preferred' in r and r['preferred'] is not True)
             or (impact == '阻断使用' and status != '实测异常')
             or (grade == '初步可用' and (not flown or impact in ('影响使用','阻断使用')))
@@ -154,7 +159,7 @@ def check_matrix(data):
         if 'stableProof' in r:
             check_proof(r, sources, data)
         if 'fixSource' in r:
-            fixes = [v for v in data if v.get('source') == r['fixSource'] and all(v.get(k) == r[k] for k in SCHEME)]
+            fixes = [v for v in data if v is not r and v.get('source') == r['fixSource'] and all(v.get(k) == r[k] for k in SCHEME)]
             if (r['status'] != '实测异常' or len(fixes) != 1
                     or fixes[0].get('status') not in ('实机验证','实飞记录','作者验证')
                     or fixes[0].get('maturity') in ('开发中','暂无进展')):
@@ -334,7 +339,7 @@ def matrix_view():
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="grid">交叉表</button><button data-view="list">列表</button></div></div>
 <div class="legend" hidden></div>
 <div id="results">载入数据中…</div>
-<details class="guide"><summary>如何理解历史阶段与实飞表现？</summary>同一方案跨版本看历史，图传、遥控与板型分开核实。稳定可用表示上游明确将该搭配标稳，或正式支持并有充分社区正常实飞佐证。初步可用表示实飞基本可用，验证有限。实验阶段表示曾运行但有明显问题。地面验证表示真机测试成功，未确认实飞。开发中表示有计划、代码或支持声明，缺成功实测。“—”表示暂无进展。带方案名的格子可查限制和原始证据。筛选版本只比较匹配记录，不沿用方案标稳。一次实飞命中筛选会保留同版其他结果，表现未说明不代表无异常。延迟只在相同测法与配置下可比。<a href="../compatibility.json">查看数据 ↗</a></details></section>
+<details class="guide"><summary>如何理解历史阶段与实飞表现？</summary>同一方案跨版本看历史，图传、遥控与板型分开核实。稳定可用表示上游明确将该搭配标稳，或正式支持并有充分社区正常实飞佐证。初步可用表示实飞基本可用，验证有限。实验阶段表示曾运行但有明显问题。地面验证表示真机测试成功，未确认实飞。灰色表示有开发进展或仅有支持声明。原厂只列兼容而无实测时，显示“官方支持 · 未收录实测”。“—”表示暂无进展。带方案名的格子可查限制和原始证据。筛选版本只比较匹配记录，不沿用方案标稳。一次实飞命中筛选会保留同版其他结果，表现未说明不代表无异常。延迟只在相同测法与配置下可比。<a href="../compatibility.json">查看数据 ↗</a></details></section>
 <dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>'''
 
 

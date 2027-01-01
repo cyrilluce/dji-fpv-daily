@@ -87,3 +87,28 @@ test('列表和空结果不生成表格，原始记录保持不变',()=>{
   assert.equal(summarize(m,m.sorted,{list:true}).total,'1 个方案 · 2 / 2 条');
   assert.deepEqual(summarize(m,[]),{total:'0 个方案 · 0 / 2 条',grid:null,rows:[]});
 });
+
+test('同方案地面复测优先展示成功配置，保留旧问题且不覆盖飞行故障',()=>{
+  const source='https://example.org/77';
+  const old={...sample,source,build:'beta2',fixSource:source,issue:{impact:'影响使用'},status:'实测异常'};
+  const fix={...sample,source,build:'PR77',config:'PR77',maturity:'地面验证',received:true};
+  for(const input of [[old,fix],[fix,old]]) {
+    const m=prepareMatrix(input,rules);
+    assert.equal(cell(m).status,'地面验证');
+    assert.deepEqual(cell(m).ids.map(i=>m.data[i].build),['PR77','beta2']);
+    assert.equal(cell(m,m.data.filter(r=>r.build==='beta2')).status,'实验阶段');
+  }
+  for(const other of [{...fix,stability:'修复待复测'},{...fix,mod:'其他插件'},{...fix,source:'其他来源'}])
+    assert.equal(cell(prepareMatrix([old,other],rules)).status,'实验阶段');
+  assert.equal(cell(prepareMatrix([{...old,verification:'个人实飞'},fix],rules)).status,'实验阶段');
+});
+
+test('厂商兼容声明和原厂实测按范围展示',()=>{
+  const stock={...sample,status:'官方支持',verification:'理论支持',maturity:'开发中'};
+  const specs='https://example.org/specs';
+  const measured={...stock,verification:'地面测试',maturity:'地面验证',latency:{source:specs}};
+  const m=prepareMatrix([stock,measured],rules);
+  assert.equal(cell(m,[m.data[0]]).label,'官方支持 · 未收录实测');
+  assert.equal(cell(m).label,'地面验证');
+  assert.equal(summarize(m).rows[0].peak.source,specs);
+});

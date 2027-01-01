@@ -105,11 +105,15 @@ async function check(browser) {
     assert.deepEqual([rows[row],cols[col]],[r.hardware,r.air]);
     if(records.some(i=>data[i].feature!==r.feature))assert(text.includes(r.feature));
     const stages=['稳定可用','初步可用','实验阶段','地面验证','开发中','暂无进展'];
-    const best=stages.find(grade=>records.some(i=>grade===(data[i].stableProof?'稳定可用':data[i].maturity)));
+    const candidates=records.map(i=>data[i]).filter(v=>!v.fixSource||v.verification!=='地面测试'||
+      !records.some(i=>data[i].source===v.fixSource&&data[i].maturity==='地面验证'&&data[i].stability!=='修复待复测'));
+    const best=stages.find(grade=>candidates.some(v=>grade===(v.stableProof?'稳定可用':v.maturity)));
     assert.equal(status,best==='暂无进展'?'':best);
     assert.equal(best,r.stableProof?'稳定可用':r.maturity);
     assert(text.includes(r.software));
     if(r.mod)assert(text.includes(r.mod));
+    if(r.status==='官方支持'&&r.verification==='理论支持')assert(text.includes('官方支持 · 未收录实测'));
+    if(r.received==='仅下行')assert(text.includes('无视频'));
   }
   for (const card of await page.locator('.cross button[data-ids]').all()) {
     const members = (await card.getAttribute('data-ids')).split(',').map(Number);

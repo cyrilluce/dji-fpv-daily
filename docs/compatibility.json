@@ -461,14 +461,14 @@
     "status": "实机验证",
     "versionType": "测试版",
     "verification": "地面测试",
-    "maturity": "实验阶段",
+    "maturity": "地面验证",
     "issue": {
       "impact": "影响使用",
       "text": "关闭自动换频时强干扰下会卡顿。"
     },
     "note": "一副 G3 和两台 Moonlight 相距数米测试，未实飞。另一次 1080p、46 Mbps 干扰测试持续 19 分钟，自动换频 8 次，未断链。另测关闭自动换频时，强干扰下出现卡顿。可与 fpvOS 共装，不能同时启用。0.9.1 是文档版本，未列测试构建。另帖来自同一作者。",
     "source": "https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "stability": "连续运行",
     "latency": {
       "type": "机内计时",
@@ -481,8 +481,8 @@
         "source": "https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/"
       }
     ],
-    "reason": "自动换频时地面接收持续 19 分钟，关闭后强干扰下明显卡顿，未实飞。",
-    "config": "1600",
+    "reason": "开启自动换频后，在 1080p、46 Mbps 的地面干扰测试中换频 8 次，19 分钟未断链。关闭自动换频后强干扰下明显卡顿，未实飞。",
+    "config": "1600·自动换频",
     "received": true
   },
   {
@@ -882,19 +882,22 @@
     "release": "原厂配套",
     "status": "官方支持",
     "versionType": "未知",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "latency": {
       "type": "官方标称",
       "result": "低至 24 ms",
-      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。竞速模式，1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "test": "DJI 规格页所列屏幕刷新过程最低图传延迟。1080p100 竞速 模式，室外空旷无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     },
-    "reason": "DJI 兼容清单确认原厂图传搭配。未收录该组合的实测或明确稳定评价。"
+    "reason": "DJI 在室外空旷无干扰环境测得 1080p100 竞速 模式下的屏幕刷新最低图传延迟，低至 24 ms。仅限原厂图传，未验证第三方遥控或实飞。",
+    "received": true,
+    "config": "1080p100 竞速",
+    "preferred": true
   },
   {
     "hardware": "DJI Goggles N3",
@@ -909,19 +912,22 @@
     "release": "原厂配套",
     "status": "官方支持",
     "versionType": "未知",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "latency": {
       "type": "官方标称",
       "result": "低至 19 ms",
-      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。竞速模式，1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "test": "DJI 规格页所列屏幕刷新过程最低图传延迟。1080p100 竞速 模式，室外空旷无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     },
-    "reason": "DJI 兼容清单确认原厂图传搭配。未收录该组合的实测或明确稳定评价。"
+    "reason": "DJI 在室外空旷无干扰环境测得 1080p100 竞速 模式下的屏幕刷新最低图传延迟，低至 19 ms。仅限原厂图传，未验证第三方遥控或实飞。",
+    "received": true,
+    "config": "1080p100 竞速",
+    "preferred": true
   },
   {
     "hardware": "DJI Goggles 3",
@@ -936,19 +942,22 @@
     "release": "原厂配套",
     "status": "官方支持",
     "versionType": "未知",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "latency": {
       "type": "官方标称",
       "result": "低至 20 ms",
-      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。竞速模式，1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "test": "DJI 规格页所列屏幕刷新过程最低图传延迟。1080p100 竞速 模式，室外空旷无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     },
-    "reason": "DJI 兼容清单确认原厂图传搭配。未收录该组合的实测或明确稳定评价。"
+    "reason": "DJI 在室外空旷无干扰环境测得 1080p100 竞速 模式下的屏幕刷新最低图传延迟，低至 20 ms。仅限原厂图传，未验证第三方遥控或实飞。",
+    "received": true,
+    "config": "1080p100 竞速",
+    "preferred": true
   },
   {
     "hardware": "DJI Goggles 3",
@@ -963,19 +972,22 @@
     "release": "原厂配套",
     "status": "官方支持",
     "versionType": "未知",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 3。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "latency": {
       "type": "官方标称",
       "result": "低至 15 ms",
-      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。竞速模式，1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "test": "DJI 规格页所列屏幕刷新过程最低图传延迟。1080p100 竞速 模式，室外空旷无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     },
-    "reason": "DJI 兼容清单确认原厂图传搭配。未收录该组合的实测或明确稳定评价。"
+    "reason": "DJI 在室外空旷无干扰环境测得 1080p100 竞速 模式下的屏幕刷新最低图传延迟，低至 15 ms。仅限原厂图传，未验证第三方遥控或实飞。",
+    "received": true,
+    "config": "1080p100 竞速",
+    "preferred": true
   },
   {
     "hardware": "DJI Goggles 2",
@@ -990,19 +1002,21 @@
     "release": "原厂配套",
     "status": "官方支持",
     "versionType": "未知",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "latency": {
       "type": "官方标称",
       "result": "低至 35 ms",
-      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "test": "DJI 规格页所列屏幕刷新过程最低图传延迟。1080p100 模式，室外空旷无干扰。Goggles 2 和 Integra 由厂商合列，未提供分机型复测结果。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     },
-    "reason": "DJI 兼容清单确认原厂图传搭配。未收录该组合的实测或明确稳定评价。"
+    "reason": "DJI 在室外空旷无干扰环境测得 1080p100 模式下的屏幕刷新最低图传延迟，低至 35 ms。Goggles 2 和 Integra 由厂商合列，未提供分机型复测结果。仅限原厂图传，未验证第三方遥控或实飞。",
+    "received": true,
+    "config": "1080p100 · 合列"
   },
   {
     "hardware": "DJI Goggles 2",
@@ -1017,19 +1031,21 @@
     "release": "原厂配套",
     "status": "官方支持",
     "versionType": "未知",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "latency": {
       "type": "官方标称",
       "result": "低至 30 ms",
-      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "test": "DJI 规格页所列屏幕刷新过程最低图传延迟。1080p100 模式，室外空旷无干扰。Goggles 2 和 Integra 由厂商合列，未提供分机型复测结果。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     },
-    "reason": "DJI 兼容清单确认原厂图传搭配。未收录该组合的实测或明确稳定评价。"
+    "reason": "DJI 在室外空旷无干扰环境测得 1080p100 模式下的屏幕刷新最低图传延迟，低至 30 ms。Goggles 2 和 Integra 由厂商合列，未提供分机型复测结果。仅限原厂图传，未验证第三方遥控或实飞。",
+    "received": true,
+    "config": "1080p100 · 合列"
   },
   {
     "hardware": "DJI Goggles Integra",
@@ -1044,19 +1060,21 @@
     "release": "原厂配套",
     "status": "官方支持",
     "versionType": "未知",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "latency": {
       "type": "官方标称",
       "result": "低至 35 ms",
-      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "test": "DJI 规格页所列屏幕刷新过程最低图传延迟。1080p100 模式，室外空旷无干扰。Goggles 2 和 Integra 由厂商合列，未提供分机型复测结果。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     },
-    "reason": "DJI 兼容清单确认原厂图传搭配。未收录该组合的实测或明确稳定评价。"
+    "reason": "DJI 在室外空旷无干扰环境测得 1080p100 模式下的屏幕刷新最低图传延迟，低至 35 ms。Goggles 2 和 Integra 由厂商合列，未提供分机型复测结果。仅限原厂图传，未验证第三方遥控或实飞。",
+    "received": true,
+    "config": "1080p100 · 合列"
   },
   {
     "hardware": "DJI Goggles Integra",
@@ -1071,19 +1089,21 @@
     "release": "原厂配套",
     "status": "官方支持",
     "versionType": "未知",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
     "note": "DJI 列出的 O4 系列组合。搭配 FPV 遥控器 2。",
     "source": "https://www.dji.com/o4-air-unit/faq",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "latency": {
       "type": "官方标称",
       "result": "低至 30 ms",
-      "test": "DJI 规格页列出的屏幕刷新过程最低图传延迟。1080p100，室外开阔无干扰。未给样本数、平均值或最差值，不能代表日常实飞。",
+      "test": "DJI 规格页所列屏幕刷新过程最低图传延迟。1080p100 模式，室外空旷无干扰。Goggles 2 和 Integra 由厂商合列，未提供分机型复测结果。未给样本数、平均值或最差值，不能代表日常实飞。",
       "source": "https://www.dji.com/o4-air-unit/specs"
     },
-    "reason": "DJI 兼容清单确认原厂图传搭配。未收录该组合的实测或明确稳定评价。"
+    "reason": "DJI 在室外空旷无干扰环境测得 1080p100 模式下的屏幕刷新最低图传延迟，低至 30 ms。Goggles 2 和 Integra 由厂商合列，未提供分机型复测结果。仅限原厂图传，未验证第三方遥控或实飞。",
+    "received": true,
+    "config": "1080p100 · 合列"
   },
   {
     "hardware": "DJI Goggles 3",
@@ -1163,13 +1183,15 @@
     "release": "原厂配套",
     "status": "官方支持",
     "versionType": "未知",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
     "note": "DJI FAQ 列出的机型。原厂视频接收兼容性与第三方遥控支持分开核对。",
     "source": "https://www.dji.com/goggles-n3/faq",
-    "checked": "2026-12-31",
-    "reason": "DJI 兼容清单确认原厂图传搭配。未收录该组合的实测或明确稳定评价。"
+    "checked": "2027-01-01",
+    "reason": "DJI 在 25 ℃ 下连接 Avata 2 测试 N3 续航。屏幕亮度 6、图传 1080p100、头追关闭。满电且不向外设供电时，眼镜续航可达 2.7 小时。此为地面连接证据，不能当作实飞时长或遥控验证。",
+    "received": true,
+    "config": "1080p100"
   },
   {
     "hardware": "DJI Goggles N3",
@@ -1382,26 +1404,27 @@
     "mod": null,
     "build": "0.3.0",
     "air": "5.8G 模拟",
-    "airFirmware": "未注明",
+    "airFirmware": "PAL",
     "feature": "图传",
     "reception": "网卡接收",
     "release": "发布包",
-    "status": "项目支持",
+    "status": "实机验证",
     "versionType": "正式版",
-    "verification": "理论支持",
-    "maturity": "开发中",
+    "verification": "地面测试",
+    "maturity": "地面验证",
     "issue": null,
-    "note": "Android 应用支持模拟图传。按网卡硬件版本核对芯片。",
+    "note": "另有手机实时录像测试最长 17 分钟，不能据此推算 PAL 接收时长。3.5 分钟实飞用的是 Quest 3S，不计入手机。通用 USB ID 的其他网卡仍未测。",
     "source": "https://github.com/gilankpam/kepyur",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "reports": [
       {
-        "title": "对应发布页",
+        "title": "0.3.0 手机地面测试与 Quest 3S 实飞分别记录",
         "source": "https://github.com/gilankpam/kepyur/releases/tag/v0.3.0"
       }
     ],
-    "reason": "已实现安卓模拟接收，缺这款网卡搭配的实测。 原文暂未复核，沿用此前记录。",
-    "config": "0.3.0"
+    "reason": "项目列出三款已测 RTL8812BU 系列网卡。0.3.0 说明明确用手机在地面接收 PAL，未注明此次网卡的具体型号。",
+    "config": "Android·0.3.0",
+    "received": true
   },
   {
     "hardware": "RTL8812BU",
@@ -1496,18 +1519,17 @@
     "status": "实机验证",
     "versionType": "开发版",
     "verification": "地面测试",
-    "maturity": "实验阶段",
+    "maturity": "地面验证",
     "issue": {
       "impact": "影响使用",
       "text": "Android 14 平板近距离测试曾持续褪色、偏色。"
     },
     "note": "EDUP AX3000 在旧分支出图。PR 已关闭未合并，主项目支持另查。",
     "source": "https://github.com/Auburn/fpvDROID/pull/204",
-    "checked": "2026-12-31",
-    "reason": "旧分支实机出图，平板近距离测试仍持续褪色、偏色。",
-    "config": "PR204",
-    "received": true,
-    "preferred": true
+    "checked": "2027-01-01",
+    "reason": "EDUP AX3000 在 Linux 笔记本上收到 NTSC 实时画面。另测 Android 14 平板时曾持续偏色。结论限旧分支的 Linux 环境。",
+    "config": "Linux·PR204",
+    "received": true
   },
   {
     "hardware": "USB 网卡（未分型）",
@@ -1603,10 +1625,11 @@
     "issue": null,
     "note": "Windows 项目表列出 MT7921AU 的 PAL 彩色真机画面，NTSC 仅见生成信号测试。未注明具体构建。",
     "source": "https://github.com/m8n6/SkyTune-FPV",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "reason": "实机收到 PAL 彩色画面，NTSC 只有模拟测试。",
-    "config": "Windows",
-    "received": true
+    "config": "Windows·PAL",
+    "received": true,
+    "preferred": true
   },
   {
     "hardware": "MT7921AU",
@@ -1654,7 +1677,8 @@
     "source": "https://betafpv.com/products/matrix-1s-brushless-flight-controller-aio-p1-hd-vtx",
     "checked": "2026-12-31",
     "reason": "厂家列出原厂配套，缺逐组合实测或标稳依据。 原文暂未复核，沿用此前记录。",
-    "config": "2.1.3"
+    "config": "2.1.3 · 天空端 2.1.2",
+    "preferred": true
   },
   {
     "hardware": "P1 HD VRX 标准版",
@@ -1676,7 +1700,8 @@
     "source": "https://betafpv.com/products/matrix-1s-brushless-flight-controller-aio-p1-hd-vtx",
     "checked": "2026-12-31",
     "reason": "厂家列出原厂配套，缺逐组合实测或标稳依据。 原文暂未复核，沿用此前记录。",
-    "config": "2.1.3"
+    "config": "2.1.3 · 天空端 2.1.2",
+    "preferred": true
   },
   {
     "hardware": "P1 HD VRX Nano",
@@ -1698,29 +1723,7 @@
     "source": "https://betafpv.com/products/matrix-1s-brushless-flight-controller-aio-p1-hd-vtx",
     "checked": "2026-12-31",
     "reason": "厂家列出原厂配套，缺逐组合实测或标稳依据。 原文暂未复核，沿用此前记录。",
-    "config": "2.1.3"
-  },
-  {
-    "hardware": "BETAFPV VR04 HD",
-    "software": "fpvOS",
-    "firmware": "2026.12.beta1",
-    "mod": null,
-    "build": null,
-    "air": "P1 AIO",
-    "airFirmware": "fpvOS",
-    "feature": "图传",
-    "reception": "眼镜直收",
-    "release": "测试版",
-    "status": "项目支持",
-    "versionType": "测试版",
-    "verification": "理论支持",
-    "maturity": "开发中",
-    "issue": null,
-    "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
-    "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
-    "checked": "2026-12-31",
-    "reason": "两端在项目适配清单中，跨品牌互通声明未逐对验证。",
-    "config": "2026.12.beta1",
+    "config": "2.1.3 · 天空端 2.1.2",
     "preferred": true
   },
   {
@@ -1729,6 +1732,28 @@
     "firmware": "2026.12.beta1",
     "mod": null,
     "build": null,
+    "air": "P1 AIO",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "测试版",
+    "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "开发中",
+    "issue": null,
+    "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
+    "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
+    "checked": "2026-12-31",
+    "reason": "两端在项目适配清单中，跨品牌互通声明未逐对验证。",
+    "config": "2026.12.beta1"
+  },
+  {
+    "hardware": "BETAFPV VR04 HD",
+    "software": "fpvOS",
+    "firmware": "2026.12.beta1",
+    "mod": null,
+    "build": null,
     "air": "P1 Air",
     "airFirmware": "fpvOS",
     "feature": "图传",
@@ -1897,29 +1922,6 @@
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31",
     "reason": "两端在项目适配清单中，跨品牌互通声明未逐对验证。",
-    "config": "2026.12.beta1",
-    "preferred": true
-  },
-  {
-    "hardware": "P1 HD VRX 标准版",
-    "software": "fpvOS",
-    "firmware": "2026.12.beta1",
-    "mod": null,
-    "build": null,
-    "air": "P1 Air",
-    "airFirmware": "fpvOS",
-    "feature": "图传",
-    "reception": "独立接收器",
-    "release": "测试版",
-    "status": "项目支持",
-    "versionType": "测试版",
-    "verification": "理论支持",
-    "maturity": "开发中",
-    "issue": null,
-    "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
-    "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
-    "checked": "2026-12-31",
-    "reason": "两端在项目适配清单中，跨品牌互通声明未逐对验证。",
     "config": "2026.12.beta1"
   },
   {
@@ -1928,7 +1930,7 @@
     "firmware": "2026.12.beta1",
     "mod": null,
     "build": null,
-    "air": "Ascent Lite",
+    "air": "P1 Air",
     "airFirmware": "fpvOS",
     "feature": "图传",
     "reception": "独立接收器",
@@ -1950,6 +1952,28 @@
     "firmware": "2026.12.beta1",
     "mod": null,
     "build": null,
+    "air": "Ascent Lite",
+    "airFirmware": "fpvOS",
+    "feature": "图传",
+    "reception": "独立接收器",
+    "release": "测试版",
+    "status": "项目支持",
+    "versionType": "测试版",
+    "verification": "理论支持",
+    "maturity": "开发中",
+    "issue": null,
+    "note": "依据 fpvOS 的跨品牌设备表，双方均须运行 fpvOS。没有逐组合实飞保证。",
+    "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
+    "checked": "2026-12-31",
+    "reason": "两端在项目适配清单中，跨品牌互通声明未逐对验证。",
+    "config": "2026.12.beta1"
+  },
+  {
+    "hardware": "P1 HD VRX 标准版",
+    "software": "fpvOS",
+    "firmware": "2026.12.beta1",
+    "mod": null,
+    "build": null,
     "air": "Ascent Lite+",
     "airFirmware": "fpvOS",
     "feature": "图传",
@@ -1986,8 +2010,7 @@
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
     "checked": "2026-12-31",
     "reason": "两端在项目适配清单中，跨品牌互通声明未逐对验证。",
-    "config": "2026.12.beta1",
-    "preferred": true
+    "config": "2026.12.beta1"
   },
   {
     "hardware": "P1 HD VRX Nano",
@@ -2333,13 +2356,13 @@
     "status": "待验证",
     "versionType": "测试版",
     "verification": "证据不足",
-    "maturity": "暂无进展",
+    "maturity": "开发中",
     "issue": null,
     "note": "Draco 为实验移植，未列入通用功能表。只见 B07 配 Ascent Lite+ 的移植测试，不能确认本组合的 beta1 下载包。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
-    "checked": "2026-12-31",
-    "reason": "Draco 为实验移植，未列入通用表。仅另有 B07 配 Ascent Lite+ 测试，版本未明。",
-    "config": "2026.12.beta1"
+    "checked": "2027-01-01",
+    "reason": "Draco 已有共用接收程序的实验移植，未列入通用功能表。本包缺针对这组设备的成功验证。B07 移植实测只覆盖 Ascent Lite+，构建号待核。",
+    "config": "Draco 移植"
   },
   {
     "hardware": "HGLRC Draco VRX",
@@ -2355,13 +2378,13 @@
     "status": "待验证",
     "versionType": "测试版",
     "verification": "证据不足",
-    "maturity": "暂无进展",
+    "maturity": "开发中",
     "issue": null,
     "note": "Draco 为实验移植，未列入通用功能表。只见 B07 配 Ascent Lite+ 的移植测试，不能确认本组合的 beta1 下载包。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
-    "checked": "2026-12-31",
-    "reason": "Draco 为实验移植，未列入通用表。仅另有 B07 配 Ascent Lite+ 测试，版本未明。",
-    "config": "2026.12.beta1"
+    "checked": "2027-01-01",
+    "reason": "Draco 已有共用接收程序的实验移植，未列入通用功能表。本包缺针对这组设备的成功验证。B07 移植实测只覆盖 Ascent Lite+，构建号待核。",
+    "config": "Draco 移植"
   },
   {
     "hardware": "HGLRC Draco VRX",
@@ -2377,13 +2400,13 @@
     "status": "待验证",
     "versionType": "测试版",
     "verification": "证据不足",
-    "maturity": "暂无进展",
+    "maturity": "开发中",
     "issue": null,
     "note": "Draco 为实验移植，未列入通用功能表。只见 B07 配 Ascent Lite+ 的移植测试，不能确认本组合的 beta1 下载包。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
-    "checked": "2026-12-31",
-    "reason": "Draco 为实验移植，未列入通用表。仅另有 B07 配 Ascent Lite+ 测试，版本未明。",
-    "config": "2026.12.beta1"
+    "checked": "2027-01-01",
+    "reason": "Draco 已有共用接收程序的实验移植，未列入通用功能表。本包缺针对这组设备的成功验证。B07 移植实测只覆盖 Ascent Lite+，构建号待核。",
+    "config": "Draco 移植"
   },
   {
     "hardware": "HGLRC Draco VRX",
@@ -2399,13 +2422,13 @@
     "status": "待验证",
     "versionType": "测试版",
     "verification": "证据不足",
-    "maturity": "暂无进展",
+    "maturity": "开发中",
     "issue": null,
     "note": "Draco 为实验移植，未列入通用功能表。只见 B07 配 Ascent Lite+ 的移植测试，不能确认本组合的 beta1 下载包。",
     "source": "https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/HARDWARE.md",
-    "checked": "2026-12-31",
-    "reason": "Draco 为实验移植，未列入通用表。仅另有 B07 配 Ascent Lite+ 测试，版本未明。",
-    "config": "2026.12.beta1"
+    "checked": "2027-01-01",
+    "reason": "Draco 已有共用接收程序的实验移植，未列入通用功能表。本包缺针对这组设备的成功验证。B07 移植实测只覆盖 Ascent Lite+，构建号待核。",
+    "config": "Draco 移植"
   },
   {
     "hardware": "Ascent VRX Pro",
@@ -2967,17 +2990,18 @@
     "status": "实测异常",
     "versionType": "自编译版",
     "verification": "地面测试",
-    "maturity": "开发中",
+    "maturity": "实验阶段",
     "issue": {
       "impact": "阻断使用",
       "text": "无法配对，无视频。"
     },
     "note": "一位用户报告下行信号满格，但配对未完成且无视频。未核实新包是否复现，不外推到 Ascent GT Pro。Nexus X5 板号 4722，直接登录也无视频。",
     "source": "https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "softwareVersion": "0.5.0-dev-225afd6",
-    "reason": "有连接尝试及下行信号，但配对失败、没有视频。",
-    "config": "eeca131"
+    "reason": "Nexus X5 板号 4722，fpvOS 2026.12.beta2。下行收到 6602 / 6602 个信号突发，天空端未接受上行。无法配对，直接登录也无视频。只证实部分链路运行。",
+    "config": "1600·eeca131",
+    "received": "仅下行"
   },
   {
     "hardware": "DJI Goggles 3",
@@ -3429,8 +3453,8 @@
     "source": "https://github.com/gehee/fpvOS/pull/77",
     "checked": "2027-01-01",
     "highlight": "近期实测",
-    "reason": "Nano 自编译分支地面出图，切换制式和重启后均无竖条，板型未知。",
-    "config": "PR77",
+    "reason": "Nano 的 1080p60 HDMI 屏切换到 720p60 及重启后均无竖条。旧 beta2 的竖条仍记在原版本。仅限 PR #77 自编译分支，P1 板型未确认。",
+    "config": "PR77·自编译",
     "received": true
   },
   {
@@ -3457,7 +3481,8 @@
     "checked": "2027-01-01",
     "reason": "已有画面，但出现黑色竖条，临时模块与后续分支另计。",
     "config": "2026.12.beta2",
-    "received": true
+    "received": true,
+    "fixSource": "https://github.com/gehee/fpvOS/pull/77"
   },
   {
     "hardware": "DJI Goggles 3",

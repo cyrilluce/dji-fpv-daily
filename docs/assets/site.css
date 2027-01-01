@@ -119,6 +119,7 @@ td small,th small{font-size:12px;margin-top:3px;display:block;font-weight:400}
 .flight{border-left:2px solid var(--control);padding-left:8px;overflow-wrap:anywhere}
 .flight .btn{padding:2px 6px;min-height:28px;font-size:12px}
 .list td:nth-child(5){min-width:154px;max-width:19em}
+.list .badge{white-space:normal;text-align:left}.list .badge:before{flex:none}
 .cross button{width:100%;padding:6px 11px;border-radius:7px;white-space:nowrap;font-size:13px;font-weight:600}
 .cross button span,.cross button b{display:block;line-height:1.55}
 .cross button span{font-size:12px;font-weight:500}

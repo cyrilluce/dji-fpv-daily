@@ -40,13 +40,14 @@ function prepareRecord(raw,id) {
   r.flightLines=r.flights.map(f=>f.scope+'｜'+f.performance);
   r.verdict=r.status==='已移除'?'已移除':r.release==='无对应包'?'无对应包':
     r.status==='实测异常'?r.issue.impact:r.verification;
+  r.stageLabel=r.status==='官方支持'&&r.verification==='理论支持'?'官方支持 · 未收录实测':r.maturity;
   r.issueText=r.issue ? r.issue.impact+' · '+r.issue.text : '未收录';
   r.timingText=r.latency ? r.timing+' · '+r.latency.result : '延迟未收录';
   r.featureLabel=[r.feature,r.reception].filter(Boolean).join(' · ');
   r.schemeName=r.software+(r.mod==='无 MOD'?'':' · '+r.mod);
   r.variantName=[r.highlight,r.buildLabel].filter(Boolean).join(' ');
   r.search=[r.hardware,aliases[r.hardware],r.platform,r.firmware,r.mod,r.build,r.air,r.airFirmware,r.note,
-    r.reason,r.config,r.stableProof?.basis,r.maturity,r.versionType,r.verification,r.issueText,...r.performance,...r.flights.flatMap(f=>[f.pilot,f.scope,f.detail]),r.status,r.feature,r.reception,r.release,r.stability,r.timingText,r.latency?.test,r.highlight,
+    r.reason,r.config,r.stableProof?.basis,r.stageLabel,r.versionType,r.verification,r.issueText,...r.performance,...r.flights.flatMap(f=>[f.pilot,f.scope,f.detail]),r.status,r.feature,r.reception,r.release,r.stability,r.timingText,r.latency?.test,r.highlight,
     ...(r.reports||[]).map(x=>x.title)].join(' ');
   return r;
 }
@@ -74,7 +75,7 @@ export function prepareMatrix(records,rules={}) {
     axes.air.indexOf(a.air)-axes.air.indexOf(b.air)||
     features.indexOf(a.feature)-features.indexOf(b.feature));
   const checked=data.map(r=>r.checked).sort().pop();
-  const legend=grades.map(status=>({name:status,status}));
+  const legend=grades.map(status=>({name:status==='开发中'?'开发中 / 仅声明支持':status,status}));
   legend.push({name:'— 暂无进展',status:null});
   return {data,axes,sorted,checked,checkedText:'最近核对　'+checked,legend,rules};
 }
@@ -85,8 +86,9 @@ function assess(r,versionScope,grades) {
   const status=proof?'稳定可用':r.maturity;
   const name=[r.schemeName,proof?proof.config:r.config].filter(Boolean).join(' ');
   const rank=status==='暂无进展'?grades.length:grades.indexOf(status);
+  const source=r.status==='官方支持'&&r.latency?.source?r.latency.source:r.source;
   return {id:r.id,key:r.key,name,status,rank,reason:proof?proof.reason:r.reason,
-    proof,source:r.source,preferred:!!r.preferred,identity:r.identity};
+    label:proof?status:r.stageLabel,proof,source,preferred:!!r.preferred,identity:r.identity};
 }
 
 function bestFirst(a,b) {
@@ -102,7 +104,7 @@ function cellSummary(records) {
     (b.id===b.peak.id)-(a.id===a.peak.id) || detailOrder(a,b));
   const feature=sorted[0].feature;
   const label=[(feature==='遥控'||sorted.some(r=>r.feature!==feature))&&feature,
-    best.status==='暂无进展'?'—':best.status,
+    best.status==='暂无进展'?'—':best.label,sorted[0].received==='仅下行'&&'无视频',
     (sorted[0].status==='已移除'||sorted[0].release==='无对应包')&&sorted[0].verdict,tied>1&&'并列 '+tied].filter(Boolean).join(' · ');
   return {ids:sorted.map(r=>r.id),name:best.name,label,status:best.status==='暂无进展'?null:best.status};
 }
@@ -113,6 +115,10 @@ export function summarize(matrix,records=matrix.sorted,{filtered=false,list=fals
   const groups=new Map();
   const allowed=new Set(records);
   for(const r of records) {
+    // Only a matching, successful ground retest can supersede a ground fault here.
+    // Keep the fault in the dialog and when its own version is selected.
+    if(r.fixSource && r.verification==='地面测试' && records.some(v=>
+      v.key===r.key && v.source===r.fixSource && v.received===true && v.maturity==='地面验证' && v.stability!=='修复待复测'))continue;
     const partial=r.stableProof && data.some(v=>v.key===r.key && !allowed.has(v) &&
       (v.firmware===r.firmware || r.stableProof.basis==='正式支持与社区实飞'));
     const candidate=assess(r,versionScope||partial,rules.grades);
