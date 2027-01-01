@@ -111,16 +111,24 @@ td small,th small{font-size:12px;margin-top:3px;display:block;font-weight:400}
 [data-status="稳定可用"]{background:var(--confirmed-bg);color:var(--confirmed)}
 [data-status="初步可用"]{background:var(--initial-bg);color:var(--initial)}
 [data-status="实验阶段"]{background:var(--experimental-bg);color:var(--experimental)}
-[data-status="无法正常使用"]{background:var(--issue-bg);color:var(--issue)}
-[data-status="待验证"]{background:var(--declared-bg);color:var(--declared)}
+[data-status="地面验证"]{background:var(--ground-bg);color:var(--ground)}
+[data-status="开发中"]{background:var(--declared-bg);color:var(--declared)}
 .legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 24px 10px;color:var(--sub);font-size:13px}
 .cross :is(th,td){text-align:center}
 .cross td{padding:5px 7px;border-right:1px solid var(--line);color:var(--faint)}
 .flight{border-left:2px solid var(--control);padding-left:8px;overflow-wrap:anywhere}
 .flight .btn{padding:2px 6px;min-height:28px;font-size:12px}
 .list td:nth-child(5){min-width:154px;max-width:19em}
-.cross button{width:100%;padding:9px 12px;border-radius:7px;white-space:nowrap;font-size:13px;font-weight:600}
-.cross button[data-status=""]{background:var(--muted);color:var(--sub)}
+.cross button{width:100%;padding:6px 11px;border-radius:7px;white-space:nowrap;font-size:13px;font-weight:600}
+.cross button span,.cross button b{display:block;line-height:1.55}
+.cross button span{font-size:12px;font-weight:500}
+.cross button b{margin-top:1px}
+.peak{padding:16px;margin:16px 0 10px;border-radius:12px;background:var(--muted);overflow-wrap:anywhere}
+.peak small{display:block;margin-top:5px}
+.peak p{margin:8px 0}
+.peak .actions{margin-top:10px}
+.peak .btn{min-height:32px;padding:6px 9px}
+[data-status="暂无进展"],.cross button[data-status=""]{background:var(--muted);color:var(--sub)}
 .cross button:hover,.cross button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .cross th:first-child{width:156px;min-width:156px;position:sticky;left:0;z-index:1;text-align:left;border-right:1px solid var(--line)}
 .cross thead th:first-child{z-index:3}
@@ -204,7 +212,7 @@ h1{font-size:27px}h2{font-size:19px}h3{font-size:16px}
 .list td:nth-child(2):before,.list td:nth-child(3):before{content:"软件平台";font-size:11px;color:var(--sub)}
 .list td:nth-child(3):before{content:"MOD"}
 .list td:nth-child(6){grid-column:span 2;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.list td:nth-child(7){grid-column:span 2}.list td:last-child{display:none}
-.cross th:first-child{width:106px;min-width:106px;overflow-wrap:anywhere;white-space:normal}.cross th{font-size:12px;padding:9px 8px}.cross button{padding:9px;font-size:12px}
+.cross th:first-child{width:106px;min-width:106px;overflow-wrap:anywhere;white-space:normal}.cross th{font-size:12px;padding:9px 8px}.cross button{padding:6px 8px;font-size:12px}.cross button span{font-size:11px}
 .fields details:nth-child(4n) .choices{right:auto}
 dialog{padding:18px}dialog dl{grid-template-columns:84px minmax(0,1fr)}
 .long,.archive{padding:17px;font-size:15px}.long .actions{gap:9px}.long h1{font-size:23px}.long h2{font-size:21px}.long h3{font-size:17px}

@@ -9,7 +9,7 @@ class MatrixTest(unittest.TestCase):
     row = dict(hardware='G3', software='Platform', mod='Analog', air='5.8G', feature='图传', reception='眼镜直收',
                firmware='1', softwareVersion='2', build='3', airFirmware='NTSC',
                release='发布包', status='实机验证', checked='2026-12-31',
-               versionType='正式版', verification='地面测试', maturity='待验证', issue=None,
+               versionType='正式版', verification='地面测试', maturity='地面验证', issue=None, received=True,reason='真机图传正常',
                note='真机测试记录', source='https://example.org/bench')
 
     def test_version_identity(self):
@@ -34,7 +34,8 @@ class MatrixTest(unittest.TestCase):
 
     def test_fix_must_be_tested_in_same_scheme(self):
         failure = dict(self.row, build='2', status='实测异常', source='https://example.org/issue',
-                       maturity='无法正常使用', issue=dict(impact='阻断使用', text='冻结'), fixSource=self.row['source'])
+                       maturity='开发中', issue=dict(impact='阻断使用', text='冻结'), fixSource=self.row['source'])
+        del failure['received']
         check_matrix([failure, self.row])
         with self.assertRaisesRegex(ValueError, 'fixSource'):
             check_matrix([failure, self.row, dict(self.row, build='4')])
@@ -50,36 +51,49 @@ class MatrixTest(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 check_matrix([dict(self.row, **change)])
 
-    def test_stable_needs_independent_flights_and_release_evidence(self):
-        a, b = 'https://example.org/alice', 'https://example.org/bob'
-        def flight(pilot, url):
-            return dict(pilot=pilot, source=url, scope='连续多日复飞', detail='连续运行及弱信号恢复均正常',
-                        performance='本次未见异常', basis='实测数据')
-        alice, bob = flight('Alice', a), flight('Bob', b)
-        proof = dict(sameSetup=a, repeated=b, continuous=a, recovery=b)
-        stable = dict(self.row, status='实飞记录', stability='实飞稳定', verification='长期实飞',
-                      maturity='稳定可用', flights=[alice,bob], source=a,
-                      reports=[dict(title='Bob 实飞', source=b)], stableProof=proof)
-        check_matrix([stable])
-        for change in [dict(versionType=t) for t in ('开发版','自编译版','测试版','未知')] + [
-                dict(air='P1（未分型）'), dict(firmware='未注明'), dict(softwareVersion='0.5.0-dev'),
-                dict(build=None), dict(build='2026.12.beta1'), dict(airFirmware='fpvOS'), dict(verification='个人实飞'),
-                dict(issue=dict(impact='影响使用', text='卡顿')), dict(flights=[alice]),
-                dict(flights=[alice,dict(bob,pilot='alice ',scope='另一次')]), dict(flights=[alice,dict(bob,source=a)]),
-                dict(flights=[alice,dict(bob,performance='有明显问题')]),
-                dict(stableProof=dict(proof, recovery='https://other.org')),
-                *(dict(stableProof={k:v for k,v in proof.items() if k != field}) for field in proof)]:
+    def test_scheme_endorsement_is_separate_from_versions(self):
+        proof = dict(basis='上游标稳', source=self.row['source'], reason='固件 1 的组合明确标稳',
+                     config='固件 1', community=[])
+        endorsed = dict(self.row, stableProof=proof)
+        check_matrix([endorsed])
+        for change in [dict(maturity='稳定可用'), dict(air='P1（未分型）'),
+                       dict(stableProof=dict(proof, basis='正式支持与社区实飞')),
+                       dict(stableProof=dict(proof, source='https://example.org/unknown')),
+                       dict(stableProof=dict(proof, basis='版本名叫 stable'))]:
             with self.subTest(change=change), self.assertRaises(ValueError):
-                check_matrix([dict(stable, **change)])
+                check_matrix([dict(endorsed, **change)])
+        url='https://example.org/flight'
+        proof.update(basis='正式支持与社区实飞',community=[url])
+        row = dict(self.row,source=url,build='4',status='实飞记录',verification='个人实飞',
+                   maturity='初步可用',flights=[dict(pilot='A',source=url,scope='户外',detail='实飞反馈良好',
+                       performance='本次未见异常',basis='作者明确反馈')])
+        del row['received']
+        with self.assertRaisesRegex(ValueError,'community'):
+            check_matrix([endorsed,row])
+        other='https://example.org/other'
+        proof['community'].append(other)
+        repeat=dict(row,source=other,build='5',flights=[dict(row['flights'][0],source=other)])
+        with self.assertRaisesRegex(ValueError,'community'):
+            check_matrix([endorsed,row,repeat])
+        repeat['flights'][0]['pilot']='B'
+        check_matrix([endorsed,row,repeat])
+        for change in [dict(feature='遥控',reception=None),dict(air='另一个板型'),dict(software='其他软件'),
+                       dict(reception='独立接收器'), dict(flights=[dict(row['flights'][0],performance='表现未说明')])]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                check_matrix([endorsed,repeat,dict(row,**change)])
 
-    def test_no_inferred_flight_or_blocker(self):
-        for change in [dict(maturity='初步可用'), dict(maturity='无法正常使用'), dict(verification='个人实飞'),
-                       dict(status='实测异常', maturity='无法正常使用'), dict(versionType='开发版'),
-                       dict(issue=dict(impact='阻断使用', text='断图')), dict(verification='理论支持'),
-                       dict(status='实飞记录', verification='多方实飞', maturity='初步可用'),
-                       dict(status='实飞记录', verification='个人实飞', versionType='开发版', maturity='初步可用')]:
+    def test_no_inferred_ground_success(self):
+        check_matrix([dict(self.row, versionType='开发版')])
+        for change in [dict(maturity='初步可用'), dict(maturity='实验阶段'), dict(verification='个人实飞'),
+                       dict(status='实测异常',issue=dict(impact='阻断使用',text='入口无响应')),
+                       dict(received=False), dict(verification='理论支持'), dict(reason='')]:
             with self.subTest(change=change), self.assertRaises(ValueError):
                 check_matrix([dict(self.row, **change)])
+        row=dict(self.row)
+        del row['received']
+        with self.assertRaises(ValueError):
+            check_matrix([row])
+        check_matrix([dict(row,status='实测异常',maturity='开发中',issue=dict(impact='阻断使用',text='未出图'))])
 
     def test_flight_scope_performance_and_sources(self):
         normal = dict(pilot='A', scope='第 1 次', source=self.row['source'], detail='NTSC 四天线两分钟正常',
@@ -88,6 +102,7 @@ class MatrixTest(unittest.TestCase):
                         performance='有明显问题')
         row = dict(self.row, verification='个人实飞', status='实飞记录', maturity='实验阶段',
                    issue=dict(impact='影响使用',text='重连高延迟'), flights=[normal,incident])
+        del row['received']
         check_matrix([row])
         check_matrix([dict(row, flights=[dict(incident, performance='表现未说明')], issue=None, maturity='初步可用')])
         for change in [dict(flights=[]),dict(issue=None),dict(maturity='初步可用',issue=None),dict(verification='多方实飞'),
@@ -105,12 +120,12 @@ class MatrixTest(unittest.TestCase):
             analog = [r for r in records if r['hardware']==hardware and r['mod']=='Analog FPV']
             package, = [r for r in analog if r['build']=='0.11.0' and r['versionType']=='正式版']
             branch, = [r for r in analog if r['build']=='PR #93']
-            self.assertEqual((package['verification'], package['maturity']),('理论支持','待验证'))
-            self.assertEqual((branch['verification'], branch['maturity']),('地面测试','实验阶段'))
+            self.assertEqual((package['verification'], package['maturity']),('理论支持','开发中'))
+            self.assertEqual((branch['verification'], branch['maturity']),('地面测试','地面验证'))
         versions = {r.get('softwareVersion'):r['maturity'] for r in records
                     if r['hardware']=='DJI Goggles N3' and r['mod']=='Analog FPV' and r['build']=='0.10.0'}
-        self.assertEqual(versions[None],'待验证')
-        self.assertEqual(versions['0.5.0-dev-b824d5ee'],'无法正常使用')
+        self.assertEqual(versions[None],'开发中')
+        self.assertEqual(versions['0.5.0-dev-b824d5ee'],'开发中')
 
     def test_p1_review(self):
         records = json.loads((OUT/'compatibility.json').read_text())
@@ -129,7 +144,7 @@ class MatrixTest(unittest.TestCase):
             self.assertIn(peak,row['flights'][-1]['detail'])
         beta = {r['air']:r for r in n3 if r['build']=='0.2.0-beta.1'}
         for board in ('P1 AIO','P1（未分型）'):
-            self.assertEqual(beta[board]['maturity'],'待验证')
+            self.assertIn(beta[board]['maturity'],('开发中','暂无进展'))
             self.assertNotIn('latency',beta[board])
         self.assertTrue(any(r['build']=='PR #25' and r['air']=='P1（未分型）'
                             and r['verification']=='地面测试' for r in n3))

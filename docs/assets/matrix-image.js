@@ -6,18 +6,18 @@ export function matrixPng(grid,{color,palette,fontFamily},source) {
   const heading=font(14,600), normal=font(13);
   const measure=(s,f=normal)=>{ctx.font=f;return Math.ceil(ctx.measureText(s).width)};
   const widths=grid.columns.map(()=>120);
-  const pad=22, top=105, footer=54, rowHeight=44;
+  const pad=22, top=105, footer=54, rowHeight=59;
   const header={ink:color('sub'),bg:color('muted')};
   const empty={name:'—',ink:color('faint'),bg:color('surface')};
 
   const rows=[grid.columns.map(name=>({name,...header})),
     ...grid.rows.map(({hardware,cells})=>[{name:hardware,...header},...cells])];
   for(const row of rows)row.forEach((cell,col)=>{
-    if(cell)widths[col]=Math.max(widths[col],measure(cell.name,heading)+30);
+    if(cell)widths[col]=Math.max(widths[col],measure(cell.name,heading)+22,measure(cell.label||"",heading)+22);
   });
   const legend=grid.legend.map(({name,status})=>({name,ink:color('sub'),bg:'transparent',...palette[status]}));
   const total=(grid.filtered?'已筛选 · ':'')+grid.total;
-  const note='每格优先显示正式版，逐版证据见在线矩阵。';
+  const note='筛选范围内的历史最高阶段，具体版本请查实测记录。';
   const legendWidth=legend.reduce((sum,el)=>sum+measure(el.name)+26,0);
   const minWidth=Math.max(measure(note)+measure(source)+48,legendWidth+measure(total)+28);
   const contentWidth=widths.reduce((a,b)=>a+b);
@@ -43,7 +43,7 @@ export function matrixPng(grid,{color,palette,fontFamily},source) {
   }
   rect(0,0,w+1,h+1,color('surface'));
   rect(pad,21,5,24,color('accent'));
-  text('FPV 日报 · 兼容矩阵',pad+16,34,color('ink'),font(23,700));
+  text('兼容矩阵 · 历史最高阶段',pad+16,34,color('ink'),font(23,700));
   text(grid.checkedText,w-pad,34,color('sub'),heading,'right');
   text(total,w-pad,76,color('sub'),normal,'right');
   let x=pad, y=top;
@@ -58,9 +58,11 @@ export function matrixPng(grid,{color,palette,fontFamily},source) {
     x=pad;
     row.forEach((cell,col)=>{
       const width=widths[col];
-      const {name,ink,bg}=cell?.status?{...cell,...palette[cell.status]}:cell||empty;
+      const {name,label,ink,bg}=cell?.status?{...cell,...palette[cell.status]}:cell||empty;
       rect(x,y,width-1,rowHeight-1,bg||color('muted'));
-      text(name,x+width/2,y+rowHeight/2,ink||color('sub'),heading,'center');
+      const center=x+width/2, mid=y+rowHeight/2;
+      if(label)text(name,center,mid-10,ink||color('sub'),normal,'center');
+      text(label||name,center,mid+(label?10:0),ink||color('sub'),heading,'center');
       x+=width;
     });
     y+=rowHeight;

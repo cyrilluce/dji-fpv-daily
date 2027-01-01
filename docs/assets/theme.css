@@ -24,8 +24,8 @@
   --declared-bg: #e6ebf1;
   --experimental: #87360a;
   --experimental-bg: #ffdfbd;
-  --issue: #a92c20;
-  --issue-bg: #ffdfda;
+  --ground: #15538e;
+  --ground-bg: #dceefe;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -54,7 +54,7 @@
     --declared-bg: #334554;
     --experimental: #ffc68e;
     --experimental-bg: #61371b;
-    --issue: #ffb3a7;
-    --issue-bg: #56292b;
+    --ground: #aad7ff;
+    --ground-bg: #193955;
   }
 }

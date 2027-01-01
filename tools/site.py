@@ -26,7 +26,7 @@ HIGHLIGHTS = ('最新发布','近期实测','插件稳定版','修复版','同�
 STAGES = {'实机验证': ('连续运行','修复待复测'),
           '实飞记录': ('短飞验证','独立试飞','多方试飞','实飞稳定')}
 TIMINGS = ('端到端','首像素','相对差值','机内计时','局部耗时','官方标称')
-MATURITY = ('稳定可用','初步可用','实验阶段','无法正常使用','待验证')
+MATURITY = ('稳定可用','初步可用','实验阶段','地面验证','开发中')
 VERSION_TYPES = ('正式版','测试版','开发版','自编译版','未知')
 FLIGHTS = ('个人实飞','多方实飞','长期实飞')
 VERIFICATION = ('证据不足','理论支持','地面测试',*FLIGHTS)
@@ -56,9 +56,8 @@ def check_flights(r, sources):
         if key in scopes:
             raise ValueError(f'Duplicate flight scope: {f}')
         scopes.add(key)
-        if r['maturity'] != '稳定可用' or f['performance'] != '表现未说明':
-            pilots.add(pilot)
-            urls.add(f['source'])
+        pilots.add(pilot)
+        urls.add(f['source'])
     multiple = stage == '多方实飞' or r.get('stability') in ('多方试飞','实飞稳定')
     if (stage == '个人实飞' and len(pilots) != 1) or (multiple and min(len(pilots), len(urls)) < 2):
         raise ValueError(f'Check independent pilots and sources: {r}')
@@ -67,7 +66,7 @@ def check_flights(r, sources):
 def check_maturity(r, sources):
     grade, kind, stage = r['maturity'], r['versionType'], r['verification']
     status, issue = r['status'], r['issue']
-    if grade not in MATURITY or kind not in VERSION_TYPES or stage not in VERIFICATION:
+    if grade not in (*MATURITY,'暂无进展') or kind not in VERSION_TYPES or stage not in VERIFICATION:
         raise ValueError(f'Invalid maturity, version type or verification: {r}')
     if issue is not None and (not isinstance(issue, dict) or set(issue) != {'impact','text'}
             or issue['impact'] not in ('使用限制','风险提示','影响使用','阻断使用')
@@ -82,31 +81,37 @@ def check_maturity(r, sources):
             or (status == '实测异常' and impact not in ('影响使用','阻断使用'))
             or ((status == '已移除' or r['release'] == '无对应包') and stage != '证据不足')):
         raise ValueError(f'Conflicting verification: {r}')
-    if ((not tested and grade != '待验证')
-            or (grade == '无法正常使用') != (impact == '阻断使用')
+    ran = flown or r.get('received') is True
+    if ('received' in r and (r['received'] is not True or stage != '地面测试')
+            or ('preferred' in r and r['preferred'] is not True)
             or (impact == '阻断使用' and status != '实测异常')
-            or (impact == '影响使用' and grade != '实验阶段')
-            or (grade == '待验证' and (flown or (tested and kind in ('开发版','自编译版'))))
-            or (grade in ('初步可用','稳定可用') and (not flown or kind in ('开发版','自编译版')))):
+            or (grade == '初步可用' and (not flown or impact in ('影响使用','阻断使用')))
+            or (grade == '实验阶段' and (not ran or impact not in ('影响使用','阻断使用')))
+            or (grade == '地面验证' and (not ran or flown or status == '实测异常'))
+            or (grade in ('开发中','暂无进展') and ran)
+            or grade == '稳定可用'):
         raise ValueError(f'Conflicting maturity: {r}')
-
     check_flights(r, sources)
-    stable = grade == '稳定可用'
-    if stable != (r.get('stability') == '实飞稳定') or stable != ('stableProof' in r):
-        raise ValueError(f'Conflicting stable flight claim: {r}')
-    if stable:
-        proof = r['stableProof']
-        exact = [r['hardware'], r['firmware'], r['air'], r['airFirmware']]
-        if r['mod']:
-            exact.extend([r.get('softwareVersion'), r['build']])
-        elif r['build'] is not None:
-            exact.append(r['build'])
-        unconfirmed = r'未分型|未注明|未知|按机型匹配|早期构建|^原厂固件$|^fpvOS$|开发|自编译|本地构建|系列|\b(?:pr\b|dev|beta|alpha)'
-        if (kind != '正式版' or stage != '长期实飞'
-                or any(not v or re.search(unconfirmed, v, re.I) for v in exact)
-                or not isinstance(proof, dict) or set(proof) != {'sameSetup','repeated','continuous','recovery'}
-                or any(not isinstance(url, str) or url not in sources for url in proof.values())):
-            raise ValueError(f'Stable flight needs exact hardware, release and evidence: {r}')
+
+
+def check_proof(r, sources, data):
+    proof = r['stableProof']
+    if (not isinstance(proof, dict) or set(proof) != {'basis','reason','source','config','community'}
+            or not all(isinstance(proof[k],str) and proof[k].strip() for k in proof if k != 'community')
+            or proof['basis'] not in ('上游标稳','正式支持与社区实飞')
+            or proof['source'] not in sources or '未分型' in r['air']+r['hardware']
+            or not isinstance(proof['community'],list)
+            or not all(isinstance(url,str) for url in proof['community'])):
+        raise ValueError(f'Invalid scheme endorsement: {proof}')
+    urls = set(proof['community'])
+    flights = [f for v in data if all(v.get(k)==r[k] for k in SCHEME)
+               for f in v.get('flights',[]) if f['source'] in urls]
+    normal = [f for f in flights if f['performance'] in ('本次未见异常','有轻微问题')]
+    if (len(urls) != len(proof['community']) or urls != {f['source'] for f in flights}
+            or (proof['basis'] == '正式支持与社区实飞' and
+                (len({f['pilot'].strip().casefold() for f in normal}) <= 1
+                 or len({f['source'] for f in normal}) <= 1))):
+        raise ValueError(f'Check community evidence in this scheme: {proof}')
 
 
 def check_source(url):
@@ -130,15 +135,15 @@ def check_reports(r):
 
 
 def check_matrix(data):
-    keys = set(SCHEME + VERSION) | {'release','status','note','source','checked','verification','maturity','issue'}
+    keys = set(SCHEME + VERSION) | {'release','status','note','source','checked','verification','maturity','issue','reason'}
     keys.remove('softwareVersion')
-    optional = {'stability','latency','softwareVersion','reports','highlight','fixSource','flights','stableProof'}
+    optional = {'stability','latency','softwareVersion','reports','highlight','fixSource','flights','stableProof','config','preferred','received'}
     marked = set()
     seen = set()
     for r in data:
         if set(r) - optional != keys:
             raise ValueError(f'Invalid fields: {r}')
-        for k in (keys - {'issue'}) | (r.keys() & {'softwareVersion','highlight','fixSource'}):
+        for k in (keys - {'issue'}) | (r.keys() & {'softwareVersion','highlight','fixSource','config'}):
             if k in ('mod', 'build', 'reception') and r[k] is None:
                 continue
             if not isinstance(r[k],str) or not r[k].strip():
@@ -146,11 +151,13 @@ def check_matrix(data):
         check_source(r['source'])
         sources = check_reports(r)
         scheme = tuple(r[k] for k in SCHEME)
+        if 'stableProof' in r:
+            check_proof(r, sources, data)
         if 'fixSource' in r:
             fixes = [v for v in data if v.get('source') == r['fixSource'] and all(v.get(k) == r[k] for k in SCHEME)]
             if (r['status'] != '实测异常' or len(fixes) != 1
                     or fixes[0].get('status') not in ('实机验证','实飞记录','作者验证')
-                    or fixes[0].get('maturity') == '无法正常使用'):
+                    or fixes[0].get('maturity') in ('开发中','暂无进展')):
                 raise ValueError(f'Expected one tested fixSource in the same scheme: {r}')
         if 'highlight' in r:
             slot = (scheme, r['highlight'])
@@ -313,12 +320,12 @@ def front(day, count):
 
 def matrix_view():
     fields={'hardware':'硬件平台','firmware':'固件 / 环境','reception':'接收方式','software':'软件平台','mod':'MOD','air':'天空端','build':'构建 / 版本',
-            'maturity':'使用成熟度','versionType':'版本类型','verification':'验证程度','performance':'实飞表现','status':'原始状态','stability':'测试细节','timing':'延迟口径'}
+            'maturity':'方案最高阶段','versionType':'版本类型','verification':'验证程度','performance':'实飞表现','status':'原始状态','stability':'测试细节','timing':'延迟口径'}
     features=''.join(f'<button data-feature="{name}">{name or "全部"}</button>' for name in ('', *RECEPTIONS))
     filters=''.join(f'<details name="filters" data-field="{k}"><summary>{title}<span>全部</span></summary>'
                     f'<div class="choices" role="group" aria-label="{title}"></div></details>' for k,title in fields.items())
     return f'''<section class="intro"><div class="stamp"><i></i><span id="checked">兼容性记录</span></div>
-<h1>兼容矩阵</h1><p>查图传和遥控的使用成熟度，切换列表可逐条比较。</p></section>
+<h1>兼容矩阵</h1><p>看各搭配的历史最高阶段。新包未测或后来遇到故障，保留过去的成果。</p></section>
 <section id="matrix" class="paper" data-performances="{" ".join(PERFORMANCES)} 暂无实飞" data-grades="{" ".join(MATURITY)}" data-verification="{" ".join(VERIFICATION)}" data-types="{" ".join(VERSION_TYPES)}" data-scheme="{" ".join(SCHEME)}" data-highlights="{" ".join(HIGHLIGHTS)}" data-timings="{" ".join(TIMINGS)}" data-receptions="{" ".join(RECEPTIONS['图传'])}"><form id="filters"><div class="tools"><input type="search" name="q" aria-label="关键词" placeholder="搜索型号、固件或关键词，如 N3、0900、P1 AIO">
 <button type="reset" class="text">重置筛选</button><button type="button" class="btn" id="share">复制筛选链接</button>
 <button type="button" class="btn primary" id="copy-matrix" hidden>复制矩阵图</button></div>
@@ -327,7 +334,7 @@ def matrix_view():
 <span id="total" aria-live="polite"></span><div class="group"><button data-view="grid">交叉表</button><button data-view="list">列表</button></div></div>
 <div class="legend" hidden></div>
 <div id="results">载入数据中…</div>
-<details class="guide"><summary>如何理解颜色和实飞表现？</summary>图传和遥控分别验证。按实飞表现筛选时，任一次匹配就保留该版本的全部结果。“表现未说明”表示飞过，但缺少整体评价。稳定可用要求同一硬件组合与正式版经多方反复实飞、连续运行和弱信号恢复验证，且无明显遗留问题。初步可用表示已有实飞、验证有限。实验阶段包括开发构建试验或明显影响使用的问题。无法正常使用表示实测遇到阻断故障。待验证表示依据不足，可能仅有支持声明或地面测试。灰色中的“已移除”表示功能已撤下，“无对应包”表示没有匹配包。延迟仅在相同测法与配置下可比。“—”表示暂无记录。<a href="../compatibility.json">查看数据 ↗</a></details></section>
+<details class="guide"><summary>如何理解历史阶段与实飞表现？</summary>同一方案跨版本看历史，图传、遥控与板型分开核实。稳定可用表示上游明确将该搭配标稳，或正式支持并有充分社区正常实飞佐证。初步可用表示实飞基本可用，验证有限。实验阶段表示曾运行但有明显问题。地面验证表示真机测试成功，未确认实飞。开发中表示有计划、代码或支持声明，缺成功实测。“—”表示暂无进展。带方案名的格子可查限制和原始证据。筛选版本只比较匹配记录，不沿用方案标稳。一次实飞命中筛选会保留同版其他结果，表现未说明不代表无异常。延迟只在相同测法与配置下可比。<a href="../compatibility.json">查看数据 ↗</a></details></section>
 <dialog id="evidence"><form method="dialog"><button aria-label="关闭">×</button></form><div id="record"></div></dialog>'''
 
 
@@ -366,7 +373,7 @@ def build(check):
     def page(path,title,active,content,desc):
         files[path+'index.html']=shell(path,title,active,content,desc)
     page('', 'DJI 眼镜与开放 FPV', '今日速览',front(day,len(days)),read(day)[3][0])
-    page('matrix/','兼容矩阵','兼容矩阵',matrix_view(),'眼镜与接收器 × 软件平台 × MOD × 天空端，按机型查使用成熟度、版本、已知问题与原始证据。')
+    page('matrix/','兼容矩阵','兼容矩阵',matrix_view(),'眼镜与接收器 × 软件平台 × MOD × 天空端，按机型查历史最高阶段、版本、已知问题与原始证据。')
     summary=ROOT/'summary.md'
     page('summary/','阶段总结','阶段总结','<article class="paper long">'+markdown(summary,summary.read_text(),'../')+'</article>','按用途了解当前能用的设备组合、实测范围和限制。')
     archive='<section class="intro"><h1>日报归档</h1><p>按日期回看速览、详报和当期原始记录。</p></section><section class="paper archive"><input id="search" type="search" placeholder="搜索日期、标题或速览" aria-label="搜索归档">'
