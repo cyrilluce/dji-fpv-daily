@@ -1,17 +1,19 @@
 # DJI 眼镜与开放 FPV 进展总结
 
-更新至 2027-01-01 21:02（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2027-01-01/README.md)
+全渠道截至 2027-01-01 21:02，Reddit 补查至 22:15，22:30 补录（北京时间）　·　[最新速览](README.md)　·　[全部日报](daily/README.md)　·　[本期证据](daily/2027-01-01/README.md)
 
 ## 按用途选择接收方案
 
 | 想做什么 | 哪些组合已有证据 | 还缺什么 |
 |---|---|---|
 | 用 N3 飞模拟或练模拟器 | [0900 与 1500 都有模拟包](https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0)。[PC Display](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/17) 和 [Screencast](https://github.com/tinkerglass-org/tinkerglass-mod-screencast/pull/13) 对应 1500 | [0900 开发版有启动失败报告](https://github.com/tinkerglass-org/tinkerglass/issues/398)，1500 需留意 [PC Display 遮挡飞机画面](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/19)和[低功率下更早破图的反馈](https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/108) |
-| 用 P1 地面端收模拟 | [P1 HD VRX Nano 与 VR04 HD](https://github.com/gehee/kestrel-gnd/pull/64) 相关改动已合入 next，内置直收 NTSC，分别连续 20 和 5 分钟 | [Nano 无风台架达 77 ℃](https://github.com/gehee/fpvOS/pull/81)，未测 PAL 和实飞，不能外推至标准版和 Pro |
+| 用 fpvOS 收模拟 | [P1 HD VRX Nano 与 VR04 HD](https://github.com/gehee/kestrel-gnd/pull/64) 相关改动已合入 next，内置直收 NTSC，分别连续 20 和 5 分钟 | [Nano 无风台架达 77 ℃](https://github.com/gehee/fpvOS/pull/81)，未测 PAL 和实飞，不能外推至标准版和 Pro |
+| 用 PandoraOS 收模拟 | [普通版 VR04 HD 已实飞](https://www.reddit.com/r/fpv/comments/1yyaf4m/first_analog_flights_with_pandoraos_on_the/)，[P1 HD VRX Nano 有首飞报告](https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/)，[标准版 P1](https://www.reddit.com/r/fpv/comments/1yxly5t/two_firsts_in_one_day_as_far_as_we_know_analog/)和 [Ascent Goggles](https://www.reddit.com/r/fpv/comments/1yxr009/analog_video_on_the_caddx_ascent_goggles_without/)有地测 | VR04 HD 测试版约 30 fps，延迟偏高，明暗转换时画质较差，未公开下载。[截止后 21:49 确认 Pro 未上机](https://www.reddit.com/r/fpv/comments/1yyaf4m/comment/19v06wmu2a79f/)。Nano 首飞表现未说明 |
+| 用 Ascent VRX Pro 收 HDZero | [PandoraOS 台架](https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/)平均 38 fps，最高 43 fps | 未公开下载或实飞。720p100 数字链路的延迟不适用于此项 |
 | 用 DJI 眼镜收 HDZero | [OpenOFDM 0.2.4](https://github.com/OpenOFDM/openofdm/releases/tag/v0.2.4) 有 G3 1600 和 N3 0900 实验包 | 未见 N3 1500 对应包。丢图重锁和长时间使用仍需复测 |
 | 用 DJI 眼镜收 fpvOS | [0.2.0 Beta 1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1) 已提供 N3 0900 和 G3 1600 包。[G3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/blob/3a71f4c5/README.md) 早期有短飞，[N3 + P1](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/25) 有真机测试，[N3 + P1 AIO](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499) 有作者本人实飞记录 | 两个下载包待复测，N3 的本地构建仍有重连延迟尖峰，缺独立复测。[G3 配 Nexus X5](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26) 有黑屏反馈。[单路发射的功率实飞](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/51)不能证明原配置恢复 |
 | 用 G3 收 Walksnail | [open-avatar + Moonlight](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md) 近距离测试最长 19 分钟 | 需要独立实飞与其他天空端复现 |
-| 用 N3 内置接收器收 OpenIPC | [早期版本](https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md)在台架收到 WFB-ng 画面，短测有掉帧 | [0.4.22](https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.22) 仅供 0900 静止台架测试，禁止飞行。出图两秒后可能覆盖旧找飞机视频，请先备份。发布前版模拟断流回放、切回 DJI 成功，成包和发射端断电待验 |
+| 用 N3 内置接收器收 OpenIPC | [早期版本](https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md)在台架收到 WFB-ng 画面，短测有掉帧。[另有稳定收图报告](https://www.reddit.com/r/fpv/comments/1yynrl3/opensource_experiment_openipc_video_on_dji/)，构建不详 | [0.4.22](https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.22) 仅供 0900 静止台架测试，禁止飞行。出图两秒后可能覆盖旧找飞机视频，请先备份。发布前版模拟断流回放、切回 DJI 成功，成包和发射端断电待验 |
 | 用 Quest 2 收模拟 | [fpvDROID XR](https://github.com/Auburn/fpvDROID/pull/248) 有 NTSC、40 MS/s、120 Hz 实飞记录 | 网卡型号、时长和实际表现未明，未测 Quest 3、3S、PAL 或 HDZero |
 | 用网卡替代专用接收器 | [RTL8812BU + fpvDROID](https://github.com/Auburn/fpvDROID) 有模拟与 HDZero 发布版 | [网卡直收 fpvOS](https://github.com/Auburn/fpvDROID/pull/220) 仍处提案阶段，未证实具体 AIO |
 | 复用老眼镜 | [FPV Goggles V2](https://github.com/neonlightzz/tinkerv2) 单机已收模拟。另一款眼镜 Goggles 2 有 [HaloOS 实飞记录](https://halo.racecopter.io/analog.html) | Goggles 2 的 [TinkerGlass 移植 #382](https://github.com/tinkerglass-org/tinkerglass/pull/382) 初版同步率为 0%，后续修订待复测。另有[电脑辅助方案](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/109)连续接收 NTSC 20 分钟，未实飞 |
@@ -20,6 +22,8 @@
 **N3 0900 开发版。** [Analog 0.10.0 清装后仍无法启动](https://github.com/tinkerglass-org/tinkerglass/issues/398)，同机使用旧版 [e409c304 可启动](https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8265758472)。[另一台 N3](https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/107) 配 e3f042a0 也遇到启动失败，移入为 1500 调整路径的改动后暂时能启动。另有 [fpvOS 点击无响应](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38)，本地修改仅验证了部分启动路径。两种插件的故障是否同因尚未确定。fpvOS 的启动路径和[双固件适配](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/37)已合入，0900 原环境仍待复测。
 
 **N3 1500 配 fpvOS。** [开发版地面测试](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/46)在 40 MHz、11.7 Mbps 下接收 2,875 帧，切回 O4 成功。天空端未注明，不能归入 P1 AIO。Beta 1 不含这次适配，录卡待测。另有 [N3 1500 配 Ascent Lite+ 的本地版本实飞](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/54)，20 MHz 比较了前后半段丢失率，[40 MHz 补飞](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/54#issuecomment-8280044763)约 69 秒。画面表现未说明，不能归给公开包。
+
+**N3 模拟延迟。** [慢动作对照](https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uz3f5eywajk/)报告 EV800D 为 11.2 ms、N3 为 27.6 ms，N3 在约 23–38 ms 间波动。插件、样本和测量端点不明，不用于版本排名。
 
 **N3 模拟图传的历史实飞。** [0900 早期构建](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md)有 10 MHz 连续接收 23 分钟和 20 MHz 数分钟的实飞记录。12 月 20 日其他飞手的反馈由项目转述。[白天和夜间的两段录像分析](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/40)与 [12 月 23 日双镜同场三次短飞](https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49)分开看，后者与[测试文档](https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.10.0/FOLLOW.md#in-flight)为同组。N3 的历史阶段为初步可用，不能据此判断 0.10.0 或 0.11.0 下载包的表现。
 
@@ -45,6 +49,8 @@
 | G3 · open-avatar + Moonlight | [项目的真机测试记录](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md)最长 19 分钟未断链，未实飞 | 另一次 17 分钟测试中，1080p60 机内计时约 32 ms，最慢 77 ms，待外部拍摄核实 |
 | Ascent VRX Pro + Lite+ · fpvOS 2026.10.beta4 | [用光电二极管测量端到端延迟](https://github.com/gehee/fpvOS/blob/2026.12.beta1/docs/LATENCY.md)，每档约 100 次 | 默认 864p120 端到端中位 29.8 ms。分屏模式的 24.6 ms 只看上半屏，下半屏再晚 8–10 ms |
 | 网卡 + fpvDROID · Pixel 9a | [#240](https://github.com/Auburn/fpvDROID/pull/240) 短测没有断图，提案尚未合入。另有[部分手机 USB 冻结提醒](https://github.com/Auburn/fpvDROID/blob/v1.4.0/README.md) | 8 行分条从采样到绘制中位 2.2 ms、最差 14.6 ms。另一个[本地构建](https://github.com/Auburn/fpvDROID/pull/249)用摄像头拍屏，NTSC、关闭垂直同步，约 60% 亮度下 8 行三轮中位数为 18.5–19.0 ms，默认 32 行为 20.5–21.3 ms。部分读数异常偏低，不比较最小值。[全亮度排除误检后](https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8276634092)为 12.3 和 13.5 ms，曝光条件不同，不跨轮比较提速 |
+
+**电脑收模拟。** [fpvDROID 配 TP-Link AC1300](https://www.reddit.com/r/fpv/comments/1yyhqij/fpv_droid_on_computer_kept_a_steady_analog_feed/)在地下室能辨认室外画面，偶有破图和冻结。另有[电脑配 T3U Plus 的实飞报告](https://www.reddit.com/r/fpv/comments/1yxgxvo/fpv_droid_is_really_good/)，不能把两组记录当作同一套配置。
 
 **手机收模拟的端到端实测。** [Oscar Liang 12 月 19 日评测](https://oscarliang.com/analog-android-phone-fpvdroid/)用 Archer T3U Plus 配一加 7 Pro 实飞。90 Hz 显示时为 12–20 ms，60 Hz 为 16–28 ms，未注明应用版号。不能将结果直接套用到 Pixel 9a 或 fpvDROID 1.4.0。
 

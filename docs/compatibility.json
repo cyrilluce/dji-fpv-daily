@@ -3938,7 +3938,7 @@
     "note": "N3 0900（29024）内置接收器，WFB-ng，默认 20 MHz，40 MHz 为实验功能。已过自动检查，未确认目录上架，冷启动、恢复与切回 DJI 待真机验证。",
     "source": "https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.20",
     "checked": "2027-01-01",
-    "reason": "独立测试包尚未上机，旧版出图不代表此包可用。",
+    "reason": "独立包通过自动检查，未确认台架使用这一构建。",
     "config": "0900·0.4.20",
     "reports": [
       {
@@ -3948,6 +3948,10 @@
       {
         "title": "旧版与当前包的验证区别",
         "source": "https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md"
+      },
+      {
+        "title": "0.4.20 自动检查与未标构建的台架说明",
+        "source": "https://www.reddit.com/r/fpv/comments/1yynrl3/opensource_experiment_openipc_video_on_dji/"
       }
     ]
   },
@@ -4644,5 +4648,332 @@
         "source": "https://github.com/gehee/kestrel-gnd/pull/38"
       }
     ]
+  },
+  {
+    "hardware": "BETAFPV VR04 HD",
+    "software": "PandoraOS",
+    "firmware": "未公开模拟测试版",
+    "mod": null,
+    "build": null,
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC · R8",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "测试版未公开",
+    "status": "实测异常",
+    "versionType": "测试版",
+    "verification": "个人实飞",
+    "maturity": "实验阶段",
+    "issue": {
+      "impact": "影响使用",
+      "text": "约 30 fps，飞手觉得延迟偏高，从明处飞入暗处画质较差。未测端到端延迟。"
+    },
+    "note": "12 月 31 日项目方还列为待测。1 月 1 日 02:14 作者转述单人单机实飞，第二次测试切换后约 5 秒出图。单天线接收，风扇开启时芯片峰值约 55 ℃。不支持模拟录像，PAL 和距离未测。2.1 仅为计划。截止后 21:49 作者确认 Pro 连数字模式也未上机。",
+    "source": "https://www.reddit.com/r/fpv/comments/1yyaf4m/first_analog_flights_with_pandoraos_on_the/",
+    "checked": "2027-01-01",
+    "reason": "普通版有实际飞行，延迟偏高，明暗转换画质差。不能代表 fpvOS、Pro 或后续发布版。",
+    "config": "模拟测试版",
+    "highlight": "近期实测",
+    "reports": [
+      {
+        "title": "12 月 31 日仍待测试",
+        "source": "https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/"
+      },
+      {
+        "title": "截止后确认普通版与 Pro 的差别",
+        "source": "https://www.reddit.com/r/fpv/comments/1yyaf4m/comment/19v06wmu2a79f/"
+      }
+    ],
+    "flights": [
+      {
+        "pilot": "PandoraOS 项目转述的 VR04 HD 测试者",
+        "scope": "1 月 1 日报告 · 一架 NTSC 小飞机，R8，航次未拆分",
+        "detail": "约 30 fps，延迟感明显，明转暗画质较差。第二次测试约 5 秒出图是切换等待时间。",
+        "performance": "有明显问题",
+        "source": "https://www.reddit.com/r/fpv/comments/1yyaf4m/first_analog_flights_with_pandoraos_on_the/"
+      }
+    ]
+  },
+  {
+    "hardware": "P1 HD VRX Nano",
+    "software": "PandoraOS",
+    "firmware": "未注明",
+    "mod": null,
+    "build": null,
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "独立接收器",
+    "release": "模拟已公开 · 首飞版号未知",
+    "status": "实飞记录",
+    "versionType": "未知",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": {
+      "impact": "使用限制",
+      "text": "项目仍将模拟接收列为实验功能，远处可能丢图。首飞是否遇到问题不明。"
+    },
+    "note": "作者称一名测试者完成模拟首飞，未列飞行版本、制式、距离、时长或画面表现。另有 PAL 接收确认，不能据此判定首飞制式。",
+    "source": "https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/",
+    "checked": "2027-01-01",
+    "reason": "项目转述已用内置模拟接收完成飞行，只确认基本功能，尚无独立复测或稳定性结论。",
+    "highlight": "近期实测",
+    "flights": [
+      {
+        "pilot": "PandoraOS 项目转述的 Nano 测试者",
+        "scope": "12 月 31 日汇总所述模拟首飞",
+        "detail": "作者确认完成飞行，未说明画面表现、飞行距离及持续时间。",
+        "performance": "表现未说明",
+        "source": "https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/"
+      }
+    ]
+  },
+  {
+    "hardware": "P1 HD VRX 标准版",
+    "software": "PandoraOS",
+    "firmware": "未注明",
+    "mod": null,
+    "build": null,
+    "air": "5.8G 模拟",
+    "airFirmware": "R1 · 25 mW",
+    "feature": "图传",
+    "reception": "独立接收器",
+    "release": "已公开 · 测试版号未知",
+    "status": "实机验证",
+    "versionType": "未知",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "25 mW、R1 下有轻微撕裂。"
+    },
+    "note": "12 月 31 日作者转述地面接收，有模拟噪点和轻微撕裂。帖内模拟视频仅为示意。项目汇总另确认标准版 NTSC，未说明这次制式。",
+    "source": "https://www.reddit.com/r/fpv/comments/1yxly5t/two_firsts_in_one_day_as_far_as_we_know_analog/",
+    "checked": "2027-01-01",
+    "reason": "标准版内置接收器已出图，未核实飞。Nano 的首飞另记。",
+    "config": "R1·25 mW",
+    "reports": [
+      {
+        "title": "标准版制式与 Nano 首飞分开记录",
+        "source": "https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/"
+      }
+    ],
+    "received": true
+  },
+  {
+    "hardware": "Caddx Ascent Goggles",
+    "software": "PandoraOS",
+    "firmware": "早期模拟测试版",
+    "mod": null,
+    "build": null,
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC · E2",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "测试版未公开",
+    "status": "实机验证",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "不能录模拟视频，PAL 可能卡顿。"
+    },
+    "note": "一名测试者近距收到彩色画面和 Betaflight OSD，内置接收，每秒约 30 帧。未实飞，距离、延迟和 PAL 待测。与数字观赛测试分开。",
+    "source": "https://www.reddit.com/r/fpv/comments/1yxr009/analog_video_on_the_caddx_ascent_goggles_without/",
+    "checked": "2027-01-01",
+    "reason": "一台眼镜近距台架出图，未验证飞行或距离。",
+    "config": "NTSC·E2",
+    "reports": [
+      {
+        "title": "同一测试与画面帧率",
+        "source": "https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/"
+      }
+    ],
+    "received": true
+  },
+  {
+    "hardware": "Ascent VRX Pro",
+    "software": "PandoraOS",
+    "firmware": "未注明",
+    "mod": null,
+    "build": null,
+    "air": "5.8G 模拟",
+    "airFirmware": "NTSC",
+    "feature": "图传",
+    "reception": "独立接收器",
+    "release": "模拟已公开 · 实测版号未知",
+    "status": "实机验证",
+    "versionType": "未知",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "模拟接收仍属实验功能，延迟未测。"
+    },
+    "note": "项目方确认该机型能接收 NTSC。作者还报告用 Goku HM600 出图，未说明该次制式、距离或飞行情况。",
+    "source": "https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/",
+    "checked": "2027-01-01",
+    "reason": "有内置模拟接收记录，仅按地面验证处理。",
+    "received": true
+  },
+  {
+    "hardware": "Ascent VRX Pro",
+    "software": "PandoraOS",
+    "firmware": "未公开测试构建",
+    "mod": null,
+    "build": null,
+    "air": "HDZero",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "独立接收器",
+    "release": "测试版未公开",
+    "status": "实机验证",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "尚未达到每秒 60 帧目标，仅限台架。"
+    },
+    "note": "开发者在台架上平均测到 38 fps，最高 43 fps。尚未公开下载或实飞。720p100 数字链路的 26 ms 中位数不是 HDZero 延迟。",
+    "source": "https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/",
+    "checked": "2027-01-01",
+    "reason": "有台架帧率数据，未验证实飞。",
+    "config": "测试版",
+    "reports": [
+      {
+        "title": "另一个数字链路的延迟口径",
+        "source": "https://www.reddit.com/r/hackg3/comments/1yy21w0/comment/19uy90yyj1pc2/"
+      }
+    ],
+    "received": true
+  },
+  {
+    "hardware": "DJI Goggles N3",
+    "software": "TinkerGlass",
+    "firmware": "未注明",
+    "mod": "OpenIPC",
+    "build": "未注明",
+    "air": "OpenIPC",
+    "airFirmware": "WFB-ng",
+    "feature": "图传",
+    "reception": "眼镜直收",
+    "release": "Alpha 台架",
+    "status": "实机验证",
+    "versionType": "测试版",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "禁止飞行，需断开飞机，切回 DJI 可能要重启。测试 0.4.22 前先备份找飞机视频。"
+    },
+    "note": "1 月 1 日 14:21 作者称 N3 多次在静止台架上稳定出图，内置接收，硬件解码 1080p HEVC。所用构建未列明。0.4.20 通过自动检查，不能据此确认 0.4.20 或 0.4.22 下载包的实测结果。",
+    "source": "https://www.reddit.com/r/fpv/comments/1yynrl3/opensource_experiment_openipc_video_on_dji/",
+    "checked": "2027-01-01",
+    "reason": "同源转帖不重复计算，未实飞。",
+    "reports": [
+      {
+        "title": "同一报告的转帖",
+        "source": "https://www.reddit.com/r/hackg3/comments/1yystoh/opensource_experiment_openipc_video_on_dji/"
+      }
+    ],
+    "received": true
+  },
+  {
+    "hardware": "USB 网卡（未分型）",
+    "software": "fpvDROID",
+    "firmware": "电脑 · TP-Link AC1300",
+    "mod": null,
+    "build": "未注明",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "网卡接收",
+    "release": "实测版本未注明",
+    "status": "实机验证",
+    "versionType": "未知",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": {
+      "impact": "使用限制",
+      "text": "偶有破图和冻结，室外有杂波。"
+    },
+    "note": "地下室电脑使用原装 TP-Link AC1300，室外仍能辨认房屋和周围环境。用户补充 iFlight Blitz 1.6 W，另用 Air65 到车库即开始破图。未说明网卡芯片、距离或延迟数据。",
+    "source": "https://www.reddit.com/r/fpv/comments/1yyhqij/fpv_droid_on_computer_kept_a_steady_analog_feed/",
+    "checked": "2027-01-01",
+    "reason": "实际收到画面，没有明确飞行记录。不能据 AC1300 名称确定芯片。",
+    "config": "电脑·AC1300",
+    "reports": [
+      {
+        "title": "发射端与 Air65 的表现",
+        "source": "https://www.reddit.com/r/fpv/comments/1yyhqij/comment/19uzabyy4mla9/"
+      }
+    ],
+    "received": true
+  },
+  {
+    "hardware": "USB 网卡（未分型）",
+    "software": "fpvDROID",
+    "firmware": "电脑 · Archer T3U Plus",
+    "mod": null,
+    "build": "未注明",
+    "air": "5.8G 模拟",
+    "airFirmware": "未注明",
+    "feature": "图传",
+    "reception": "网卡接收",
+    "release": "社区实飞 · 版号未注明",
+    "status": "实飞记录",
+    "versionType": "未知",
+    "verification": "个人实飞",
+    "maturity": "初步可用",
+    "issue": null,
+    "note": "12 月 31 日用户报告电脑看屏实飞，1 月 1 日补充 TP-Link Archer T3U Plus 为原装天线。未核网卡芯片、应用版本或飞行时长。",
+    "source": "https://www.reddit.com/r/fpv/comments/1yxgxvo/fpv_droid_is_really_good/",
+    "checked": "2027-01-01",
+    "reason": "有直接使用电脑画面飞行的自述，验证有限。其他电脑接收报告不合计。",
+    "config": "电脑·T3U Plus",
+    "reports": [
+      {
+        "title": "电脑与发射端配置",
+        "source": "https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19ux3niiokz6r/"
+      },
+      {
+        "title": "原装天线说明",
+        "source": "https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19uytwgb00jl1/"
+      }
+    ],
+    "flights": [
+      {
+        "pilot": "电脑看屏飞行报告者",
+        "scope": "12 月 31 日报告 · 电脑与 T3U Plus，架次未明",
+        "detail": "自述用电脑画面飞行，肯定连接表现，未具体说明是否卡顿或断图。",
+        "performance": "表现未说明",
+        "source": "https://www.reddit.com/r/fpv/comments/1yxgxvo/fpv_droid_is_really_good/"
+      }
+    ]
+  },
+  {
+    "hardware": "USB 网卡（未分型）",
+    "software": "fpvDROID",
+    "firmware": "手机 · 系统未注明",
+    "mod": null,
+    "build": "未注明",
+    "air": "5.8G 模拟",
+    "airFirmware": "Air75 · 制式未注明",
+    "feature": "图传",
+    "reception": "网卡接收",
+    "release": "实测版本未注明",
+    "status": "实机验证",
+    "versionType": "未知",
+    "verification": "地面测试",
+    "maturity": "地面验证",
+    "issue": null,
+    "note": "手机搭配简易 VR 盒子。接收网卡和 Air75 两端都换了天线，用户主观认为画质与距离有改善，未做受控测量。",
+    "source": "https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19uzzt2yxom5g/",
+    "checked": "2027-01-01",
+    "reason": "已收到画面，未说明是否实飞，不能把变化归因于单一设备或软件。",
+    "config": "手机·Air75",
+    "received": true
   }
 ]

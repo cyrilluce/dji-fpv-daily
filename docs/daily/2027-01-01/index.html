@@ -42,6 +42,9 @@ P1 Air + P1 VRX · fpvOS｜已有实飞，弱信号下仍会卡画面
 N3 0900 · OpenIPC｜已发布地面测试包
 新包改进了断流后的回放，仅供静止台架测试，禁止飞行。即使没插卡也可能覆盖旧的“找飞机视频”，测试前请先备份。
 
+Ascent VRX Pro + HDZero · PandoraOS｜地面测试已出图
+开发者在台架上测到平均每秒 38 帧。这项功能还没有公开测试包，也没有实飞结果。
+
 📺 模拟图传
 
 Goggles 2 + 电脑 · TinkerGlass Analog｜地面测试已出图
@@ -50,13 +53,28 @@ Goggles 2 + 电脑 · TinkerGlass Analog｜地面测试已出图
 N3 1500 · TinkerGlass Analog｜有用户报告弱信号下更早破图
 一位用户同时更新了固件和插件，近距离仍能看清画面，调低发射功率后比以前更早破图。具体原因还不清楚。
 
-P1 HD VRX Nano、BETAFPV VR04 HD｜地面测试通过
-两款设备都能直接接收模拟图传，无需外接模拟模块。相关改动已合入开发分支，实飞表现待验证。
+P1 HD VRX Nano、BETAFPV VR04 HD · fpvOS｜地面测试通过
+两款设备都能直接接收模拟图传，无需外接模拟模块。相关改动已合入开发分支，这套方案的实飞表现待验证。
+
+BETAFPV VR04 HD · PandoraOS｜测试版已有实飞
+作者转述，一名飞手用普通版眼镜飞了模拟小飞机。画面目前只有每秒 30 帧，飞手觉得延迟偏高，模拟功能还没开放下载。
+
+P1 HD VRX Nano · PandoraOS｜已有实飞报告
+作者称测试者已用它接收模拟图传完成飞行，尚未说明飞行距离和画面表现。
+
+Caddx Ascent Goggles · PandoraOS｜近距离地测已出图
+测试者用眼镜内置接收器看到了彩色画面和飞控信息。暂未测试距离和实飞表现。
+
+N3 · 模拟图传｜有用户测到延迟波动
+一名用户用慢动作相机对比发现，N3 的画面比 EV800D 慢，延迟也有波动。对方没说明插件版本，结果仅供参考。
 
 📱 网卡接收
 
 安卓手机 · fpvDROID｜搜台和显示有改进
 搜台时丢失的数据减少了，部分画面偏暗的问题也有改善。修正测量误差后，Pixel 9a 每次刷新 8 行画面仍比默认的 32 行快一点。
+
+电脑 + TP-Link AC1300 · fpvDROID｜已有接收测试
+用户在地下室用原装网卡接收室外的模拟图传，画面仍能辨认，偶有破图和冻结。距离和延迟还没有量化。
 
 Meta Quest 2 · fpvDROID XR｜已有实飞
 有飞手用 Quest 2 接收模拟图传完成了飞行。暂未公布飞行时长和稳定性表现。
@@ -71,8 +89,9 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 
 技术详报 https://cyrilluce.github.io/dji-fpv-daily/daily/2027-01-01/#details
 兼容性矩阵 https://cyrilluce.github.io/dji-fpv-daily/matrix/</textarea>
-<h2 id="brief">本期速览｜2027.01.01</h2><h3>🥽 DJI 眼镜与插件</h3><p id="item-1"><strong>N3 0900 · TinkerGlass｜部分插件仍有启动问题</strong><br>部分开发版上，模拟图传和 fpvOS 插件可能打不开。已有用户自行修改后恢复启动，官方安装包仍待复测。</p><h3>📡 数字图传</h3><p id="item-2"><strong>N3 1500 + Ascent Lite+ · fpvOS｜本地移植版已有实飞</strong><br>飞手用自己修改的版本在两种带宽下做了飞行对比，尚未说明画面是否流畅。公开测试包还不支持 N3 1500。</p><p id="item-3"><strong>N3 + P1 AIO · fpvOS｜已有实飞，重连仍待复测</strong><br>开发者已合入一项改动，避免信号良好时传输速率迟迟升不上去。重连后延迟过高的问题还要用同一套设备复测。</p><p id="item-4"><strong>G3 + Ascent Nexus X5 · fpvOS｜实飞复测了功率调节</strong><br>飞手临时改用单路发射。修正功率读数后，这次户外测试没再出现功率不匹配或响应超时。</p><p id="item-5"><strong>G3 + Ascent Lite+ · fpvOS｜高速接收通过短时地测</strong><br>两轮真机测试中，高速接收最长连续维持了 44 秒。改动还在评审，实飞表现待验证。</p><p id="item-6"><strong>P1 Air + P1 VRX · fpvOS｜已有实飞，弱信号下仍会卡画面</strong><br>两次实飞都没再看到画面上移动的模糊带。其中一次信号很弱时，画面仍会冻住。</p><p id="item-7"><strong>N3 0900 · OpenIPC｜已发布地面测试包</strong><br>新包改进了断流后的回放，仅供静止台架测试，禁止飞行。即使没插卡也可能覆盖旧的“找飞机视频”，测试前请先备份。</p><h3>📺 模拟图传</h3><p id="item-8"><strong>Goggles 2 + 电脑 · TinkerGlass Analog｜地面测试已出图</strong><br>借助电脑，眼镜连续接收了 20 分钟模拟画面，未报告画面错位或损坏。还没验证脱离电脑使用或实飞。</p><p id="item-9"><strong>N3 1500 · TinkerGlass Analog｜有用户报告弱信号下更早破图</strong><br>一位用户同时更新了固件和插件，近距离仍能看清画面，调低发射功率后比以前更早破图。具体原因还不清楚。</p><p id="item-10"><strong>P1 HD VRX Nano、BETAFPV VR04 HD｜地面测试通过</strong><br>两款设备都能直接接收模拟图传，无需外接模拟模块。相关改动已合入开发分支，实飞表现待验证。</p><h3>📱 网卡接收</h3><p id="item-11"><strong>安卓手机 · fpvDROID｜搜台和显示有改进</strong><br>搜台时丢失的数据减少了，部分画面偏暗的问题也有改善。修正测量误差后，Pixel 9a 每次刷新 8 行画面仍比默认的 32 行快一点。</p><p id="item-12"><strong>Meta Quest 2 · fpvDROID XR｜已有实飞</strong><br>有飞手用 Quest 2 接收模拟图传完成了飞行。暂未公布飞行时长和稳定性表现。</p><p id="item-13"><strong>Radxa Zero 3W · waybeam-sdr｜初步验证</strong><br>这款小型电脑已能利用自带 Wi-Fi 网卡接收图传信号，暂时还不能独立实时显示画面。</p><h3>🎮 遥控与联动</h3><p id="item-14"><strong>N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联</strong><br>测试者通过 USB 控制了 Neo 1，解锁前眼镜休眠导致遥控断联，约 4.8 秒后重连。防休眠改动还没上机验证。</p><p><a href="#details">技术详报</a> · <a href="../../matrix/">兼容性矩阵</a></p><h2 id="details">技术详报</h2>
+<h2 id="brief">本期速览｜2027.01.01</h2><h3>🥽 DJI 眼镜与插件</h3><p id="item-1"><strong>N3 0900 · TinkerGlass｜部分插件仍有启动问题</strong><br>部分开发版上，模拟图传和 fpvOS 插件可能打不开。已有用户自行修改后恢复启动，官方安装包仍待复测。</p><h3>📡 数字图传</h3><p id="item-2"><strong>N3 1500 + Ascent Lite+ · fpvOS｜本地移植版已有实飞</strong><br>飞手用自己修改的版本在两种带宽下做了飞行对比，尚未说明画面是否流畅。公开测试包还不支持 N3 1500。</p><p id="item-3"><strong>N3 + P1 AIO · fpvOS｜已有实飞，重连仍待复测</strong><br>开发者已合入一项改动，避免信号良好时传输速率迟迟升不上去。重连后延迟过高的问题还要用同一套设备复测。</p><p id="item-4"><strong>G3 + Ascent Nexus X5 · fpvOS｜实飞复测了功率调节</strong><br>飞手临时改用单路发射。修正功率读数后，这次户外测试没再出现功率不匹配或响应超时。</p><p id="item-5"><strong>G3 + Ascent Lite+ · fpvOS｜高速接收通过短时地测</strong><br>两轮真机测试中，高速接收最长连续维持了 44 秒。改动还在评审，实飞表现待验证。</p><p id="item-6"><strong>P1 Air + P1 VRX · fpvOS｜已有实飞，弱信号下仍会卡画面</strong><br>两次实飞都没再看到画面上移动的模糊带。其中一次信号很弱时，画面仍会冻住。</p><p id="item-7"><strong>N3 0900 · OpenIPC｜已发布地面测试包</strong><br>新包改进了断流后的回放，仅供静止台架测试，禁止飞行。即使没插卡也可能覆盖旧的“找飞机视频”，测试前请先备份。</p><p id="item-8"><strong>Ascent VRX Pro + HDZero · PandoraOS｜地面测试已出图</strong><br>开发者在台架上测到平均每秒 38 帧。这项功能还没有公开测试包，也没有实飞结果。</p><h3>📺 模拟图传</h3><p id="item-9"><strong>Goggles 2 + 电脑 · TinkerGlass Analog｜地面测试已出图</strong><br>借助电脑，眼镜连续接收了 20 分钟模拟画面，未报告画面错位或损坏。还没验证脱离电脑使用或实飞。</p><p id="item-10"><strong>N3 1500 · TinkerGlass Analog｜有用户报告弱信号下更早破图</strong><br>一位用户同时更新了固件和插件，近距离仍能看清画面，调低发射功率后比以前更早破图。具体原因还不清楚。</p><p id="item-11"><strong>P1 HD VRX Nano、BETAFPV VR04 HD · fpvOS｜地面测试通过</strong><br>两款设备都能直接接收模拟图传，无需外接模拟模块。相关改动已合入开发分支，这套方案的实飞表现待验证。</p><p id="item-12"><strong>BETAFPV VR04 HD · PandoraOS｜测试版已有实飞</strong><br>作者转述，一名飞手用普通版眼镜飞了模拟小飞机。画面目前只有每秒 30 帧，飞手觉得延迟偏高，模拟功能还没开放下载。</p><p id="item-13"><strong>P1 HD VRX Nano · PandoraOS｜已有实飞报告</strong><br>作者称测试者已用它接收模拟图传完成飞行，尚未说明飞行距离和画面表现。</p><p id="item-14"><strong>Caddx Ascent Goggles · PandoraOS｜近距离地测已出图</strong><br>测试者用眼镜内置接收器看到了彩色画面和飞控信息。暂未测试距离和实飞表现。</p><p id="item-15"><strong>N3 · 模拟图传｜有用户测到延迟波动</strong><br>一名用户用慢动作相机对比发现，N3 的画面比 EV800D 慢，延迟也有波动。对方没说明插件版本，结果仅供参考。</p><h3>📱 网卡接收</h3><p id="item-16"><strong>安卓手机 · fpvDROID｜搜台和显示有改进</strong><br>搜台时丢失的数据减少了，部分画面偏暗的问题也有改善。修正测量误差后，Pixel 9a 每次刷新 8 行画面仍比默认的 32 行快一点。</p><p id="item-17"><strong>电脑 + TP-Link AC1300 · fpvDROID｜已有接收测试</strong><br>用户在地下室用原装网卡接收室外的模拟图传，画面仍能辨认，偶有破图和冻结。距离和延迟还没有量化。</p><p id="item-18"><strong>Meta Quest 2 · fpvDROID XR｜已有实飞</strong><br>有飞手用 Quest 2 接收模拟图传完成了飞行。暂未公布飞行时长和稳定性表现。</p><p id="item-19"><strong>Radxa Zero 3W · waybeam-sdr｜初步验证</strong><br>这款小型电脑已能利用自带 Wi-Fi 网卡接收图传信号，暂时还不能独立实时显示画面。</p><h3>🎮 遥控与联动</h3><p id="item-20"><strong>N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联</strong><br>测试者通过 USB 控制了 Neo 1，解锁前眼镜休眠导致遥控断联，约 4.8 秒后重连。防休眠改动还没上机验证。</p><p><a href="#details">技术详报</a> · <a href="../../matrix/">兼容性矩阵</a></p><h2 id="details">技术详报</h2>
 <p>第 002 期 · 2027 年 1 月 1 日 · 北京时间 2026 年 12 月 31 日 23:50 至 1 月 1 日 21:02</p>
+<p><strong>1 月 1 日 22:30 补录</strong>　全渠道截止仍为北京时间 21:02。仅 Reddit 补查至 22:15，截止后的回复另标。以下时间为公开发帖或回复时间，实际测试日期未必相同。</p>
 <h2 id="01-眼镜与插件">01　眼镜与插件</h2>
 <h3 id="n3-0900-更新开发版后两个插件分别收到启动失败报告">N3 0900 更新开发版后，两个插件分别收到启动失败报告</h3>
 <p>HighTechNL 在<a href="https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8265758472" target="_blank" rel="noopener noreferrer">同一台 N3</a>（01.00.0900）上做了对照。TinkerGlass 0.5.0-dev-e409c304 配 Analog 0.9.0 和 0.10.0 都能启动。更新到 62f73b60 后，<a href="https://github.com/tinkerglass-org/tinkerglass/issues/398" target="_blank" rel="noopener noreferrer">界面连续尝试 20 次仍然失败</a>。换成 b824d5ee 并清装 Analog 0.10.0，故障依旧，手动启动服务却能成功。</p>
@@ -91,6 +110,9 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 <h3 id="n3-1500-有一例弱信号下更早破图的报告">N3 1500 有一例弱信号下更早破图的报告</h3>
 <p>18:40，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/108" target="_blank" rel="noopener noreferrer">helmos</a> 报告从 0900 升到 1500，同时换用 12 月 31 日安装的开发版和 Analog 0.11.0。四天线合并（MRC）、20 MHz、A1（5865 MHz）下，距发射端约一米的读数从 −37 变为 −62 dB。近处仍能看清，发射端进入低功率 PIT 模式后却比以前更早破图。旧插件版本未明，多个条件同时改变，不能锁定原因或推算可飞距离。</p>
 <p>另一个项目 <a href="https://github.com/nitinbngowda/OpenN3Display/issues/59#issuecomment-8279547535" target="_blank" rel="noopener noreferrer">OpenN3Display #59</a> 中，AndriiShramko 提到飞近时白屏可能与增益回落慢或卡死有关，仍需看日志。作者明确说自己没有用 N3 飞过，这条分析不能解释上述个案。</p>
+<h3 id="n3-与-ev800d-同场比较延迟有波动">N3 与 EV800D 同场比较，延迟有波动</h3>
+<p>1 月 1 日 07:04，一名用户<a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uz3f5eywajk/" target="_blank" rel="noopener noreferrer">用慢动作相机对照两副眼镜</a>，报告 EV800D 为 11.2 ms、N3 为 27.6 ms，N3 的读数在约 23–38 ms 之间呈锯齿状波动。测量起止点、样本数、统计口径和插件版本未说明。用户猜测与 NTSC 和屏幕的时钟差有关，尚未验证。另一条评论<a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uzhctmgpw85/" target="_blank" rel="noopener noreferrer">转述视频中的约 19 ms</a>，未核原视频，不能把两组数字直接比较。</p>
+<p>同一串讨论里，00:09 有人<a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uykxbr4uezm/" target="_blank" rel="noopener noreferrer">询问 N3 能否收模拟</a>，00:19 有人<a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uylcz9ug9r6/" target="_blank" rel="noopener noreferrer">回复已经飞过</a>。没有说明插件、固件或飞行中画面表现，不计入任何具体版本。另有一位 <a href="https://www.reddit.com/r/TinyWhoop/comments/1yxbs8z/dji_analog_is_here/" target="_blank" rel="noopener noreferrer">N3 开发版用户</a>说自己从 1000 <a href="https://www.reddit.com/r/TinyWhoop/comments/1yxbs8z/comment/19uwukbhd0xvp/" target="_blank" rel="noopener noreferrer">退回 0900</a>。同帖中<a href="https://www.reddit.com/r/TinyWhoop/comments/1yxbs8z/comment/19uwvd0rvoewx/" target="_blank" rel="noopener noreferrer">称已飞一周</a>的是另一人，没说用哪款眼镜。</p>
 <h3 id="n3-模拟图传的历史实飞补证">N3 模拟图传的历史实飞补证</h3>
 <p>12 月 21 日，TamairNV 在<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/40" target="_blank" rel="noopener noreferrer">画面调节讨论</a>中分析了白天和夜间各一次飞行的录像，发现暗部偏亮。文中还提到 N3 0900、Air65 相机和 20 MHz 下的实时画面采样。两次飞行的插件版号未明，不能据此判断新版调节功能的实飞效果。</p>
 <p>12 月 23 日，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49" target="_blank" rel="noopener noreferrer">G3 和 N3 同场接收</a>同一架飞机的 NTSC 信号，共三次短飞。第三次由 N3 开启新版弱信号恢复，弱信号段的清晰场比例为 89%，对照的 G3 为 77%。天线和位置不同，不能把差异全归给软件。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.10.0/FOLLOW.md#in-flight" target="_blank" rel="noopener noreferrer">项目测试文档</a>记载的是同一组飞行。这些记录均早于本期。</p>
@@ -168,7 +190,7 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 <p>上期 cyrilluce 用 N3 0900 和 BETAFPV P1 AIO（板型 ID 为 <code>betafpv,p1-aio</code>）测试 1080p60，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499" target="_blank" rel="noopener noreferrer">本地构建</a>在 5 MHz 链路恢复时记录到 936.6 ms 的机内延迟下界，不能当作常态端到端延迟。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31" target="_blank" rel="noopener noreferrer">早先日志</a>约有 6.7% 跳帧。本轮没有修改后的实飞对照。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32" target="_blank" rel="noopener noreferrer">日志里的 P1 Air</a> 只标识天空端，不能单凭它区分板型。</p>
 <p>03:02 合入的 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/34" target="_blank" rel="noopener noreferrer">#34</a> 和 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/35" target="_blank" rel="noopener noreferrer">#35</a> 还修正了固定 200 mW 被转为自动上限 150 mW、未连接或听到其他天空端时 Bind 按钮变灰的问题。主机单元检查通过，实际发射功率和重新绑定仍待测。12 月 31 日的 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/releases/tag/v0.2.0-beta.1" target="_blank" rel="noopener noreferrer">v0.2.0-beta.1</a> 提供 G3 1600 和 N3 0900 两个包，均不含今晨这些修改。</p>
 <p>09:58 提交的<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/45" target="_blank" rel="noopener noreferrer">低延迟模式方案</a>针对另一项问题。此前在 20 MHz 下，即使信号已恢复，传输速率仍可能在低位停留 80 秒。新方案尝试在链路连续 5 秒状况良好后，缩短再次提速前的等待时间。它通过了主机测试和交叉编译，15:02 已合入主线。5 MHz 下重连的延迟尖峰仍缺实飞复测。</p>
-<h3 id="nano-和-vr04-hd-用内置射频直收模拟视频">Nano 和 VR04 HD 用内置射频直收模拟视频</h3>
+<h3 id="fpvos-在-nano-和-vr04-hd-上直接接收模拟视频">fpvOS 在 Nano 和 VR04 HD 上直接接收模拟视频</h3>
 <p><a href="https://github.com/gehee/kestrel-gnd/pull/64" target="_blank" rel="noopener noreferrer">henkwiedig</a> 在 P1 HD VRX Nano 和 BETAFPV VR04 HD 上切换高清与模拟接收，无需外接模拟模块。<a href="https://github.com/abdukir/AnalogAscention/pull/25" target="_blank" rel="noopener noreferrer">模拟解码</a>、<a href="https://github.com/gehee/kestrel-gnd/pull/64" target="_blank" rel="noopener noreferrer">接收菜单</a>和 <a href="https://github.com/gehee/fpvOS/pull/81" target="_blank" rel="noopener noreferrer">fpvOS 底层支持</a>配套使用，后两项已于 16:02 合入 next。测试使用 NTSC、R1 频道，信号约 30 dB，两台设备均达到每秒 60 场。</p>
 <div class="scroll"><table>
 <thead>
@@ -192,6 +214,43 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 </tbody>
 </table></div>
 <p>表里统计的是无线传输帧，不能换算成画面丢帧数。Nano 最长停顿 24 ms，<a href="https://github.com/gehee/fpvOS/pull/81" target="_blank" rel="noopener noreferrer">无风台架温度达 77 ℃</a>。模拟模式使用的 100 MHz 超出这张卡的 SDIO 规格，偶发读取停顿的原因仍未查明。模拟模式暂不能<a href="https://github.com/gehee/kestrel-gnd/pull/64" target="_blank" rel="noopener noreferrer">录像或回放</a>，PAL、实飞、标准版 VRX 和 VR04 HD Pro 都未测试。VR04 HD 还做了<a href="https://github.com/gehee/kestrel-gnd/pull/64" target="_blank" rel="noopener noreferrer">地下室弱信号步行测试</a>，作者称全程画面良好，测试时尚未加入新版 HUD。</p>
+<h3 id="pandoraos-在普通版-vr04-hd-上已有模拟实飞延迟仍偏高">PandoraOS 在普通版 VR04 HD 上已有模拟实飞，延迟仍偏高</h3>
+<p>PandoraOS 基于 fpvOS，两套软件的测试分别记录。12 月 31 日 <a href="https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/" target="_blank" rel="noopener noreferrer">19:36 的项目汇总</a>还把 VR04 HD 列为待测。1 月 1 日 02:14，<a href="https://www.reddit.com/r/fpv/comments/1yyaf4m/first_analog_flights_with_pandoraos_on_the/" target="_blank" rel="noopener noreferrer">作者转述实飞结果</a>，一名飞手用一台普通版 VR04 HD，接收一架 NTSC 小飞机的 R8 模拟图传。第二次测试切换模式后约 5 秒出图，这是等待画面的时间。飞手觉得延迟偏高，尚未测量镜头到屏幕的延迟。</p>
+<p>测试版每秒显示约 30 帧，从亮处飞到暗处时画质较差。一次只用一根天线，开风扇时芯片最高约 55 ℃。模拟模式不能录像，尚未测试 PAL 和距离。这个版本没有公开下载，2.1 是发布计划。<strong>截止后补充</strong>　<a href="https://www.reddit.com/r/fpv/comments/1yyaf4m/comment/19v06wmu2a79f/" target="_blank" rel="noopener noreferrer">21:49 作者确认</a>，VR04 HD Pro 连数字模式也还没有真机验证。</p>
+<h3 id="pandoraos-在-p1-和-ascent-上分别测到了什么">PandoraOS 在 P1 和 Ascent 上分别测到了什么</h3>
+<p>以下为 <a href="https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/" target="_blank" rel="noopener noreferrer">12 月 31 日项目汇总</a>及更早的测试补证。同一测试只记一次。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>接收设备</th>
+<th>信号与结果</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 HD VRX Nano</td>
+<td>作者称测试者完成了模拟首飞</td>
+<td>飞行版本、距离和画面表现未说明。另有 PAL 接收确认，首飞制式未知</td>
+</tr>
+<tr>
+<td>P1 HD VRX 标准版</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yxly5t/two_firsts_in_one_day_as_far_as_we_know_analog/" target="_blank" rel="noopener noreferrer">25 mW、R1 地测</a>有正常模拟噪点和轻微撕裂</td>
+<td>帖中模拟视频为示意，未确认实飞</td>
+</tr>
+<tr>
+<td>Caddx Ascent Goggles</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yxr009/analog_video_on_the_caddx_ascent_goggles_without/" target="_blank" rel="noopener noreferrer">NTSC、E2 近距台架</a>有彩色画面和飞控信息，每秒约 30 帧</td>
+<td>无需外接模块，不能录模拟视频，距离、延迟和实飞未测。另一次<a href="https://www.reddit.com/r/fpv/comments/1yxly5t/two_firsts_in_one_day_as_far_as_we_know_analog/" target="_blank" rel="noopener noreferrer">数字观赛地测</a>中，主飞用 VRX Pro，眼镜在飞机换电后自动恢复画面，定向天线朝反时有干扰</td>
+</tr>
+<tr>
+<td>Ascent VRX Pro</td>
+<td>开发者用 Goku HM600 收到模拟画面。另测 HDZero，台架平均每秒 38 帧，最高 43 帧</td>
+<td>HDZero 功能尚未公开下载或实飞，不能外推到普通版 VRX</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://www.reddit.com/r/hackg3/comments/1yy21w0/comment/19uy90yyj1pc2/" target="_blank" rel="noopener noreferrer">同帖提到的 26 ms 中位数</a>来自 720p100 数字链路的镜头到屏幕测试，具体搭配未列明。模拟和 HDZero 都不能沿用这个数字。</p>
 <h3 id="ascent-lite-的旧飞行日志揭示关键帧排队">Ascent Lite+ 的旧飞行日志揭示关键帧排队</h3>
 <p>devil120442-creator 的 N3 配 Ascent Lite+ 本地版本在 1080p60 下，15 个超过 100 kB 的关键帧从编码完成到发出，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/43" target="_blank" rel="noopener noreferrer">等待时间中位数为 241 ms</a>，最长 606 ms。这个数值只覆盖天空端排队。另在 20 MHz 整帧模式下，16 次先尝试帧内刷新的恢复都在 254–314 ms 完成。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/39" target="_blank" rel="noopener noreferrer">另一组本地修改</a>后，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/40" target="_blank" rel="noopener noreferrer">眼镜显示功率</a>从 26 变为 16 dBm，缺少功率计对照。日志的飞行日期和构建号未定，不能算作新 Beta 的实飞。</p>
 <p>09:54，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/39" target="_blank" rel="noopener noreferrer">#39</a>、<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/40" target="_blank" rel="noopener noreferrer">#40</a>、<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/41" target="_blank" rel="noopener noreferrer">#41</a> 和 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/44" target="_blank" rel="noopener noreferrer">#44</a> 已合入。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/39#issuecomment-8270562179" target="_blank" rel="noopener noreferrer">earlynerd 用 G3 配 Ascent Lite+ 做地面测试</a>，从 5 MHz 逐步切到 20、40 MHz，1,571 帧全部解出。眼镜上的功率读数由 19.5 变为 13.0 dBm，未用功率计核实。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/42" target="_blank" rel="noopener noreferrer">自动换频</a>和<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/43" target="_blank" rel="noopener noreferrer">帧内刷新</a>还在讨论。</p>
@@ -208,6 +267,7 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 <p><strong><a href="https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.22" target="_blank" rel="noopener noreferrer">18:42 发布的 0.4.22</a> 仅供静止台架测试，禁止飞行。请先备份旧的“找飞机视频”。</strong> 稳定出图两秒后，即使没有插卡、没有手动录像，原厂后台录像也可能覆盖旧片段。</p>
 <p>发布前构建用切换频道模拟断流，两次分别成功回放 28 秒和 20 秒片段，切回 DJI 正常。新包还调整了数据积压处理和部分停滞后的自动恢复。发射端断电与正式下载包的表现未测。</p>
 <p>13:24 发布的 <a href="https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.20" target="_blank" rel="noopener noreferrer">OpenIPC 0.4.20</a> 面向 N3 0900，通过眼镜内置接收器接收 WFB-ng 图传，无需外接网卡。作者明确限定为地面静态测试，勿用于飞行。默认使用 20 MHz，40 MHz 仍属实验功能。<a href="https://github.com/tinkerglass-org/tinkerglass-mods/issues/82" target="_blank" rel="noopener noreferrer">插件目录申请</a>已通过自动检查，截至截稿尚未确认上架。</p>
+<p><a href="https://www.reddit.com/r/fpv/comments/1yynrl3/opensource_experiment_openipc_video_on_dji/" target="_blank" rel="noopener noreferrer">14:21 作者报告</a>，用 N3 做过多次台架测试，已能稳定出图。实测构建未注明，0.4.20 通过的是构建、视频流和安装计划自动检查。<a href="https://www.reddit.com/r/hackg3/comments/1yystoh/opensource_experiment_openipc_video_on_dji/" target="_blank" rel="noopener noreferrer">19:56 的转帖</a>来自同一份报告，不能据此认定 0.4.22 下载包已实测或可以飞行。</p>
 <p><a href="https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md" target="_blank" rel="noopener noreferrer">此前的台架记录</a>显示，0.4.14 有画面，0.4.18 两端同步切换 20、40 MHz 后能恢复接收，短测中有掉帧。0.4.20 的冷启动、断线恢复及切回 DJI 仍待验证。这和 OpenN3Display 的外接网卡方案分开记录。</p>
 <p><a href="https://github.com/gehee/fpvOS/pull/82" target="_blank" rel="noopener noreferrer">Draco Lite Air 的 fpvOS 移植</a>也有台架进展。作者验证了切换固件、摄像头视频、绑定键和恢复原厂，未注明与哪款接收器配对，尚无实飞结果。<a href="https://github.com/gehee/fpvOS/pull/84" target="_blank" rel="noopener noreferrer">Ascent VRX Pro 的风扇控制</a>做过真机测试，高功率下的散热仍待确认。</p>
 <p><a href="https://github.com/gehee/kestrel-gnd/pull/38" target="_blank" rel="noopener noreferrer">Ascent VRX Pro 的增强现实赛门原型</a>和<a href="https://github.com/gehee/kestrel-air/pull/6" target="_blank" rel="noopener noreferrer">天空端配套提案</a>于 14:47 关闭，未合入。gehee 用 Ascent Lite、Betaflight 2026.6 和带罗盘的 M10 飞过早期原型，与录像参考相比，水平偏差约 0.8–1.0 米，高度偏差约 1.2–1.4 米。最终提交未飞。</p>
@@ -220,12 +280,15 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 <p><a href="https://github.com/Auburn/fpvDROID/pull/249" target="_blank" rel="noopener noreferrer">supagu 的 Pixel 9a 测试</a>使用合并两项改动的本地版本，NTSC、关闭垂直同步。摄像头拍摄手机屏幕从黑到白的变化，计时到接收画面第一条显示出变化为止。每次显示 8 行时，三轮中位数为 18.5、19.0、18.5 ms，默认 32 行时为 21.3、20.5、20.9 ms。8 行设置的一个阶段约有 1.4% 的结果低得异常，未用最小值作比较。两项改动尚未合入，不能把这些数字套给早间下载包。<a href="https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8273119073" target="_blank" rel="noopener noreferrer">同组测试补充</a></p>
 <p><a href="https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8275880960" target="_blank" rel="noopener noreferrer">旧三轮亮度约 60%</a>。换成全亮度并<a href="https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8276634092" target="_blank" rel="noopener noreferrer">修正部分误检</a>后，Pixel 9a 配 BETAFPV C03、NTSC、关闭垂直同步，每档测两次。8、16、32、64 行的中位数依次为 12.3、12.5、13.5、16.0 ms。2,929 次中仍有 1 次低于 4 ms，8 行档没有。8 行比默认 32 行早 1.2 ms。只测了一部手机，默认值未变。<a href="https://github.com/Auburn/fpvDROID/pull/249#issuecomment-8276724416" target="_blank" rel="noopener noreferrer">屏幕亮度会影响相机曝光</a>，新旧数字的差距不能当作软件提速。</p>
 <p><a href="https://github.com/Auburn/fpvDROID/pull/251" target="_blank" rel="noopener noreferrer">安卓简体中文界面</a>仍是提案。<a href="https://github.com/Auburn/fpvDROID/issues/250" target="_blank" rel="noopener noreferrer">多张网卡同时收多个频道</a>目前只有用户问询。</p>
+<h3 id="电脑用原装-tp-link-ac1300-收模拟隔墙偶有破图和冻结">电脑用原装 TP-Link AC1300 收模拟，隔墙偶有破图和冻结</h3>
+<p><a href="https://www.reddit.com/r/fpv/comments/1yyhqij/fpv_droid_on_computer_kept_a_steady_analog_feed/" target="_blank" rel="noopener noreferrer">08:14 的接收报告</a>中，电脑在地下室运行 fpvDROID，使用未改装的 TP-Link AC1300。室外画面有杂波，仍能辨认房屋和周围环境，偶有破图和冻结。<a href="https://www.reddit.com/r/fpv/comments/1yyhqij/comment/19uzabyy4mla9/" target="_blank" rel="noopener noreferrer">09:38 的补充</a>提到 1.6 W 的 iFlight Blitz，另用 Air65 时到车库就开始破图。距离与延迟未量化，也未明确这次是否实飞。</p>
+<p>另有<a href="https://www.reddit.com/r/fpv/comments/1yxgxvo/fpv_droid_is_really_good/" target="_blank" rel="noopener noreferrer">电脑看屏实飞</a>使用 <a href="https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19ux3niiokz6r/" target="_blank" rel="noopener noreferrer">TP-Link T3U Plus</a>，1 日补充为<a href="https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19uytwgb00jl1/" target="_blank" rel="noopener noreferrer">原装天线</a>。这份报告不能用来判断 AC1300 那次测试是否飞过。<a href="https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19uzzt2yxom5g/" target="_blank" rel="noopener noreferrer">手机配 Air75</a>同时换了网卡和飞机两端的天线，无法单独判断软件带来的改善。<a href="https://www.reddit.com/r/hackg3/comments/1yyfkyp/comment/19v03wlt8enwj/" target="_blank" rel="noopener noreferrer">外接 MT7921</a>用的是个人改版，未试笔记本内置网卡，也不能据此认定上游版支持。</p>
 <h3 id="radxa-连续采样-21-分钟解码在电脑上完成">Radxa 连续采样 21 分钟，解码在电脑上完成</h3>
 <p><a href="https://github.com/snokvist/waybeam-sdr/pull/139" target="_blank" rel="noopener noreferrer">waybeam-sdr #139</a> 已合入。snokvist 用单台 Radxa Zero 3W 的内置 AIC8800D80 在 5843 MHz 只收，20 MS/s 连续 21 分钟无缺口。40 MS/s 满负荷时，两轮 10 秒测试分别无缺口和缺失 0.05%。另录的 PAL 信号送到电脑由 fpvDROID 解码，约 98% 的行成功同步。板上实时解码和实飞仍待验证。</p>
 <p>OpenIPC 的<a href="https://github.com/OpenIPC/devourer/issues/701" target="_blank" rel="noopener noreferrer">另一份报告</a>中，两只 RTL8812AU 在信道 100、5 MHz 下<a href="https://github.com/OpenIPC/devourer/issues/701#issuecomment-8262776865" target="_blank" rel="noopener noreferrer">无法同步</a>，同条件换成 10 MHz 可接收。根因未定，结论仅限这组设备。<a href="https://github.com/nitinbngowda/OpenN3Display/issues/92#issuecomment-8267717704" target="_blank" rel="noopener noreferrer">OpenN3Display 作者</a>提到的外接 RTL8812AU 接收 OpenIPC/wfb-ng 仍是<a href="https://github.com/nitinbngowda/OpenN3Display/pull/47" target="_blank" rel="noopener noreferrer">早期提案</a>，作者本人未测，不能推断 OpenHD 互通。</p>
 <h3 id="下期优先核对">下期优先核对</h3>
 <p>跟进 N3 两个插件的启动路径、<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8263354760" target="_blank" rel="noopener noreferrer">P1 AIO</a> 在 5 MHz 恢复后的新日志，以及 <a href="https://github.com/gehee/fpvOS/pull/81" target="_blank" rel="noopener noreferrer">Nano</a> 长时间发热和读取停顿。另查 N3 1500 的实飞画面与录卡、TX15 防休眠复测、G2 弱信号表现、Lite+ 切换带宽时能否持续出图、OpenIPC 新包在静态台架上的启动与恢复，以及 Quest 2 的网卡型号和连续接收表现。同步核对新发布包包含的改动。</p>
-<p>本期扫描 52 个 GitHub 仓库，21:02 更新时回看到 12 月 31 日 14:46，检出 399 条候选，14:46 后的 88 条含重复提交和讨论活动，按原帖、版本和评论时间去重。Reddit、IntoFPV、BETAFPV 商品和支持页面部分受限，晚间 AnalG3N 提案和普通评论接口不可用。未覆盖私群、全部分支和附件。以上实测均来自所列报告者。<a href="../../daily/2027-01-01/#sources">官网快照、跨日补遗和采集缺口</a>另列。</p>
+<p>本期扫描 52 个 GitHub 仓库，21:02 更新时回看到 12 月 31 日 14:46，检出 399 条候选，14:46 后的 88 条含重复提交和讨论活动，按原帖、版本和评论时间去重。Reddit 接口早先受限，后补查 22 帖，45 条节选不代表航次。<a href="https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/" target="_blank" rel="noopener noreferrer">Walksnail 讨论</a>只读到 33 条评论中的 32 条，部分长串折叠，视频未核。IntoFPV、BETAFPV 商品和支持页面部分受限，晚间 AnalG3N 提案和普通评论接口不可用。未覆盖私群、全部分支和附件。以上实测均来自所列报告者。<a href="../../daily/2027-01-01/#sources">官网快照、跨日补遗和采集缺口</a>另列。</p>
 
 <h2 id="sources">当期事件与证据</h2>
 <p>2027-01-01 · 北京时间 2026 年 12 月 31 日 23:50 至 1 月 1 日 21:02　｜　<a href="../../daily/2027-01-01/">技术详报</a> · <a href="../../daily/2027-01-01/#brief">可复制速览</a></p>
@@ -272,7 +335,7 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 </tr>
 <tr>
 <td>02:26</td>
-<td>P1 HD VRX Nano、VR04 HD 实机直收 NTSC，持续 20 和 5 分钟。三项配套提案为同一批测试。</td>
+<td>fpvOS 的 P1 HD VRX Nano、VR04 HD 实机直收 NTSC，持续 20 和 5 分钟。三项配套提案为同一批测试。</td>
 <td><a href="https://github.com/abdukir/AnalogAscention/pull/25" target="_blank" rel="noopener noreferrer">解码器</a> · <a href="https://github.com/gehee/kestrel-gnd/pull/64" target="_blank" rel="noopener noreferrer">丢帧统计</a> · <a href="https://github.com/gehee/fpvOS/pull/81" target="_blank" rel="noopener noreferrer">温度与总线</a></td>
 </tr>
 <tr>
@@ -472,7 +535,7 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 </tr>
 <tr>
 <td>16:02</td>
-<td>Nano 和 VR04 HD 的模拟接收菜单及底层支持合入 next。</td>
+<td>fpvOS 的 Nano 和 VR04 HD 的模拟接收菜单及底层支持合入 next。</td>
 <td><a href="https://github.com/gehee/kestrel-gnd/pull/64" target="_blank" rel="noopener noreferrer">菜单</a> · <a href="https://github.com/gehee/fpvOS/pull/81" target="_blank" rel="noopener noreferrer">底层</a></td>
 </tr>
 <tr>
@@ -589,6 +652,94 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 </tr>
 </tbody>
 </table></div>
+<h2 id="reddit-补查与历史补证">Reddit 补查与历史补证</h2>
+<p>1 月 1 日 22:30 补录。北京时间 12 月 31 日 14:46 起回看，<strong>全渠道截止 1 月 1 日 21:02</strong>，仅 Reddit 补查至 22:15。按发帖和回复时间列出，实际航次日期未明。早于回看时段的材料仅补证历史。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>北京时间</th>
+<th>事件与证据范围</th>
+<th>公开原帖与评论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 月 30 日 22:39 至 31 日 01:09</td>
+<td>N3 开发版用户从 1000 回退至 0900。同帖另一人称飞了一周，未明机型。</td>
+<td><a href="https://www.reddit.com/r/TinyWhoop/comments/1yxbs8z/dji_analog_is_here/" target="_blank" rel="noopener noreferrer">原帖</a> · <a href="https://www.reddit.com/r/TinyWhoop/comments/1yxbs8z/comment/19uwukbhd0xvp/" target="_blank" rel="noopener noreferrer">回退</a> · <a href="https://www.reddit.com/r/TinyWhoop/comments/1yxbs8z/comment/19uwvd0rvoewx/" target="_blank" rel="noopener noreferrer">另一人回复</a></td>
+</tr>
+<tr>
+<td>12 月 31 日 02:06、04:14，1 月 1 日 03:30</td>
+<td>fpvDROID 用电脑显示器实飞，补充网卡和原装天线。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yxgxvo/fpv_droid_is_really_good/" target="_blank" rel="noopener noreferrer">实飞</a> · <a href="https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19ux3niiokz6r/" target="_blank" rel="noopener noreferrer">设备</a> · <a href="https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19uytwgb00jl1/" target="_blank" rel="noopener noreferrer">天线</a></td>
+</tr>
+<tr>
+<td>12 月 31 日 05:29、09:12</td>
+<td>PandoraOS 标准 P1 HD VRX 模拟地测、Ascent Goggles 数字观赛和模拟接收分别验证。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yxly5t/two_firsts_in_one_day_as_far_as_we_know_analog/" target="_blank" rel="noopener noreferrer">P1 与观赛</a> · <a href="https://www.reddit.com/r/fpv/comments/1yxr009/analog_video_on_the_caddx_ascent_goggles_without/" target="_blank" rel="noopener noreferrer">眼镜 NTSC</a></td>
+</tr>
+<tr>
+<td>12 月 31 日 08:40–09:34</td>
+<td>open-avatar 作者称用过三台 Moonlight，支持 OSD、调参、自适应码率和换频。<a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">项目文档</a>记录两台台架设备，数量不相加，没有新实飞结论。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/" target="_blank" rel="noopener noreferrer">原帖</a> · <a href="https://www.reddit.com/r/hackg3/comments/1yxqelt/walksnail_avatar_on_dji_g3_one_goggles_to_rule/" target="_blank" rel="noopener noreferrer">转帖</a> · <a href="https://www.reddit.com/r/fpv/comments/1yxqbwh/comment/19uxhxbud8fc2/" target="_blank" rel="noopener noreferrer">功能回复</a></td>
+</tr>
+<tr>
+<td>12 月 31 日 08:56、22:31</td>
+<td>V2 模拟画面反馈未明确软件或构建，不归入具体项目。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yxqbwh/comment/19uxg77l0q942/" target="_blank" rel="noopener noreferrer">初报</a> · <a href="https://www.reddit.com/r/fpv/comments/1yxqbwh/comment/19uygk8ye7d7m/" target="_blank" rel="noopener noreferrer">回复</a></td>
+</tr>
+<tr>
+<td>12 月 31 日 14:46、19:36、19:42</td>
+<td>PandoraOS 当时 VR04 HD 待测。P1 Nano 首飞为转述，Ascent VRX Pro 的 HDZero 台架与 720p100 数字延迟测量分开。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yxly5t/comment/19uxvt6ybtqsj/" target="_blank" rel="noopener noreferrer">待测回复</a> · <a href="https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/" target="_blank" rel="noopener noreferrer">汇总</a> · <a href="https://www.reddit.com/r/hackg3/comments/1yy21w0/comment/19uy90yyj1pc2/" target="_blank" rel="noopener noreferrer">数字延迟</a></td>
+</tr>
+<tr>
+<td>1 月 1 日 00:09–00:19、07:04、12:16</td>
+<td>N3 模拟飞行反馈及慢动作对照均未列版本。约 19 ms 是视频转述。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uykxbr4uezm/" target="_blank" rel="noopener noreferrer">上文</a> · <a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uylcz9ug9r6/" target="_blank" rel="noopener noreferrer">称已飞</a> · <a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uz3f5eywajk/" target="_blank" rel="noopener noreferrer">对照</a> · <a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uzhctmgpw85/" target="_blank" rel="noopener noreferrer">视频说法</a></td>
+</tr>
+<tr>
+<td>02:14、02:16</td>
+<td>PandoraOS 普通版 VR04 HD 实飞有明显局限。另帖所说的 Ascent 眼镜 SD 卡槽支持还在开发。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yyaf4m/first_analog_flights_with_pandoraos_on_the/" target="_blank" rel="noopener noreferrer">飞行汇总</a> · <a href="https://www.reddit.com/r/fpv/comments/1yxr009/comment/19uyqlp5joha8/" target="_blank" rel="noopener noreferrer">SD 卡槽</a></td>
+</tr>
+<tr>
+<td>02:26–02:27</td>
+<td>模拟 AR 游戏题名宣称 TinkerGlass 和 Visor 可免二维码，未核演示或具体构建。</td>
+<td><a href="https://www.reddit.com/r/TinyWhoop/comments/1yyap2i/just_wanted_to_share_the_good_news_about_ar/" target="_blank" rel="noopener noreferrer">题名</a> · <a href="https://www.reddit.com/r/diydrones/comments/1yyap9g/just_wanted_to_share_the_good_news_about_ar/" target="_blank" rel="noopener noreferrer">转帖</a></td>
+</tr>
+<tr>
+<td>04:16–07:34</td>
+<td>电脑看屏实飞回复重复，仅保留一条，软件未明，不与前帖加总。G3 的画质对比为主观评价。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uyvy9dggsbl/" target="_blank" rel="noopener noreferrer">看屏飞行</a> · <a href="https://www.reddit.com/r/HDZero/comments/1yy1lfr/comment/19uyw8w0a9sgz/" target="_blank" rel="noopener noreferrer">G3</a> · <a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uz4raqh565f/" target="_blank" rel="noopener noreferrer">电脑对照</a></td>
+</tr>
+<tr>
+<td>08:14、09:38</td>
+<td>fpvDROID 电脑端配原装 TP-Link AC1300，偶有破图和冻结。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yyhqij/fpv_droid_on_computer_kept_a_steady_analog_feed/" target="_blank" rel="noopener noreferrer">环境</a> · <a href="https://www.reddit.com/r/fpv/comments/1yyhqij/comment/19uzabyy4mla9/" target="_blank" rel="noopener noreferrer">发射端</a></td>
+</tr>
+<tr>
+<td>09:22</td>
+<td>N3 1500 的 TinkerGlass 开发版跑通了替代 5D 按键的控制工具，未验证图传。</td>
+<td><a href="https://www.reddit.com/r/hackg3/comments/1ywpzcp/broken_5d_button/" target="_blank" rel="noopener noreferrer">项目用途</a> · <a href="https://www.reddit.com/r/hackg3/comments/1ywpzcp/comment/19uz9lf4fv0rk/" target="_blank" rel="noopener noreferrer">作者回复</a></td>
+</tr>
+<tr>
+<td>14:21、19:56</td>
+<td>N3 内置接收 OpenIPC，多次台架出图，构建不明。转帖不算复测。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yynrl3/opensource_experiment_openipc_video_on_dji/" target="_blank" rel="noopener noreferrer">原帖</a> · <a href="https://www.reddit.com/r/hackg3/comments/1yystoh/opensource_experiment_openipc_video_on_dji/" target="_blank" rel="noopener noreferrer">转帖</a></td>
+</tr>
+<tr>
+<td>19:10、20:42、20:57</td>
+<td>手机与 Air75 同时换天线。外接 MT7921 为个人改版。另有 T3U Plus 画质评价，未量化。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19uzzt2yxom5g/" target="_blank" rel="noopener noreferrer">手机</a> · <a href="https://www.reddit.com/r/hackg3/comments/1yyfkyp/comment/19v03wlt8enwj/" target="_blank" rel="noopener noreferrer">个人改版</a> · <a href="https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19v04m06c3km8/" target="_blank" rel="noopener noreferrer">网卡对比</a></td>
+</tr>
+<tr>
+<td><strong>截止后 21:49</strong></td>
+<td>作者确认 PandoraOS 普通版 VR04 HD 模拟仍在测试，Pro 尚无真机验证。</td>
+<td><a href="https://www.reddit.com/r/fpv/comments/1yyaf4m/comment/19v06wmu2a79f/" target="_blank" rel="noopener noreferrer">楼主回复</a></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="1-月-1-日官网核对">1 月 1 日官网核对</h2>
 <p>以下为网页核查时的状态，不据此推定首次发布时间。</p>
 <ul>
@@ -598,6 +749,7 @@ N3 0900 + TX15 + DJI Neo 1 · RC Bridge｜地面控制成功，曾断联
 </ul>
 <h2 id="采集缺口">采集缺口</h2>
 <p>早间扫描 52 个 GitHub 仓库，回看至 12 月 30 日 23:50。下午按同一清单回看至 12 月 31 日 09:02，并对 24 个活跃或相关仓库分页补查提交、发布包、分支、普通评论与行内审查。AnalG3N 未启用 Issues，普通评论接口返回 404。<a href="https://intofpv.com/t-dji-goggles-3-on-analog" target="_blank" rel="noopener noreferrer">IntoFPV 专帖</a>、<a href="https://support.betafpv.com/hc/en-us/articles/62272625211289-Firmware-for-P1-Ground-Station" target="_blank" rel="noopener noreferrer">BETAFPV 支持页</a>与 Reddit 的 r/fpv、r/TinyWhoop、r/hackg3、r/HDZero 数据接口返回 403，<a href="https://betafpv.com/products/matrix-1s-brushless-flight-controller-aio-p1-hd-vtx" target="_blank" rel="noopener noreferrer">P1 AIO 产品页</a>返回 429。补查公开搜索未核到 G3 新版同场延迟、X 作者原帖或中英文视频的独立复测。未读私群，未穷尽所有分支和附件，未自行实测。晚间从 14:46 查至 21:02，回看到 12 月 31 日 14:46。52 仓共 399 条候选，其中增量 88 条含重复，按原链、版本和评论时间去重。补查 24 仓的分页、分支、行内评论等，另核对 kestrel-air。晚间 IntoFPV 专帖和 BETAFPV 支持页仍为 403，商品页 429，AnalG3N 提案及普通评论接口 404，Reddit 四个社区静态页面只有空壳。搜索结果无法代替完整讨论串。</p>
+<p>随后补查 Reddit 公开网页，共核对 22 帖，选取 45 条节选，含历史补证、转帖和评论，不等于 45 次飞行。<a href="https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/" target="_blank" rel="noopener noreferrer">Walksnail 帖</a>显示 33 条评论，能读到 32 条。部分长串折叠或缺永久链接，未穷尽分页，未核视频及全部编辑历史。补查没有改变其他渠道的截止时间。</p>
 
 </article></main>
 <footer class="wrap"><span>FPV 日报　/　独立社区资料汇编</span><span><a href="https://github.com/cyrilluce/dji-fpv-daily/blob/main/skills/dji-fpv-daily/references/sources.md">信息源</a>　<a href="../../feed.xml">RSS</a>　<a href="https://github.com/cyrilluce/dji-fpv-daily/issues">提交反馈 ↗</a></span></footer>

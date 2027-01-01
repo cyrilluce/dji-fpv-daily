@@ -14,7 +14,7 @@
 | 01:01、02:53 | 两只 RTL8812AU 在信道 100、5 MHz 未同步，10 MHz 可接收。 | [报告](https://github.com/OpenIPC/devourer/issues/701) · [诊断](https://github.com/OpenIPC/devourer/issues/701#issuecomment-8262776865) |
 | 02:18 | N3 1500 配 PC Display 0.9.0 可能遮挡飞机画面。核心与桥接分支同机复测，均未合。 | [核心](https://github.com/tinkerglass-org/tinkerglass/pull/397) · [桥接](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/19) |
 | 02:24 | Linux 上 Radeon 780M 编码 1080p100 H.264、20 Mbit/s，三对交替试验，单帧编码耗时中位数由 4.6–5.0 降到 2.4–2.8 ms，非端到端。 | [编码提案](https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/21) |
-| 02:26 | P1 HD VRX Nano、VR04 HD 实机直收 NTSC，持续 20 和 5 分钟。三项配套提案为同一批测试。 | [解码器](https://github.com/abdukir/AnalogAscention/pull/25) · [丢帧统计](https://github.com/gehee/kestrel-gnd/pull/64) · [温度与总线](https://github.com/gehee/fpvOS/pull/81) |
+| 02:26 | fpvOS 的 P1 HD VRX Nano、VR04 HD 实机直收 NTSC，持续 20 和 5 分钟。三项配套提案为同一批测试。 | [解码器](https://github.com/abdukir/AnalogAscention/pull/25) · [丢帧统计](https://github.com/gehee/kestrel-gnd/pull/64) · [温度与总线](https://github.com/gehee/fpvOS/pull/81) |
 | 03:02 | 眼镜端 fpvOS 合入固定功率和 Bind 按钮修正。固定功率原帖已关，功率计与重新绑定复测仍缺。 | [P1 AIO 原帖](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32) · [功率](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/34) · [绑定](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/35) |
 | 03:20、03:36 | 作者说明部分重连问题仍需天空端处理，随后接收端清理旧帧的修改合入 main。 | [待办](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8263354760) · [合并](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/36) |
 | 03:35 | RC Bridge 向 next 提案，N3 0900 回写原厂无线固件后，原厂体感遥控器能控制 Neo 1。 | [测试范围](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2) |
@@ -54,7 +54,7 @@
 | 15:27、16:06、16:12 | Pixel 9a 全亮度拍屏，修正误检后 8 行中位数较默认早 1.2 ms。 | [亮度](https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8275880960) · [纠误](https://github.com/Auburn/fpvDROID/pull/240#issuecomment-8276634092) · [分段测量](https://github.com/Auburn/fpvDROID/pull/249#issuecomment-8276724416) |
 | 15:28、16:54、17:00 | RC Bridge 合入冲突检查与 N3 原厂回写支持，0.4.0 下载包仅列 G3 1600。 | [冲突检查](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/1) · [回写](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2) · [发布](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/releases/tag/v0.4.0) · [ZIP 内清单](https://github.com/Jm9798/tinkerglass-mod-rc_bridge/releases/download/v0.4.0/tinkerglass-mod.zip) · [目录](https://api.tinkerglass.org/repos) |
 | 16:01、17:55 | G3 配 Nexus X5 的功率读数修正提出后合入，单路发射配置下有户外复测。 | [七档台架及实飞](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/51) · [旧黑屏](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/26) |
-| 16:02 | Nano 和 VR04 HD 的模拟接收菜单及底层支持合入 next。 | [菜单](https://github.com/gehee/kestrel-gnd/pull/64) · [底层](https://github.com/gehee/fpvOS/pull/81) |
+| 16:02 | fpvOS 的 Nano 和 VR04 HD 的模拟接收菜单及底层支持合入 next。 | [菜单](https://github.com/gehee/kestrel-gnd/pull/64) · [底层](https://github.com/gehee/fpvOS/pull/81) |
 | 16:03、16:10 | 分散刷新两项合入 next。P1 Air 与 P1 VRX 两飞中一次极弱信号冻结。 | [编码](https://github.com/gehee/fpvOS/pull/79) · [天空端](https://github.com/gehee/kestrel-air/pull/12) · [同测改动](https://github.com/gehee/kestrel-air/pull/11) |
 | 17:06、18:36 | fpvOS 眼镜端合入主机仿真和接收回路测试。 | [仿真](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/52) · [接收](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/56) |
 | 17:22、19:21 | fpvDROID 多网卡接收为问询，简体中文界面为提案。 | [问询](https://github.com/Auburn/fpvDROID/issues/250) · [翻译](https://github.com/Auburn/fpvDROID/pull/251) |
@@ -81,6 +81,28 @@
 | 12 月 31 日 23:17 | fpvDROID 网卡直收 fpvOS 的评审提出误回应其他天空端及许可证风险，评审者没有天空端实测。 | [评审](https://github.com/Auburn/fpvDROID/pull/220#issuecomment-8257870044) |
 | 12 月 31 日 23:53 | 上期已补录同一人同次飞行。有关码率、跳帧与功率的三份原帖已列板型 ID betafpv,p1-aio，本期据此将矩阵中 dfc9c6e431 的旧记录从未分型改为 P1 AIO。 | [码率](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30) · [跳帧](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31) · [功率](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32) · [码率补测](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504) · [重连补测](https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499) |
 
+## Reddit 补查与历史补证
+
+1 月 1 日 22:30 补录。北京时间 12 月 31 日 14:46 起回看，**全渠道截止 1 月 1 日 21:02**，仅 Reddit 补查至 22:15。按发帖和回复时间列出，实际航次日期未明。早于回看时段的材料仅补证历史。
+
+| 北京时间 | 事件与证据范围 | 公开原帖与评论 |
+|---|---|---|
+| 12 月 30 日 22:39 至 31 日 01:09 | N3 开发版用户从 1000 回退至 0900。同帖另一人称飞了一周，未明机型。 | [原帖](https://www.reddit.com/r/TinyWhoop/comments/1yxbs8z/dji_analog_is_here/) · [回退](https://www.reddit.com/r/TinyWhoop/comments/1yxbs8z/comment/19uwukbhd0xvp/) · [另一人回复](https://www.reddit.com/r/TinyWhoop/comments/1yxbs8z/comment/19uwvd0rvoewx/) |
+| 12 月 31 日 02:06、04:14，1 月 1 日 03:30 | fpvDROID 用电脑显示器实飞，补充网卡和原装天线。 | [实飞](https://www.reddit.com/r/fpv/comments/1yxgxvo/fpv_droid_is_really_good/) · [设备](https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19ux3niiokz6r/) · [天线](https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19uytwgb00jl1/) |
+| 12 月 31 日 05:29、09:12 | PandoraOS 标准 P1 HD VRX 模拟地测、Ascent Goggles 数字观赛和模拟接收分别验证。 | [P1 与观赛](https://www.reddit.com/r/fpv/comments/1yxly5t/two_firsts_in_one_day_as_far_as_we_know_analog/) · [眼镜 NTSC](https://www.reddit.com/r/fpv/comments/1yxr009/analog_video_on_the_caddx_ascent_goggles_without/) |
+| 12 月 31 日 08:40–09:34 | open-avatar 作者称用过三台 Moonlight，支持 OSD、调参、自适应码率和换频。[项目文档](https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md)记录两台台架设备，数量不相加，没有新实飞结论。 | [原帖](https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/) · [转帖](https://www.reddit.com/r/hackg3/comments/1yxqelt/walksnail_avatar_on_dji_g3_one_goggles_to_rule/) · [功能回复](https://www.reddit.com/r/fpv/comments/1yxqbwh/comment/19uxhxbud8fc2/) |
+| 12 月 31 日 08:56、22:31 | V2 模拟画面反馈未明确软件或构建，不归入具体项目。 | [初报](https://www.reddit.com/r/fpv/comments/1yxqbwh/comment/19uxg77l0q942/) · [回复](https://www.reddit.com/r/fpv/comments/1yxqbwh/comment/19uygk8ye7d7m/) |
+| 12 月 31 日 14:46、19:36、19:42 | PandoraOS 当时 VR04 HD 待测。P1 Nano 首飞为转述，Ascent VRX Pro 的 HDZero 台架与 720p100 数字延迟测量分开。 | [待测回复](https://www.reddit.com/r/fpv/comments/1yxly5t/comment/19uxvt6ybtqsj/) · [汇总](https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/) · [数字延迟](https://www.reddit.com/r/hackg3/comments/1yy21w0/comment/19uy90yyj1pc2/) |
+| 1 月 1 日 00:09–00:19、07:04、12:16 | N3 模拟飞行反馈及慢动作对照均未列版本。约 19 ms 是视频转述。 | [上文](https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uykxbr4uezm/) · [称已飞](https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uylcz9ug9r6/) · [对照](https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uz3f5eywajk/) · [视频说法](https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uzhctmgpw85/) |
+| 02:14、02:16 | PandoraOS 普通版 VR04 HD 实飞有明显局限。另帖所说的 Ascent 眼镜 SD 卡槽支持还在开发。 | [飞行汇总](https://www.reddit.com/r/fpv/comments/1yyaf4m/first_analog_flights_with_pandoraos_on_the/) · [SD 卡槽](https://www.reddit.com/r/fpv/comments/1yxr009/comment/19uyqlp5joha8/) |
+| 02:26–02:27 | 模拟 AR 游戏题名宣称 TinkerGlass 和 Visor 可免二维码，未核演示或具体构建。 | [题名](https://www.reddit.com/r/TinyWhoop/comments/1yyap2i/just_wanted_to_share_the_good_news_about_ar/) · [转帖](https://www.reddit.com/r/diydrones/comments/1yyap9g/just_wanted_to_share_the_good_news_about_ar/) |
+| 04:16–07:34 | 电脑看屏实飞回复重复，仅保留一条，软件未明，不与前帖加总。G3 的画质对比为主观评价。 | [看屏飞行](https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uyvy9dggsbl/) · [G3](https://www.reddit.com/r/HDZero/comments/1yy1lfr/comment/19uyw8w0a9sgz/) · [电脑对照](https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uz4raqh565f/) |
+| 08:14、09:38 | fpvDROID 电脑端配原装 TP-Link AC1300，偶有破图和冻结。 | [环境](https://www.reddit.com/r/fpv/comments/1yyhqij/fpv_droid_on_computer_kept_a_steady_analog_feed/) · [发射端](https://www.reddit.com/r/fpv/comments/1yyhqij/comment/19uzabyy4mla9/) |
+| 09:22 | N3 1500 的 TinkerGlass 开发版跑通了替代 5D 按键的控制工具，未验证图传。 | [项目用途](https://www.reddit.com/r/hackg3/comments/1ywpzcp/broken_5d_button/) · [作者回复](https://www.reddit.com/r/hackg3/comments/1ywpzcp/comment/19uz9lf4fv0rk/) |
+| 14:21、19:56 | N3 内置接收 OpenIPC，多次台架出图，构建不明。转帖不算复测。 | [原帖](https://www.reddit.com/r/fpv/comments/1yynrl3/opensource_experiment_openipc_video_on_dji/) · [转帖](https://www.reddit.com/r/hackg3/comments/1yystoh/opensource_experiment_openipc_video_on_dji/) |
+| 19:10、20:42、20:57 | 手机与 Air75 同时换天线。外接 MT7921 为个人改版。另有 T3U Plus 画质评价，未量化。 | [手机](https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19uzzt2yxom5g/) · [个人改版](https://www.reddit.com/r/hackg3/comments/1yyfkyp/comment/19v03wlt8enwj/) · [网卡对比](https://www.reddit.com/r/fpv/comments/1yxgxvo/comment/19v04m06c3km8/) |
+| **截止后 21:49** | 作者确认 PandoraOS 普通版 VR04 HD 模拟仍在测试，Pro 尚无真机验证。 | [楼主回复](https://www.reddit.com/r/fpv/comments/1yyaf4m/comment/19v06wmu2a79f/) |
+
 ## 1 月 1 日官网核对
 
 以下为网页核查时的状态，不据此推定首次发布时间。
@@ -92,3 +114,5 @@
 ## 采集缺口
 
 早间扫描 52 个 GitHub 仓库，回看至 12 月 30 日 23:50。下午按同一清单回看至 12 月 31 日 09:02，并对 24 个活跃或相关仓库分页补查提交、发布包、分支、普通评论与行内审查。AnalG3N 未启用 Issues，普通评论接口返回 404。[IntoFPV 专帖](https://intofpv.com/t-dji-goggles-3-on-analog)、[BETAFPV 支持页](https://support.betafpv.com/hc/en-us/articles/62272625211289-Firmware-for-P1-Ground-Station)与 Reddit 的 r/fpv、r/TinyWhoop、r/hackg3、r/HDZero 数据接口返回 403，[P1 AIO 产品页](https://betafpv.com/products/matrix-1s-brushless-flight-controller-aio-p1-hd-vtx)返回 429。补查公开搜索未核到 G3 新版同场延迟、X 作者原帖或中英文视频的独立复测。未读私群，未穷尽所有分支和附件，未自行实测。晚间从 14:46 查至 21:02，回看到 12 月 31 日 14:46。52 仓共 399 条候选，其中增量 88 条含重复，按原链、版本和评论时间去重。补查 24 仓的分页、分支、行内评论等，另核对 kestrel-air。晚间 IntoFPV 专帖和 BETAFPV 支持页仍为 403，商品页 429，AnalG3N 提案及普通评论接口 404，Reddit 四个社区静态页面只有空壳。搜索结果无法代替完整讨论串。
+
+随后补查 Reddit 公开网页，共核对 22 帖，选取 45 条节选，含历史补证、转帖和评论，不等于 45 次飞行。[Walksnail 帖](https://www.reddit.com/r/fpv/comments/1yxqbwh/walksnail_avatar_on_dji_g3_one_goggles_to_rule/)显示 33 条评论，能读到 32 条。部分长串折叠或缺永久链接，未穷尽分页，未核视频及全部编辑历史。补查没有改变其他渠道的截止时间。
