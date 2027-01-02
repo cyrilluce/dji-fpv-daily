@@ -13,7 +13,7 @@
 <div class="external"><a aria-label="RSS 订阅" title="RSS 订阅" href="../feed.xml"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.3" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg></a>
 <a href="https://github.com/cyrilluce/dji-fpv-daily" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.8-1-2.3 4.8-.6 6.8-2.6 6.8-6.4 0-1.6-.6-2.7-1.6-3.7.3-1 .4-2.5-.2-3.6-1.4.1-2.8.7-4 1.6a14 14 0 0 0-6 0C8 2.8 6.4 2 5 2c-.5 1.2-.5 2.6-.1 3.6C3.8 6.7 3.3 8 3.3 9.4c0 3.6 1.8 5.6 6.6 6.3-.6.5-.9 1.2-.9 2.5"/></svg>GitHub</a></div></div></header>
 <main class="wrap"><article class="paper long"><h1 id="dji-眼镜与开放-fpv-进展总结">DJI 眼镜与开放 FPV 进展总结</h1>
-<p>全渠道截至 2027-01-01 21:02，Reddit 补查至 22:15，22:30 补录（北京时间）　·　<a href="../">最新速览</a>　·　<a href="../archive/">全部日报</a>　·　<a href="../daily/2027-01-01/">本期证据</a></p>
+<p>截至北京时间 2027-01-02 13:09，网页快照另标　·　<a href="../">最新速览</a>　·　<a href="../archive/">全部日报</a>　·　<a href="../daily/2027-01-02/">本期证据</a></p>
 <h2 id="按用途选择接收方案">按用途选择接收方案</h2>
 <div class="scroll"><table>
 <thead>
@@ -26,18 +26,18 @@
 <tbody>
 <tr>
 <td>用 N3 飞模拟或练模拟器</td>
-<td><a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.0" target="_blank" rel="noopener noreferrer">0900 与 1500 都有模拟包</a>。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/17" target="_blank" rel="noopener noreferrer">PC Display</a> 和 <a href="https://github.com/tinkerglass-org/tinkerglass-mod-screencast/pull/13" target="_blank" rel="noopener noreferrer">Screencast</a> 对应 1500</td>
-<td><a href="https://github.com/tinkerglass-org/tinkerglass/issues/398" target="_blank" rel="noopener noreferrer">0900 开发版有启动失败报告</a>，1500 需留意 <a href="https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/19" target="_blank" rel="noopener noreferrer">PC Display 遮挡飞机画面</a>和<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/108" target="_blank" rel="noopener noreferrer">低功率下更早破图的反馈</a></td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.10.1" target="_blank" rel="noopener noreferrer">0900 选 0.10.1</a>，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/releases/tag/v0.11.1" target="_blank" rel="noopener noreferrer">1500 选 0.11.1</a>。PC Display 和 Screencast 对应 1500</td>
+<td><a href="https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8286893101" target="_blank" rel="noopener noreferrer">0900 启动已修</a>，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/108#issuecomment-8288974841" target="_blank" rel="noopener noreferrer">1500 同机位信号提升</a>，仍缺弱信号实飞。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-pcdisplay/pull/9#issuecomment-8292306195" target="_blank" rel="noopener noreferrer">PC Display 视频层占用修复</a>已测，等发包</td>
 </tr>
 <tr>
 <td>用 fpvOS 收模拟</td>
-<td><a href="https://github.com/gehee/kestrel-gnd/pull/64" target="_blank" rel="noopener noreferrer">P1 HD VRX Nano 与 VR04 HD</a> 相关改动已合入 next，内置直收 NTSC，分别连续 20 和 5 分钟</td>
+<td><a href="https://github.com/gehee/kestrel-gnd/pull/64" target="_blank" rel="noopener noreferrer">P1 HD VRX Nano 与 VR04 HD</a> 已有 <a href="https://github.com/gehee/fpvOS/releases/tag/2027.1.beta1" target="_blank" rel="noopener noreferrer">2027.1.beta1 测试包</a>，默认关闭，无录像。早期分支直收 NTSC，分别连续 20 和 5 分钟</td>
 <td><a href="https://github.com/gehee/fpvOS/pull/81" target="_blank" rel="noopener noreferrer">Nano 无风台架达 77 ℃</a>，未测 PAL 和实飞，不能外推至标准版和 Pro</td>
 </tr>
 <tr>
 <td>用 PandoraOS 收模拟</td>
 <td><a href="https://www.reddit.com/r/fpv/comments/1yyaf4m/first_analog_flights_with_pandoraos_on_the/" target="_blank" rel="noopener noreferrer">普通版 VR04 HD 已实飞</a>，<a href="https://www.reddit.com/r/hackg3/comments/1yy21w0/analog_on_four_digital_fpv_receivers_and_hdzero/" target="_blank" rel="noopener noreferrer">P1 HD VRX Nano 有首飞报告</a>，<a href="https://www.reddit.com/r/fpv/comments/1yxly5t/two_firsts_in_one_day_as_far_as_we_know_analog/" target="_blank" rel="noopener noreferrer">标准版 P1</a>和 <a href="https://www.reddit.com/r/fpv/comments/1yxr009/analog_video_on_the_caddx_ascent_goggles_without/" target="_blank" rel="noopener noreferrer">Ascent Goggles</a>有地测</td>
-<td>VR04 HD 测试版约 30 fps，延迟偏高，明暗转换时画质较差，未公开下载。<a href="https://www.reddit.com/r/fpv/comments/1yyaf4m/comment/19v06wmu2a79f/" target="_blank" rel="noopener noreferrer">截止后 21:49 确认 Pro 未上机</a>。Nano 首飞表现未说明</td>
+<td>VR04 HD 测试版约 30 fps，延迟偏高，明暗转换时画质较差，未公开下载。<a href="https://www.reddit.com/r/fpv/comments/1yyaf4m/comment/19v06wmu2a79f/" target="_blank" rel="noopener noreferrer">1 月 1 日 21:49 确认 Pro 未上机</a>。Nano 首飞表现未说明</td>
 </tr>
 <tr>
 <td>用 Ascent VRX Pro 收 HDZero</td>
@@ -56,13 +56,13 @@
 </tr>
 <tr>
 <td>用 G3 收 Walksnail</td>
-<td><a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">open-avatar + Moonlight</a> 近距离测试最长 19 分钟</td>
-<td>需要独立实飞与其他天空端复现</td>
+<td><a href="https://github.com/Rockthecasbahh/open-avatar/blob/887fce920cc814c0c82a885f0fa6f8390bf06368/README.md" target="_blank" rel="noopener noreferrer">open-avatar + Moonlight</a> 旧版近距离测试最长 19 分钟。<a href="https://github.com/Rockthecasbahh/open-avatar/releases/tag/v0.9.4" target="_blank" rel="noopener noreferrer">0.9.4 Alpha</a> 在 20 MHz 台架测了 45 秒</td>
+<td>路由器旁画面细节下降，未实飞。<a href="https://github.com/Rockthecasbahh/open-avatar/pull/1" target="_blank" rel="noopener noreferrer">N3 草案</a>只有离线测试</td>
 </tr>
 <tr>
 <td>用 N3 内置接收器收 OpenIPC</td>
-<td><a href="https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9aab1c62c5c2ebf392107c7f8f3e519995290f71/README.md" target="_blank" rel="noopener noreferrer">早期版本</a>在台架收到 WFB-ng 画面，短测有掉帧。<a href="https://www.reddit.com/r/fpv/comments/1yynrl3/opensource_experiment_openipc_video_on_dji/" target="_blank" rel="noopener noreferrer">另有稳定收图报告</a>，构建不详</td>
-<td><a href="https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.22" target="_blank" rel="noopener noreferrer">0.4.22</a> 仅供 0900 静止台架测试，禁止飞行。出图两秒后可能覆盖旧找飞机视频，请先备份。发布前版模拟断流回放、切回 DJI 成功，成包和发射端断电待验</td>
+<td><a href="https://github.com/xixiha5230/tinkerglass-mod-openipc/blob/9982f1a9f07d1e3d326dab1e16037c170b153846/docs/bench-v0.4.22.zh-CN.md" target="_blank" rel="noopener noreferrer">0900 配 0.4.22</a> 断电后重新上电能自动恢复，主动切频后的回放曾停 2.5 秒。两轮长测有驱动丢帧</td>
+<td><a href="https://github.com/xixiha5230/tinkerglass-mod-openipc/releases/tag/v0.4.24" target="_blank" rel="noopener noreferrer">0.4.24</a> 缩短内部排队，发布前普通构建能出图并返回 DJI。仅限静止台架，禁止飞行，先备份找飞机录像</td>
 </tr>
 <tr>
 <td>用 Quest 2 收模拟</td>
@@ -72,7 +72,7 @@
 <tr>
 <td>用网卡替代专用接收器</td>
 <td><a href="https://github.com/Auburn/fpvDROID" target="_blank" rel="noopener noreferrer">RTL8812BU + fpvDROID</a> 有模拟与 HDZero 发布版</td>
-<td><a href="https://github.com/Auburn/fpvDROID/pull/220" target="_blank" rel="noopener noreferrer">网卡直收 fpvOS</a> 仍处提案阶段，未证实具体 AIO</td>
+<td><a href="https://github.com/Auburn/fpvDROID/pull/220" target="_blank" rel="noopener noreferrer">网卡直收 fpvOS</a> 已关闭未合入，<a href="https://github.com/Auburn/fpvDROID/pull/220#issuecomment-8296253223" target="_blank" rel="noopener noreferrer">仍在个人分支开发</a>。早期配对出图未证实具体 AIO</td>
 </tr>
 <tr>
 <td>复用老眼镜</td>
@@ -80,16 +80,28 @@
 <td>Goggles 2 的 <a href="https://github.com/tinkerglass-org/tinkerglass/pull/382" target="_blank" rel="noopener noreferrer">TinkerGlass 移植 #382</a> 初版同步率为 0%，后续修订待复测。另有<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/109" target="_blank" rel="noopener noreferrer">电脑辅助方案</a>连续接收 NTSC 20 分钟，未实飞</td>
 </tr>
 <tr>
+<td>用 G2 收 Ascent HD</td>
+<td><a href="https://github.com/abdukir/g2-ascent-research/blob/0cc965bf96ec0c05bd8f22f5ae58a91c5dfc3456/README.md" target="_blank" rel="noopener noreferrer">旧研究系统</a>可用内置接收器出图</td>
+<td>双向测试花屏、中断、自配对失败。公开源码不完整，禁止飞行</td>
+</tr>
+<tr>
+<td>用内置 Wi-Fi 接收</td>
+<td><a href="https://github.com/bananafan2015/m21/blob/7f20a2476ba76f13132903bbd39068d0aaa15fab/README.md" target="_blank" rel="noopener noreferrer">三星 M21</a> 直收 NTSC 和 HDZero，<a href="https://github.com/r-u-t-r-A/nintenDONT-fly-with-this/blob/e21974c182f11780bb81705eea5c25066fdeb019/README.md" target="_blank" rel="noopener noreferrer">改装初代 Switch</a> 直收 NTSC</td>
+<td>都是单机室内地测。M21 限指定系统及内核，Switch 只测数分钟</td>
+</tr>
+<tr>
 <td>第三方遥控器控制 DJI</td>
 <td><a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/v0.3.3/README.md" target="_blank" rel="noopener noreferrer">RC Bridge 0.3.3</a> 作者报告 G3 配 Avata 2、O4 标准版和 Pro</td>
-<td><a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2" target="_blank" rel="noopener noreferrer">N3 0900</a> 早期验证同版本原厂无线固件回写后，体感遥控器能操作 Neo 1。<a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/25835d22f1f10c9a179f9555431cb75ec21f22e9/n3/CUSTOM.md" target="_blank" rel="noopener noreferrer">另一实验版</a>用 TX15 控制 Neo 1，解锁前断联 4.77 秒，防休眠与失控保护待测。<a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">0.4.0 发布包</a>仅列 G3 1600</td>
+<td><a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/2" target="_blank" rel="noopener noreferrer">N3 0900</a> 早期验证同版本原厂无线固件回写后，体感遥控器能操作 Neo 1。<a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/blob/25835d22f1f10c9a179f9555431cb75ec21f22e9/n3/CUSTOM.md" target="_blank" rel="noopener noreferrer">另一实验版</a>用 TX15 控制 Neo 1，解锁前断联 4.77 秒，防休眠与失控保护待测。<a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/pull/3#issuecomment-8299314716" target="_blank" rel="noopener noreferrer">G3 USB 静置超过六分钟未断开</a>，仅验证保活。<a href="https://github.com/Jm9798/tinkerglass-mod-rc_bridge/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">0.4.0 发布包</a>仅列 G3 1600</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>N3 0900 开发版。</strong> <a href="https://github.com/tinkerglass-org/tinkerglass/issues/398" target="_blank" rel="noopener noreferrer">Analog 0.10.0 清装后仍无法启动</a>，同机使用旧版 <a href="https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8265758472" target="_blank" rel="noopener noreferrer">e409c304 可启动</a>。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/107" target="_blank" rel="noopener noreferrer">另一台 N3</a> 配 e3f042a0 也遇到启动失败，移入为 1500 调整路径的改动后暂时能启动。另有 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38" target="_blank" rel="noopener noreferrer">fpvOS 点击无响应</a>，本地修改仅验证了部分启动路径。两种插件的故障是否同因尚未确定。fpvOS 的启动路径和<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/37" target="_blank" rel="noopener noreferrer">双固件适配</a>已合入，0900 原环境仍待复测。</p>
+<p><strong>N3 0900 开发版。</strong> <a href="https://github.com/tinkerglass-org/tinkerglass/issues/398" target="_blank" rel="noopener noreferrer">Analog 0.10.0 清装后仍无法启动</a>，同机使用旧版 <a href="https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8265758472" target="_blank" rel="noopener noreferrer">e409c304 可启动</a>。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/107" target="_blank" rel="noopener noreferrer">另一台 N3</a> 配 e3f042a0 也遇到启动失败，移入为 1500 调整路径的改动后暂时能启动。<a href="https://github.com/tinkerglass-org/tinkerglass/issues/398#issuecomment-8286893101" target="_blank" rel="noopener noreferrer">0.10.1 的修复</a>已在同机出图并切回数字模式，独立复测待补。另有 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/38" target="_blank" rel="noopener noreferrer">fpvOS 点击无响应</a>，本地修改仅验证了部分启动路径。两种插件的故障是否同因尚未确定。fpvOS 的启动路径和<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/37" target="_blank" rel="noopener noreferrer">双固件适配</a>已合入，0900 原环境仍待复测。</p>
+<p><strong>N3 1500 的模拟接收。</strong> <a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/108" target="_blank" rel="noopener noreferrer">0.11.0 低功率破图</a>的记录保留。四路放大器恢复后，<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/108#issuecomment-8287286778" target="_blank" rel="noopener noreferrer">测试版</a>与<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/issues/108#issuecomment-8288974841" target="_blank" rel="noopener noreferrer">发布包</a>分别做了地面对照，不能把信号读数换算成实飞距离。</p>
+<p><strong>原生 fpvOS 接收端。</strong> <a href="https://github.com/gehee/fpvOS/releases/tag/2026.12.beta2" target="_blank" rel="noopener noreferrer">首轮预发布</a>加入 Nexus X5 和 GT Pro 4W，第二轮增加 <a href="https://github.com/gehee/fpvOS/releases/tag/2027.1.beta1" target="_blank" rel="noopener noreferrer">Draco A2 Pro Air</a>。P1 Air 与 AIO 各有固件。自动带宽<a href="https://github.com/gehee/fpvOS/issues/45#issuecomment-8297876332" target="_blank" rel="noopener noreferrer">修复待测</a>，不代表 N3 配 AIO 的重连尖峰已经消失。普通 VR04 HD 配 Meteor75 Pro P1 的<a href="https://github.com/gehee/fpvOS/issues/85#issuecomment-8294141316" target="_blank" rel="noopener noreferrer">解锁断图</a>等两端同步升级后复测，未确认板型。</p>
 <p><strong>N3 1500 配 fpvOS。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/46" target="_blank" rel="noopener noreferrer">开发版地面测试</a>在 40 MHz、11.7 Mbps 下接收 2,875 帧，切回 O4 成功。天空端未注明，不能归入 P1 AIO。Beta 1 不含这次适配，录卡待测。另有 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/54" target="_blank" rel="noopener noreferrer">N3 1500 配 Ascent Lite+ 的本地版本实飞</a>，20 MHz 比较了前后半段丢失率，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/54#issuecomment-8280044763" target="_blank" rel="noopener noreferrer">40 MHz 补飞</a>约 69 秒。画面表现未说明，不能归给公开包。</p>
 <p><strong>N3 模拟延迟。</strong> <a href="https://www.reddit.com/r/fpv/comments/1yy6bry/comment/19uz3f5eywajk/" target="_blank" rel="noopener noreferrer">慢动作对照</a>报告 EV800D 为 11.2 ms、N3 为 27.6 ms，N3 在约 23–38 ms 间波动。插件、样本和测量端点不明，不用于版本排名。</p>
-<p><strong>N3 模拟图传的历史实飞。</strong> <a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md" target="_blank" rel="noopener noreferrer">0900 早期构建</a>有 10 MHz 连续接收 23 分钟和 20 MHz 数分钟的实飞记录。12 月 20 日其他飞手的反馈由项目转述。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/40" target="_blank" rel="noopener noreferrer">白天和夜间的两段录像分析</a>与 <a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49" target="_blank" rel="noopener noreferrer">12 月 23 日双镜同场三次短飞</a>分开看，后者与<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.10.0/FOLLOW.md#in-flight" target="_blank" rel="noopener noreferrer">测试文档</a>为同组。N3 的历史阶段为初步可用，不能据此判断 0.10.0 或 0.11.0 下载包的表现。</p>
+<p><strong>N3 模拟图传的历史实飞。</strong> <a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.8.1/README.md" target="_blank" rel="noopener noreferrer">0900 早期构建</a>有 10 MHz 连续接收 23 分钟和 20 MHz 数分钟的实飞记录。12 月 20 日其他飞手的反馈由项目转述。<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/40" target="_blank" rel="noopener noreferrer">白天和夜间的两段录像分析</a>与 <a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/pull/49" target="_blank" rel="noopener noreferrer">12 月 23 日双镜同场三次短飞</a>分开看，后者与<a href="https://github.com/tinkerglass-org/tinkerglass-mod-analog/blob/v0.10.0/FOLLOW.md#in-flight" target="_blank" rel="noopener noreferrer">测试文档</a>为同组。N3 的历史阶段为初步可用，不能据此判断 0.10.1 或 0.11.1 下载包的实飞表现。</p>
 <p><strong>N3 配 P1 AIO。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31" target="_blank" rel="noopener noreferrer">早期实飞原帖</a>已补列板型 ID <code>betafpv,p1-aio</code>，据此将矩阵中的 <code>dfc9c6e431</code> 从未分型更正为 P1 AIO。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/32" target="_blank" rel="noopener noreferrer">接收日志中的 P1 Air</a> 本身不能区分板型。 <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8258769499" target="_blank" rel="noopener noreferrer">同一飞手补测</a>使用本地构建 <code>c382a9a9</code>、天空端 <code>6954d4e3</code>，1080p60，重连期间机内延迟下界达到 936.6 毫秒，不能当作常态端到端延迟。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/30#issuecomment-8258768504" target="_blank" rel="noopener noreferrer">低码率滞留未重现</a>，触发条件与固件有变，尚不能确认修复。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/45" target="_blank" rel="noopener noreferrer">已合入的低延迟模式调整</a>只针对 20 MHz 下的低码率滞留，5 MHz 重连延迟仍待单独复测。</p>
 <p>1 月 1 日，<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/36" target="_blank" rel="noopener noreferrer">接收端重连清队列</a>和<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/34" target="_blank" rel="noopener noreferrer">固定功率修正</a>已合入，均晚于 Beta 1。<a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/issues/31#issuecomment-8263354760" target="_blank" rel="noopener noreferrer">天空端积压、固定 60 Hz 面板跳帧</a>仍需处理，尚缺修改后的同条件实飞。</p>
 <p><strong>其他 fpvOS 实测。</strong> <a href="https://github.com/OpenOFDM/tinkerglass-mod-fpvos/pull/58" target="_blank" rel="noopener noreferrer">G3 配 Lite+</a>在 40 MHz、MCS 10 下连续接收最长 44 秒，限短时地测。<a href="https://github.com/gehee/fpvOS/pull/79" target="_blank" rel="noopener noreferrer">P1 Air 配 P1 VRX</a>分散刷新两飞中一次遇极弱信号冻结，板型未细分，不计作 P1 AIO。</p>
@@ -164,7 +176,7 @@
 <tr>
 <td>Goggles 2 · HaloOS</td>
 <td><a href="https://halo.racecopter.io/analog.html" target="_blank" rel="noopener noreferrer">项目组有 NTSC 实飞记录</a></td>
-<td>R5、R8、F2 频道。实飞构建号未注明，<a href="https://halo.racecopter.io/installer.html" target="_blank" rel="noopener noreferrer">安装器</a>核对时显示 0.9.200</td>
+<td>R5、R8、F2 频道。实飞构建号未注明，<a href="https://halo.racecopter.io/installer.html" target="_blank" rel="noopener noreferrer">安装器</a>1 月 2 日 15:07 显示 0.9.206，不能视为受测版</td>
 </tr>
 <tr>
 <td>Goggles Integra · HaloOS</td>
@@ -183,6 +195,7 @@
 </tr>
 </tbody>
 </table></div>
+<p><a href="https://github.com/shambler123/HaloOS-Core/blob/19090aade4eb398b41044f349bf59669f7816fce/README.md" target="_blank" rel="noopener noreferrer">HaloOS Core</a> 已公开 G2 v01.15、Integra v01.11 对应的核心源码，不含模拟射频镜像与配套客户端。安装器仍有访问码栏，未接设备核实资格。</p>
 <p><strong>其他接收路径</strong>　HaloOS 的 <a href="https://halo.racecopter.io/dji-neo.html" target="_blank" rel="noopener noreferrer">Neo 实时画面</a>依赖 G2 的蓝牙和 Wi-Fi，Integra 不具备这条路径。<a href="https://halo.racecopter.io/hdmi-in.html" target="_blank" rel="noopener noreferrer">Walksnail 与 HDZero 的演示</a>使用外部 HDMI 视频源和采集卡，不能据此判定眼镜可直接接收这两种无线图传。</p>
 <h3 id="visor-三个版本号怎么读">Visor 三个版本号怎么读？</h3>
 <p><a href="https://visor.technology/#wiki/getting-started/installing-visor" target="_blank" rel="noopener noreferrer">Visor 支持清单</a>里的 <strong>01.00.1600</strong> 是 G3 的 DJI 原厂固件。<a href="https://visor.technology/#wiki/using-visor/updates" target="_blank" rel="noopener noreferrer">Visor Core 和插件各自更新</a>。12 月 28 日，<a href="https://intofpv.com/t-dji-goggles-3-on-analog?pid=248320#pid248320" target="_blank" rel="noopener noreferrer">IntoFPV 转述 Analog VRX 0.3.130 转为稳定版</a>。此前<a href="https://intofpv.com/t-dji-goggles-3-on-analog?pid=248227#pid248227" target="_blank" rel="noopener noreferrer">预览版说明</a>要求 Core 0.3.266 或以上。未从公开官网核到当前稳定版 Core 号，不能把预览版最低要求当作已安装版本。</p>
